@@ -1,0 +1,296 @@
+I'm building a full-stack social media app using Next.js 14 (app router directory) & MongoDB. I implemented POST, GET, PUT & DELETE operations to create, display, edit/upate & delete posts. There's a problem in the edit functionality of my app:
+While editing when I add more images & then submit/update the post the new images successfully displayed in the post along with previous images. But while editing, when I remove some images from the post, they are successfully removed from the preview but when I submit/update the post the removed images keep displaying in the post like they were never removed. Carefully fix this issue without disturbing the splitting into batches functionality:
+// app/api/posts/[postId]/route.js
+import { NextResponse } from "next/server";
+import dbConnect from "@/lib/mongodb";
+import Post from "@/models/Post";
+import { getServerSession } from "next-auth/next";
+import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+
+export async function PUT(req) {
+  await dbConnect();
+
+  const session = await getServerSession(authOptions);
+  if (!session) return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
+
+  try {
+    const postId = req.nextUrl.pathname.split("/").pop();
+    const formData = await req.formData();
+    const caption = formData.get("caption") || "";
+    const files = formData.getAll("files"); // New batch of files
+
+    if (!postId || postId.length !== 24) {
+      return NextResponse.json({ message: "Invalid post ID" }, { status: 400 });
+    }
+
+    const post = await Post.findOne({ _id: postId, user: session.user.id });
+    if (!post) return NextResponse.json({ message: "Post not found or not authorized" }, { status: 404 });
+
+    // Update caption if provided
+    if (caption) post.caption = caption;
+    else post.caption = "";
+
+    // Process new batch of images
+    if (files.length > 0) {
+      const newImages = await Promise.all(files.map(async (file) => {
+        const buffer = await file.arrayBuffer();
+        return { name: file.name, data: Buffer.from(buffer), contentType: file.type };
+      }));
+
+      // Append the new images to existing images
+      post.images = [...post.images, ...newImages];
+    }
+
+    await post.save();
+
+    return NextResponse.json(post, { status: 200 });
+  } catch (error) {
+    console.error("Error updating post:", error);
+    return NextResponse.json({ message: "Failed to update post", error: error.message }, { status: 500 });
+  }
+}
+
+// app/posts/[postId]/editPost/page.jsx
+"use client";
+import { useState, useEffect } from "react";
+import { useSession } from "next-auth/react";
+import { TbPhotoPlus, TbCloudUpload } from "react-icons/tb";
+import { AiOutlineClose } from "react-icons/ai";
+import { useParams, useRouter } from "next/navigation";
+
+export default function EditPost() {
+  const { data: session } = useSession();
+  const [caption, setCaption] = useState("");
+  const [files, setFiles] = useState([]);
+  const [currentFiles, setCurrentFiles] = useState([]);
+  const [isPreview, setIsPreview] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [removedImages, setRemovedImages] = useState([]);
+
+  const router = useRouter();
+  const { postId } = useParams();
+
+  useEffect(() => {
+    const fetchPostData = async () => {
+      if (!postId) return;
+
+      try {
+        const response = await fetch(`/api/posts/${postId}`);
+        if (response.ok) {
+          const data = await response.json();
+          if (data) {
+            setCaption(data.caption || "");
+            setCurrentFiles(data.images || []);
+          }
+        } else {
+          console.error("Failed to load post data");
+        }
+      } catch (error) {
+        console.error("Error loading post data:", error);
+      }
+    };
+
+    fetchPostData();
+  }, [postId]);
+
+  const handleFileChange = (e) => {
+    const newFiles = Array.from(e.target.files);
+    setFiles((prevFiles) => [...prevFiles, ...newFiles]);
+    setIsPreview(true);
+  };
+
+  const handleRemovePreview = (index) => {
+    setFiles((prevFiles) => prevFiles.filter((_, i) => i !== index));
+  };
+
+  const handleRemoveEditPreview = (index) => {
+    setCurrentFiles((prevFiles) => prevFiles.filter((_, i) => i !== index));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsLoading(true);
+
+    const allInputsEmpty =
+      caption.trim() === "" && files.length === 0 && currentFiles.length === 0;
+
+    if (allInputsEmpty) {
+      alert("Provide an alternative caption or image to update the post.");
+      setIsLoading(false);
+      return;
+    }
+
+    const batchSize = 5; // Number of images per batch
+    const totalBatches = Math.ceil(files.length / batchSize);
+
+    try {
+      for (let i = 0; i < totalBatches; i++) {
+        const batch = files.slice(i * batchSize, (i + 1) * batchSize);
+
+        const formData = new FormData();
+
+        // Include caption in the first batch
+        if (i === 0 && caption.trim()) {
+          formData.append("caption", caption);
+        }
+
+        // Append existing files in the first batch
+        if (i === 0) {
+          currentFiles.forEach((file, index) => {
+            formData.append(
+              `existingFile_${index}`,
+              JSON.stringify({
+                name: file.name,
+                data: file.data,
+                contentType: file.contentType,
+              })
+            );
+          });
+        }
+
+        // Append files in the current batch
+        batch.forEach((file) => formData.append("files", file));
+
+        const response = await fetch(`/api/posts/${postId}`, {
+          method: "PUT",
+          body: formData,
+        });
+
+        if (!response.ok) {
+          throw new Error(`Failed to update batch ${i + 1}`);
+        }
+      }
+
+      router.push("/");
+    } catch (error) {
+      console.error("Error updating post:", error);
+      alert("Failed to update post. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleCancel = () => {
+    router.push("/posts");
+  };
+
+  return (
+    <div className="max-w-full mx-auto p-6 mt-8 ml-4 bg-black text-white rounded-lg shadow-lg">
+      <div className="flex gap-2 items-center text-3xl font-bold">
+        <TbPhotoPlus />
+        <span>Edit Post</span>
+      </div>
+      <form onSubmit={handleSubmit} className="flex flex-col mx-auto mt-8">
+        <div className="mb-4">
+          <textarea
+            id="caption"
+            value={caption}
+            onChange={(e) => setCaption(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                handleSubmit(e);
+              }
+            }}
+            className="hide-scroll w-full min-h-36 p-3 bg-[#101012] rounded-lg text-base text-white placeholder-gray-500 resize-none focus:outline-1 focus:outline-[#877EFF] outline-none"
+            placeholder={`What's on your mind, ${session.user.name}?`}
+          />
+          <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap">
+              {isPreview && (
+                <div className="flex flex-wrap gap-3 mt-2">
+                  {files.map((file, index) => (
+                    <div
+                      key={index}
+                      className="relative border border-gray-600 rounded-lg"
+                    >
+                      <img
+                        src={URL.createObjectURL(file)}
+                        alt={`post-${index}`}
+                        className="w-56 h-auto rounded-md shadow-lg"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => handleRemovePreview(index)}
+                        className="absolute top-2 right-2 bg-gray-800 p-1 rounded-full text-white"
+                      >
+                        <AiOutlineClose size={20} />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+            <div className="flex flex-wrap">
+              {currentFiles && (
+                <div className="flex flex-wrap gap-3 mt-2">
+                  {currentFiles.map((file, index) => (
+                    <div
+                      key={index}
+                      className="relative border border-gray-600 rounded-lg"
+                    >
+                      <img
+                        src={file.data}
+                        alt={`current-post-${index}`}
+                        className="w-56 h-auto rounded-md shadow-lg"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveEditPreview(index)}
+                        className="absolute top-2 right-2 bg-gray-800 p-1 rounded-full text-white"
+                      >
+                        <AiOutlineClose size={20} />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+        <div className="mb-4">
+          <label
+            htmlFor="file"
+            className="flex flex-col items-center justify-center w-full h-64 bg-[#101012] rounded-lg cursor-pointer hover:border-[#877EFF]"
+          >
+            <div className="flex flex-col items-center justify-center pt-5 pb-6">
+              <TbCloudUpload className="text-5xl text-gray-600" />
+              <p className="mb-2 text-sm text-gray-500">
+                <span className="font-semibold">Click to upload</span> or drag
+                and drop
+              </p>
+              <p className="text-xs text-gray-500">SVG, PNG, JPG, GIF</p>
+            </div>
+            <input
+              id="file"
+              onChange={handleFileChange}
+              type="file"
+              multiple
+              className="hidden"
+            />
+          </label>
+        </div>
+        <div className="flex gap-3">
+          <button
+            type="button"
+            onClick={handleCancel}
+            className="bg-gray-700 px-4 py-[8px] text-base font-medium text-white rounded-md active:scale-95"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            className={`px-4 py-2 text-base font-medium text-white rounded-md ${
+              isLoading
+                ? "bg-indigo-200 text-slate-700 cursor-not-allowed"
+                : "bg-[#877EFF] hover:bg-[#7C67FE]"
+            }`}
+            disabled={isLoading}
+          >
+            {isLoading ? "Updating..." : "Update"}
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+}

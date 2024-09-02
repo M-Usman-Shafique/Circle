@@ -1,0 +1,23 @@
+I'm building a full-stack social media app using Next.js 14 (app router directory), Cloudinary & MongoDB. I used next-auth for user authentication & to store user details (email, username, password, followers, following etc.) I created a document named "users" inside my MongoDB database using mongoose schema. Similarly I created another document named "posts" to store post details (caption, images (buffer), post's creator's details, likes, likeCount, comments etc.):
+
+
+
+
+After signing up to my app, a user can post caption, images & both combine. I have successfully implemented POST, GET, PUT & DELETE operations to create, display, edit & delete post. User can like & do comments on his own & other user's posts. I have also implemented the feature of following & unfollowing the users. Then I implemented the notifications feature. Whenever a user follow me or like my post or do comment on my post I receive a notification in my notifications page and the bubble count (unread count) available in the Leftbar.jsx is updated to reflect the notifications count. I'm using this logic to update bubble count:
+
+Then after going to the notifications page, when I click the "Mark as Read" button the bubble count (unread count) reset to zero. I'm using this logic to reset the count:
+
+But the problem is that, both these notification updates and reset to zero are not in real-time. I mean, I can never know about a notification & reset to zero untill I refresh the page.
+So to fix this issue I want to use real-time database (firebase). By using it I want to achieve these things:
+1. Whenever a user follow me or like my post or do comment on my post the bubble-count should be updated in Real-time without any need to refresh the page.
+2. After going to the notifications page, on clicking the "Mark as Read" button, the bubble-count should be reset to zero in real-time.
+3. Similarly, I'm storing comments into MongoDB which is good but the only thing that I want to get is real time update of comments. As a user comment on my post I should instantly get it without any page reload.
+
+
+
+They can also like their own & other user's posts. I used next-auth for user authentication & to store user details (email, username, password) I created a document named "users" inside MongoDB database using mongoose schema. Similarly I created another document named "posts" to store post details (caption, images (buffer), post's creator's details, likes, likeCount, comments etc.). Then I created a separate document "Comment" to handle comments. Here's mongoose schema for posts & comments:
+
+
+
+
+Note: Don't give entire code. Just give necessary changes. 

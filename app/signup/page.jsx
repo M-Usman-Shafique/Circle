@@ -1,0 +1,117 @@
+"use client";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
+import Link from "next/link";
+
+export default function SignUp() {
+  const { data: session, status } = useSession();
+  const [email, setEmail] = useState("");
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const router = useRouter();
+
+  useEffect(() => {
+    if (status === "authenticated") {
+      router.push("/");
+    }
+  }, [status, router]);
+
+  const handleSignUp = async (e) => {
+    e.preventDefault();
+    setIsLoading(true);
+    try {
+      const res = await fetch("/api/auth/signup", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email, username, password }),
+      });
+  
+      let data;
+      try {
+        data = await res.json();
+      } catch (error) {
+        console.error("Failed to parse JSON response:", error);
+        alert("An unexpected error occurred. Please try again.");
+        return;
+      }
+  
+      if (res.ok) {
+        router.push("/signin");
+      } else {
+        alert(data.error || "An error occurred during sign-up. Please try again.");
+      }
+    } catch (error) {
+      alert("An unexpected error occurred. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  if (status === "loading") {
+    return null;
+  }
+
+  return (
+    <div className="flex items-center justify-center min-h-screen">
+      <div className="w-full max-w-md p-8 space-y-8 rounded-lg shadow">
+        <h2 className="text-[27px] font-bold text-center text-[#877EFF]">
+          Create New Account
+        </h2>
+        <form onSubmit={handleSignUp} className="mt-8 space-y-6">
+          <div className="rounded-md shadow-sm">
+            <div>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Email"
+                required
+                className="w-full h-12 px-3 py-3 border rounded-md focus:outline-none sm:text-sm bg-[#101012] text-white placeholder-gray-600 border-none"
+              />
+            </div>
+            <div className="mt-4">
+              <input
+                type="text"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                placeholder="Username"
+                required
+                className="w-full h-12 px-3 py-3 border rounded-md focus:outline-none sm:text-sm bg-[#101012] text-white placeholder-gray-600 border-none"
+              />
+            </div>
+            <div className="mt-4">
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Password"
+                required
+                className="w-full h-12 px-3 py-3 border rounded-md focus:outline-none sm:text-sm bg-[#101012] text-white placeholder-gray-600 border-none"
+              />
+            </div>
+          </div>
+          <button
+            type="submit"
+            className="w-full py-2 mt-4 font-medium text-white rounded-md bg-[#877EFF]"
+            disabled={isLoading}
+          >
+            {isLoading ? "Loading..." : "Sign Up"}
+          </button>
+        </form>
+        <p className="mt-2 text-center text-gray-400">
+          Already have an account?{" "}
+          <Link
+            href="/signin"
+            className="font-medium text-[#877EFF]"
+          >
+            Login
+          </Link>
+        </p>
+      </div>
+    </div>
+  );
+}
