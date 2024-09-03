@@ -14,7 +14,8 @@ export default function ClientLayout({ children }) {
     <main className="flex-grow ml-[64px] mr-[64px] sm:ml-[80px] sm:mr-[80px] lg:ml-[256px] lg:mr-[256px]">
       {children}
     </main>
-    {pathname === '/' && <Rightbar />}
+    <Rightbar />
+    {/* {pathname === '/' && <Rightbar />} */}
 </SessionProvider>
 
   );

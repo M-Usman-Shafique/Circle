@@ -6,6 +6,7 @@ import { TbPhotoPlus, TbCloudUpload } from "react-icons/tb";
 import { AiOutlineClose } from "react-icons/ai";
 import { useRouter } from "next/navigation";
 import Loading from "../components/Loading";
+import Image from "next/image";
 
 export default function CreatePost() {
   const { data: session, status } = useSession();
@@ -87,7 +88,12 @@ export default function CreatePost() {
   return (
     <div className="max-w-full mx-auto p-6 mt-8 ml-4 bg-black text-white rounded-lg shadow-lg">
       <div className="flex gap-2 items-center text-3xl font-bold">
-        <TbPhotoPlus />
+        <Image
+          src={"/create.svg"}
+          alt="create"
+          width={35}
+          height={35}
+        />
         <span>Create Post</span>
       </div>
       <form onSubmit={handleSubmit} className="flex flex-col mx-auto mt-8">
@@ -135,10 +141,15 @@ export default function CreatePost() {
             className="flex flex-col items-center justify-center w-full h-64 bg-[#101012] rounded-lg cursor-pointer"
           >
             <div className="flex flex-col items-center justify-center pt-5 pb-6">
-              <TbCloudUpload className="text-5xl text-gray-600" />
-              <p className="mb-2 text-sm text-gray-500">
-                <span className="font-semibold">Click to upload</span> or drag
-                and drop
+              <Image
+                src={"/upload.svg"}
+                alt="upload"
+                width={80}
+                height={80}
+              />
+              <p className="my-3 text-sm font-semibold text-gray-500">
+                <span>Click to upload</span> or <span>Drag
+                & drop</span>
               </p>
               <p className="text-xs text-gray-500">SVG, PNG, JPG, GIF</p>
             </div>

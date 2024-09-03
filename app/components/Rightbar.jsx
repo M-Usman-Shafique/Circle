@@ -17,7 +17,8 @@ export default function Rightbar() {
   const followedUsers = users.filter(user => user.isFollowing);
 
   return (
-    <div className="bg-[#09090A] fixed right-0 top-0 min-h-screen min-w-16 sm:min-w-20 lg:min-w-64 overflow-y-auto flex flex-col items-center p-4 space-y-4">
+     <div className="bg-[#09090A] fixed right-0 top-0 min-h-screen min-w-16 sm:min-w-20 lg:min-w-64 overflow-y-auto flex flex-col items-center p-4 space-y-4">
+    <h1 className="text-xl font-bold">Following</h1>
       {followedUsers.map((user) => (
         <Link href={`/profile/${user._id}`} key={user._id} className="w-full">
         <div className="user-card px-4 py-6 bg-black border border-gray-700 rounded-2xl shadow-lg flex flex-col items-center space-y-2">

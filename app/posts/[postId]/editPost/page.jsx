@@ -5,6 +5,7 @@ import { useSession } from "next-auth/react";
 import { TbPhotoPlus, TbCloudUpload } from "react-icons/tb";
 import { AiOutlineClose } from "react-icons/ai";
 import { useParams, useRouter } from "next/navigation";
+import Image from "next/image";
 
 export default function EditPost() {
   const { data: session } = useSession();
@@ -99,7 +100,13 @@ export default function EditPost() {
   return (
     <div className="max-w-full mx-auto p-6 mt-8 ml-4 bg-black text-white rounded-lg shadow-lg">
       <div className="flex gap-2 items-center text-3xl font-bold">
-        <TbPhotoPlus />
+            <Image
+            src={"/edit.svg"}
+            alt="edit"
+            width={35}
+            height={35}
+            className=""
+          />
         <span>Edit Post</span>
       </div>
       <form onSubmit={handleSubmit} className="flex flex-col mx-auto mt-8">
