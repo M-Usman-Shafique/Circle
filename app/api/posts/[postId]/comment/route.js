@@ -83,20 +83,6 @@ export async function POST(req) {
 
       const currentCount = snapshot.exists() ? snapshot.val() : 0;
       await set(notificationRef, currentCount + 1);
-
-      // Push notification to Firebase Realtime Database
-      // const notificationDataRef = ref(
-      //   database,
-      //   `notifications/${post.user}/messages/${notification._id}`
-      // );
-      // await set(notificationDataRef, {
-      //   id: notification._id,
-      //   type: notification.type,
-      //   message: notification.message,
-      //   fromUser: session.user.name,
-      //   postId: postId,
-      //   createdAt: notification.createdAt.toISOString(),
-      // });
     }
 
     return NextResponse.json({

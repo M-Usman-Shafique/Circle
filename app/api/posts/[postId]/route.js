@@ -5,6 +5,8 @@ import Post from "@/models/Post";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import cloudinary from "@/lib/cloudinary";
+import Comment from "@/models/Comment"; 
+import { database, ref, remove } from "@/lib/firebase";
 
 export async function GET(req) {
   await dbConnect();
@@ -104,13 +106,6 @@ export async function PUT(req) {
     post.caption = caption || undefined;
     post.images = updatedImages;
 
-    // if (caption && caption.trim() !== "") {
-    //   post.caption = caption;
-    // } else {
-    //   post.caption = ""; // Remove caption if not provided
-    // }
-
-    // Save updated post
     await post.save();
 
     return NextResponse.json(post, { status: 200 });
@@ -150,6 +145,16 @@ export async function DELETE(req) {
         { status: 404 }
       );
     }
+
+        // Delete comments from MongoDB and Firebase
+        if (post.comments && post.comments.length > 0) {
+          // Delete comments from MongoDB
+          await Comment.deleteMany({ _id: { $in: post.comments } });
+    
+          // Delete comments from Firebase
+          const commentsRef = ref(database, `posts/${postId}/comments`);
+          await remove(commentsRef);
+        }
 
     // Delete images from Cloudinary
     if (post.images && post.images.length > 0) {

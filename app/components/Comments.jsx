@@ -20,29 +20,18 @@ export default function Comments({ postId, initialComments, fetchComments }) {
   const [editingCommentId, setEditingCommentId] = useState(null);
   const [editingCommentText, setEditingCommentText] = useState("");
 
-  // useEffect(() => {
-  //   // Firebase real-time listener for comments
-  //   const commentsRef = ref(database, `posts/${postId}/comments`);
-  //   onValue(commentsRef, (snapshot) => {
-  //     const data = snapshot.val();
-  //     if (data) {
-  //       const updatedComments = Object.values(data);
-  //       setComments(updatedComments);
-  //     }
-  //   });
-  // }, [postId]);
-
   useEffect(() => {
     const commentsRef = ref(database, `posts/${postId}/comments`);
 
     const unsubscribe = onValue(commentsRef, (snapshot) => {
       const data = snapshot.val();
       if (data) {
-        // Convert Firebase data to an array of comments
-        const updatedComments = Object.keys(data).map(key => data[key]);
+        const updatedComments = Object.keys(data).map(key => ({
+          ...data[key],
+          id: data[key].id || data[key]._id
+        }));
         setComments(updatedComments);
       } else {
-        // No comments
         setComments([]);
       }
     });
@@ -112,7 +101,6 @@ export default function Comments({ postId, initialComments, fetchComments }) {
       });
       const data = await res.json();
       if (data.success) {
-        // fetchComments(postId);
         console.log("deleted")
       }
       setIsLoading(false);
@@ -139,16 +127,17 @@ export default function Comments({ postId, initialComments, fetchComments }) {
     <div className="flex flex-col mt-6 border-t border-slate-700">
       {comments.map((comment) => {
         // console.log("comment:", comment)
+        const commentId = comment.id || comment._id;
         const commentDate = new Date(comment.createdAt).toLocaleString();
         const formattedCommentDate = multiFormatDateString(commentDate);
         const userComment = comment.user?.username || "Unknown User";
         const firstLetter = userComment.charAt(0).toUpperCase();
         const avatarLetter = getAvatarBgColor(firstLetter);
-        const isEditing = editingCommentId === comment.id;
-        // console.log("ID:", comment.id)
+        const isEditing = editingCommentId === commentId;
+        // console.log("commentId:", commentId)
 
         return (
-          <div key={comment.id} className="mt-4 flex items-start">
+          <div key={commentId} className="mt-4 flex items-start">
             <div className="flex space-x-2">
               <div
                 className={`w-9 h-9 flex items-center justify-center rounded-full text-black font-semibold ${avatarLetter}`}

@@ -4,7 +4,6 @@ import { multiFormatDateString } from "@/lib/date";
 import { BsThreeDots } from "react-icons/bs";
 import { getAvatarBgColor } from "@/lib/Avatar";
 import { AiOutlineComment } from "react-icons/ai";
-import { FaRegComments } from "react-icons/fa6";
 import { AiOutlineHeart, AiFillHeart } from "react-icons/ai";
 import { GoTrash } from "react-icons/go";
 import Comments from "./Comments";
