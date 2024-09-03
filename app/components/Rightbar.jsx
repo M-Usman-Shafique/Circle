@@ -4,14 +4,21 @@ import { useSession } from "next-auth/react";
 import { useFollowUsers } from "@/app/hooks/useFollowUsers";
 import { getAvatarBgColor } from "@/lib/Avatar";
 import Link from "next/link";
+import Loading from "./Loading";
 
 export default function Rightbar() {
   const { data: session } = useSession();
   const { loading, users, handleFollow } = useFollowUsers(session?.user.id);
 
+  if (loading) {
+    return <Loading />;
+  }
+
+  const followedUsers = users.filter(user => user.isFollowing);
+
   return (
     <div className="bg-[#09090A] fixed right-0 top-0 min-h-screen min-w-16 sm:min-w-20 lg:min-w-64 overflow-y-auto flex flex-col items-center p-4 space-y-4">
-      {users.map((user) => (
+      {followedUsers.map((user) => (
         <Link href={`/profile/${user._id}`} key={user._id} className="w-full">
         <div className="user-card px-4 py-6 bg-black border border-gray-700 rounded-2xl shadow-lg flex flex-col items-center space-y-2">
           <div className={`w-14 h-14 flex items-center justify-center rounded-full text-3xl text-black ${getAvatarBgColor(user.username)}`}>
