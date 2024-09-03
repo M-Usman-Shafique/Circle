@@ -5,6 +5,7 @@ import Comment from "@/models/Comment";
 import Post from "@/models/Post";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+import { database, ref, set, remove } from "@/lib/firebase";
 
 export async function PUT(req, { params }) {
   await dbConnect();
@@ -40,6 +41,21 @@ export async function PUT(req, { params }) {
         { status: 404 }
       );
     }
+
+    // Update the comment in Firebase
+    const commentRef = ref(
+      database,
+      `posts/${updatedComment.post}/comments/${updatedComment._id}`
+    );
+    await set(commentRef, {
+      id: updatedComment._id.toString(),
+      text: updatedComment.text,
+      user: {
+        id: updatedComment.user.toString(),
+        username: session.user.name,
+      },
+      createdAt: updatedComment.createdAt.toISOString(),
+    });
 
     return NextResponse.json({
       result: "Comment updated successfully.",
@@ -89,6 +105,13 @@ export async function DELETE(req, { params }) {
     await Post.findByIdAndUpdate(deletedComment.post, {
       $pull: { comments: deletedComment._id },
     });
+
+    // Remove the comment from Firebase
+    const commentRef = ref(
+      database,
+      `posts/${deletedComment.post}/comments/${deletedComment._id}`
+    );
+    await remove(commentRef);
 
     return NextResponse.json({
       result: "Comment deleted successfully.",

@@ -8,6 +8,7 @@ import { RiLoader2Line } from "react-icons/ri";
 import { HiOutlineDotsVertical } from "react-icons/hi";
 import { getAvatarBgColor } from "@/lib/Avatar";
 import { useSession } from "next-auth/react";
+import { database, ref, onValue } from "@/lib/firebase";
 
 export default function Comments({ postId, initialComments, fetchComments }) {
   const { data: session } = useSession();
@@ -19,9 +20,36 @@ export default function Comments({ postId, initialComments, fetchComments }) {
   const [editingCommentId, setEditingCommentId] = useState(null);
   const [editingCommentText, setEditingCommentText] = useState("");
 
+  // useEffect(() => {
+  //   // Firebase real-time listener for comments
+  //   const commentsRef = ref(database, `posts/${postId}/comments`);
+  //   onValue(commentsRef, (snapshot) => {
+  //     const data = snapshot.val();
+  //     if (data) {
+  //       const updatedComments = Object.values(data);
+  //       setComments(updatedComments);
+  //     }
+  //   });
+  // }, [postId]);
+
   useEffect(() => {
-    setComments(initialComments);
-  }, [initialComments]);
+    const commentsRef = ref(database, `posts/${postId}/comments`);
+
+    const unsubscribe = onValue(commentsRef, (snapshot) => {
+      const data = snapshot.val();
+      if (data) {
+        // Convert Firebase data to an array of comments
+        const updatedComments = Object.keys(data).map(key => data[key]);
+        setComments(updatedComments);
+      } else {
+        // No comments
+        setComments([]);
+      }
+    });
+  
+    return () => unsubscribe();
+  }, [postId]);
+  
 
   const handleCommentSubmit = async (e) => {
     e.preventDefault();
@@ -46,11 +74,11 @@ export default function Comments({ postId, initialComments, fetchComments }) {
 
   const handleEditComment = (commentId) => {
     setEditingCommentId(commentId);
-    const comment = comments.find((comment) => comment._id === commentId);
+    const comment = comments.find((comment) => comment.id === commentId);
     setEditingCommentText(comment?.text || "");
   };
 
-  const handleUpdateComment = async (commentId, e) => {
+  const handleUpdateComment = async (                                            commentId, e) => {
     e.preventDefault();
     setIsLoading(true);
     try {
@@ -84,7 +112,8 @@ export default function Comments({ postId, initialComments, fetchComments }) {
       });
       const data = await res.json();
       if (data.success) {
-        fetchComments(postId);
+        // fetchComments(postId);
+        console.log("deleted")
       }
       setIsLoading(false);
     } catch (error) {
@@ -115,10 +144,11 @@ export default function Comments({ postId, initialComments, fetchComments }) {
         const userComment = comment.user?.username || "Unknown User";
         const firstLetter = userComment.charAt(0).toUpperCase();
         const avatarLetter = getAvatarBgColor(firstLetter);
-        const isEditing = editingCommentId === comment._id;
+        const isEditing = editingCommentId === comment.id;
+        // console.log("ID:", comment.id)
 
         return (
-          <div key={comment._id} className="mt-4 flex items-start">
+          <div key={comment.id} className="mt-4 flex items-start">
             <div className="flex space-x-2">
               <div
                 className={`w-9 h-9 flex items-center justify-center rounded-full text-black font-semibold ${avatarLetter}`}
@@ -131,24 +161,24 @@ export default function Comments({ postId, initialComments, fetchComments }) {
                   <span className="text-gray-400 text-sm">
                     {formattedCommentDate}
                   </span>
-                  {comment.user?._id === session?.user.id && !isEditing && (
+                  {comment.user?.id === session?.user.id && !isEditing && (
                     <HiOutlineDotsVertical
                       onClick={() =>
                         setDropdownOpen(
-                          dropdownOpen === comment._id ? null : comment._id
+                          dropdownOpen === comment.id ? null : comment.id
                         )
                       }
                       className="absolute top-5 right-2 opacity-40 cursor-pointer text-lg"
                     />
                   )}
-                  {dropdownOpen === comment._id && !isEditing && (
+                  {dropdownOpen === comment.id && !isEditing && (
                     <div
                       ref={dropdownRef}
                       className="absolute top-6 -right-24 bg-black text-white rounded-lg shadow-lg border border-gray-700 z-50"
                     >
                       <button
                         onClick={() => {
-                          handleEditComment(comment._id);
+                          handleEditComment(comment.id);
                           setDropdownOpen(null);
                         }}
                         className="flex items-center pr-5 py-2 pl-2 w-full hover:bg-slate-900 rounded-t-md text-[#877EFF] border-b border-gray-800"
@@ -164,7 +194,7 @@ export default function Comments({ postId, initialComments, fetchComments }) {
                       </button>
                       <button
                         onClick={() => {
-                          handleDeleteComment(comment._id);
+                          handleDeleteComment(comment.id);
                           setDropdownOpen(null);
                         }}
                         className="flex items-center pr-5 py-2 pl-2 w-full hover:bg-slate-900 rounded-b-md text-red-600"
@@ -175,7 +205,7 @@ export default function Comments({ postId, initialComments, fetchComments }) {
                   )}
                 </div>
                 {isEditing ? (
-                  <form onSubmit={(e) => handleUpdateComment(comment._id, e)}>
+                  <form onSubmit={(e) => handleUpdateComment(comment.id, e)}>
                     <input
                       type="text"
                       value={editingCommentText}

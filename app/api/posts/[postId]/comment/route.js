@@ -6,7 +6,7 @@ import Post from "@/models/Post";
 import Notification from "@/models/Notification";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
-import { database, ref, get, set } from "@/lib/firebase";
+import { database, ref, get, set, onValue } from "@/lib/firebase";
 
 export async function POST(req) {
   await dbConnect();
@@ -44,6 +44,24 @@ export async function POST(req) {
 
     const post = await Post.findById(postId);
 
+    // Push the comment to Firebase Realtime Database
+    const commentRef = ref(
+      database,
+      `posts/${postId}/comments/${newComment._id}`
+    );
+
+    const commentIdString = newComment._id.toString();
+    await set(commentRef, {
+      _id: commentIdString,
+      id: commentIdString,
+      text: newComment.text,
+      user: {
+        id: session.user.id,
+        username: session.user.name,
+      },
+      createdAt: newComment.createdAt.toISOString(),
+    });
+
     if (session.user.id !== post.user.toString()) {
       const notification = new Notification({
         type: "comment",
@@ -65,6 +83,20 @@ export async function POST(req) {
 
       const currentCount = snapshot.exists() ? snapshot.val() : 0;
       await set(notificationRef, currentCount + 1);
+
+      // Push notification to Firebase Realtime Database
+      // const notificationDataRef = ref(
+      //   database,
+      //   `notifications/${post.user}/messages/${notification._id}`
+      // );
+      // await set(notificationDataRef, {
+      //   id: notification._id,
+      //   type: notification.type,
+      //   message: notification.message,
+      //   fromUser: session.user.name,
+      //   postId: postId,
+      //   createdAt: notification.createdAt.toISOString(),
+      // });
     }
 
     return NextResponse.json({
