@@ -171,6 +171,7 @@ export default function PostCard({
           postId={post._id}
           initialComments={post.comments}
           fetchComments={onFetchComments}
+          commentBar={commentBar}
         />
       )}
     </div>

@@ -9,4 +9,4 @@ After signing up to my app, the user can post caption, images & both combine. I 
 
 
 
-Note: Don't give entire code. Just give necessary changes.
+Note: Don't give the entire code. Just give necessary changes.

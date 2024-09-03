@@ -10,15 +10,28 @@ import { getAvatarBgColor } from "@/lib/Avatar";
 import { useSession } from "next-auth/react";
 import { database, ref, onValue } from "@/lib/firebase";
 
-export default function Comments({ postId, initialComments, fetchComments }) {
+export default function Comments({
+  postId,
+  commentBar,
+  initialComments,
+  fetchComments,
+}) {
   const { data: session } = useSession();
-  const [comments, setComments] = useState(initialComments)
+  const [comments, setComments] = useState(initialComments);
   const [newComment, setNewComment] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(null);
   const dropdownRef = useRef(null);
   const [editingCommentId, setEditingCommentId] = useState(null);
   const [editingCommentText, setEditingCommentText] = useState("");
+  const inputRef = useRef(null);
+  const editInputRef = useRef(null);
+
+  useEffect(() => {
+    if (commentBar === postId && inputRef.current) {
+      inputRef.current.focus();
+    }
+  }, [commentBar, postId]);
 
   useEffect(() => {
     const commentsRef = ref(database, `posts/${postId}/comments`);
@@ -26,19 +39,24 @@ export default function Comments({ postId, initialComments, fetchComments }) {
     const unsubscribe = onValue(commentsRef, (snapshot) => {
       const data = snapshot.val();
       if (data) {
-        const updatedComments = Object.keys(data).map(key => ({
+        const updatedComments = Object.keys(data).map((key) => ({
           ...data[key],
-          id: data[key].id || data[key]._id
+          id: data[key].id || data[key]._id,
         }));
         setComments(updatedComments);
       } else {
         setComments([]);
       }
     });
-  
+
     return () => unsubscribe();
   }, [postId]);
-  
+
+  useEffect(() => {
+    if (editInputRef.current) {
+      editInputRef.current.focus();
+    }
+  }, [editingCommentId]);
 
   const handleCommentSubmit = async (e) => {
     e.preventDefault();
@@ -67,7 +85,7 @@ export default function Comments({ postId, initialComments, fetchComments }) {
     setEditingCommentText(comment?.text || "");
   };
 
-  const handleUpdateComment = async (                                            commentId, e) => {
+  const handleUpdateComment = async (commentId, e) => {
     e.preventDefault();
     setIsLoading(true);
     try {
@@ -101,7 +119,7 @@ export default function Comments({ postId, initialComments, fetchComments }) {
       });
       const data = await res.json();
       if (data.success) {
-        console.log("deleted")
+        console.log("deleted");
       }
       setIsLoading(false);
     } catch (error) {
@@ -144,7 +162,7 @@ export default function Comments({ postId, initialComments, fetchComments }) {
               >
                 {firstLetter}
               </div>
-              <div className="comment-bubble relative flex flex-col flex-wrap rounded-full rounded-tl-none bg-gray-800 pl-5 pr-10 py-2 max-w-96 break-words">
+              <div className="comment-bubble relative flex flex-col flex-wrap rounded-full rounded-tl-none border border-gray-700 pl-5 pr-10 py-2 max-w-96 break-words">
                 <div className="flex flex-wrap gap-3 items-center">
                   <span className="font-semibold text-sm">{userComment}</span>
                   <span className="text-gray-400 text-sm">
@@ -194,11 +212,14 @@ export default function Comments({ postId, initialComments, fetchComments }) {
                   )}
                 </div>
                 {isEditing ? (
-                  <form onSubmit={(e) => handleUpdateComment(comment.id, e)}>
+                  <form
+                    onSubmit={(e) => handleUpdateComment(comment.id, e)}
+                  >
                     <input
                       type="text"
                       value={editingCommentText}
                       required
+                      ref={editInputRef}
                       onChange={(e) => setEditingCommentText(e.target.value)}
                       className="bg-transparent outline-none w-full text-white mt-2"
                     />
@@ -226,13 +247,17 @@ export default function Comments({ postId, initialComments, fetchComments }) {
           </div>
         );
       })}
-      <form onSubmit={handleCommentSubmit} className="flex mt-4 items-center">
+      <form
+        onSubmit={handleCommentSubmit}
+        className="flex mt-4 items-center"
+      >
         <input
           type="text"
           value={newComment}
           onChange={(e) => setNewComment(e.target.value)}
           placeholder="Add a comment..."
           required
+          ref={inputRef}
           className="flex-grow px-4 py-3 bg-transparent text-white rounded-full border border-slate-700 outline-none focus:border-[#877EFF] mr-2"
         />
         <button type="submit" className="text-[#877EFF]">
