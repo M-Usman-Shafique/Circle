@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-    // Other configurations can go here
+  images : {
+    domains : ["res.cloudinary.com"]
+},
   };
   
   export default nextConfig;
