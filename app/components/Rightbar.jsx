@@ -5,10 +5,14 @@ import { useFollowUsers } from "@/app/hooks/useFollowUsers";
 import { getAvatarBgColor } from "@/lib/Avatar";
 import Link from "next/link";
 import Loading from "./Loading";
+import { usePathname } from "next/navigation";
 
 export default function Rightbar() {
   const { data: session } = useSession();
+  const pathname = usePathname();
   const { loading, users, handleFollow } = useFollowUsers(session?.user.id);
+
+  if (pathname === "/signin" || pathname === "/signup") return null;
 
   if (loading) {
     return <Loading />;

@@ -62,7 +62,7 @@ export default function PostCard({
 return (
   <div
     key={post._id}
-    className="post-card relative bg-black text-white p-4 md:p-6 rounded-2xl border border-gray-700 shadow-lg max-w-full md:max-w-[600px] mx-auto"
+    className="post-card relative bg-[#09090A] text-white p-4 md:p-6 rounded-2xl border border-gray-800 shadow-lg max-w-full md:max-w-[600px] mx-auto"
   >
     {isUserPost && (
       <div className="relative">
