@@ -238,7 +238,7 @@ export default function Leftbar() {
           href="/createPost"
           onMouseEnter={() => handleMouseEnter("createPost")}
           onMouseLeave={handleMouseLeave}
-          className={`flex flex-col items-center p-2 rounded-md ${
+          className={`flex flex-col items-center p-[10px] rounded-md ${
             isActive("/createPost") ? "bg-[#7C67FE]" : "hover:bg-[#7C67FE]"
           }`}
         >
@@ -257,7 +257,7 @@ export default function Leftbar() {
           href="/people"
           onMouseEnter={() => handleMouseEnter("people")}
           onMouseLeave={handleMouseLeave}
-          className={`flex flex-col items-center p-2 rounded-md ${
+          className={`flex flex-col items-center p-[10px] rounded-md ${
             isActive("/people") ? "bg-[#7C67FE]" : "hover:bg-[#7C67FE]"
           }`}
         >
