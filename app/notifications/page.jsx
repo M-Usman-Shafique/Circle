@@ -34,26 +34,28 @@ export default function Notifications() {
   const handleDelete = async (id) => {
     const session = await getSession();
     if (!session) return;
-    setLoading(true);
 
     try {
       await fetch(`/api/notifications/${id}`, { method: "DELETE" });
       setNotifications(
         notifications.filter((notification) => notification._id !== id)
       );
-        // Remove notification from Firebase as well
-        const notificationRef = ref(database, `notifications/${session.user.id}/${id}`);
-        await remove(notificationRef);
-      } catch (error) {
-        console.error("Failed to delete notification:", error);
-      } finally {
-        setLoading(false);
-      }
+      // Remove notification from Firebase as well
+      const notificationRef = ref(
+        database,
+        `notifications/${session.user.id}/${id}`
+      );
+      await remove(notificationRef);
+    } catch (error) {
+      console.error("Failed to delete notification:", error);
+    } finally {
     }
+  };
 
   const markAllAsRead = async () => {
     const session = await getSession();
     if (!session) return;
+    if (notifications.length === 0) return;
     setLoading(true);
 
     await fetch("/api/notifications/read-delete", { method: "PATCH" });
@@ -61,30 +63,34 @@ export default function Notifications() {
       notifications.map((notification) => ({ ...notification, isRead: true }))
     );
 
-       // Reset the unread count to zero in Firebase
-    const notificationCountRef = ref(database, `notifications/${session.user.id}/unreadCount`);
+    // Reset the unread count to zero in Firebase
+    const notificationCountRef = ref(
+      database,
+      `notifications/${session.user.id}/unreadCount`
+    );
     await set(notificationCountRef, 0);
-    setLoading(false)
+    setLoading(false);
   };
 
   const deleteAllNotifications = async () => {
     const session = await getSession();
     if (!session) return;
+    if (notifications.length === 0) return;
     setLoading(true);
 
     await fetch("/api/notifications/read-delete", { method: "DELETE" });
-      // Then, delete notifications from Firebase
-      const notificationsRef = ref(database, `notifications/${session.user.id}`);
-      try {
-        // Remove all notifications from Firebase
-        await remove(notificationsRef);
-        setNotifications([]);
-      } catch (error) {
-        console.error("Failed to delete notifications from Firebase:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
+    // Then, delete notifications from Firebase
+    const notificationsRef = ref(database, `notifications/${session.user.id}`);
+    try {
+      // Remove all notifications from Firebase
+      await remove(notificationsRef);
+      setNotifications([]);
+    } catch (error) {
+      console.error("Failed to delete notifications from Firebase:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   if (loading) return <Loading />;
 

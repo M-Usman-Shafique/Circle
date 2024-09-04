@@ -7,6 +7,7 @@ import PostCard from "@/app/components/PostCard";
 import { useSession } from "next-auth/react";
 import Loading from "@/app/components/Loading";
 import Link from "next/link";
+import { useFollow } from "@/context/FollowContext";
 
 export default function Profile() {
   const { userId } = useParams();
@@ -16,6 +17,7 @@ export default function Profile() {
   const [isFollowing, setIsFollowing] = useState(false);
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+  const { users, fetchUsers } = useFollow();
 
   useEffect(() => {
     if (!userId) return;
@@ -49,9 +51,29 @@ export default function Profile() {
 
     fetchUserDetails();
     fetchUserPosts();
-  }, [userId]);
+  }, [userId, users]);
 
-  const handleFollow = async () => {
+  // const handleFollow = async () => {
+  //   setLoading(true);
+  //   try {
+  //     const response = await fetch(`/api/users/${userId}/follow`, {
+  //       method: "PATCH",
+  //     });
+
+  //     if (response.ok) {
+  //       const data = await response.json();
+  //       setIsFollowing(data.isFollowing);
+  //     } else {
+  //       console.error("Failed to follow/unfollow user");
+  //     }
+  //   } catch (error) {
+  //     console.error("Error following/unfollowing user:", error);
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
+
+  const handleFollowClick = async () => {
     setLoading(true);
     try {
       const response = await fetch(`/api/users/${userId}/follow`, {
@@ -61,6 +83,7 @@ export default function Profile() {
       if (response.ok) {
         const data = await response.json();
         setIsFollowing(data.isFollowing);
+        fetchUsers();  // Refresh users in context
       } else {
         console.error("Failed to follow/unfollow user");
       }
@@ -69,7 +92,7 @@ export default function Profile() {
     } finally {
       setLoading(false);
     }
-  };
+  }
 
   const handleEditPost = (postId) => {
     router.push(`/posts/${postId}/editPost`);
@@ -156,7 +179,7 @@ export default function Profile() {
               <div>
                 {session && session.user.id !== userId ? (
                   <button
-                    onClick={handleFollow}
+                    onClick={handleFollowClick}
                     disabled={loading}
                     className={`${
                       isFollowing ? "border border-slate-600" : "bg-[#877EFF]"

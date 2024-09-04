@@ -6,8 +6,7 @@ export const FollowProvider = ({ children }) => {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(false);
   const [loadingBtn, setLoadingBtn] = useState(false);
-
-  useEffect(() => {
+  
     const fetchUsers = async () => {
       setLoading(true);
       try {
@@ -20,9 +19,10 @@ export const FollowProvider = ({ children }) => {
         setLoading(false);
       }
     };
-
-    fetchUsers();
-  }, []);
+  
+    useEffect(() => {
+      fetchUsers();
+    }, []);
 
   const handleFollow = async (userId, e) => {
     if (e) {
@@ -55,7 +55,7 @@ export const FollowProvider = ({ children }) => {
   };
 
   return (
-    <FollowContext.Provider value={{ users, loading, loadingBtn, handleFollow }}>
+    <FollowContext.Provider value={{ users, loading, loadingBtn, handleFollow, fetchUsers }}>
       {children}
     </FollowContext.Provider>
   );

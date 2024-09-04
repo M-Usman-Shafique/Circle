@@ -42,7 +42,6 @@ export default function Leftbar() {
   }, [session]);
 
   if (status === "loading") {
-    console.log("Loading...");
     return <Loading />;
   }
 

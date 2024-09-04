@@ -24,7 +24,7 @@ export default function Rightbar() {
     <div className="bg-[#09090A] fixed right-0 top-0 min-h-screen min-w-16 sm:min-w-20 lg:min-w-64 overflow-y-auto flex flex-col items-center p-4 space-y-4">
       <h1 className="text-xl font-bold">Following</h1>
       {followedUsers.length === 0 ? (
-        <p className="text-gray-400">You're not following anyone yet.</p>
+        <p className="text-gray-500">You're not following anyone.</p>
       ) : (
         followedUsers.map((user) => (
           <Link href={`/profile/${user._id}`} key={user._id} className="w-full">
