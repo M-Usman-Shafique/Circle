@@ -98,7 +98,7 @@ export default function EditPost() {
   };
 
   return (
-    <div className="max-w-full mt-14 mb-20 lg:mb-5 bg-black text-white rounded-lg shadow-lg">
+    <div className="max-w-full mx-3 md:mx-auto mt-20 md:mt-14 mb-20 md:mb-5 bg-black text-white rounded-lg shadow-lg">
       <div className="flex gap-2 items-center text-3xl font-bold">
         <Image
           src={"/edit.svg"}
@@ -111,7 +111,7 @@ export default function EditPost() {
       </div>
       <form
         onSubmit={handleSubmit}
-        className="flex flex-col mt-8 mx-3 lg:mx-auto"
+        className="flex flex-col mt-8"
       >
         <div className="mb-4">
           <textarea

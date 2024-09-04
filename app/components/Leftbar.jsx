@@ -220,7 +220,7 @@ export default function Leftbar() {
       </div>
 
       {/* Footer for small screens */}
-      <footer className="sm:hidden bg-[#09090A] text-white fixed bottom-0 left-0 w-full flex overflow-x-auto justify-between items-center p-2 z-50 space-x-4">
+      <footer className="sm:hidden bg-[#09090A] text-white fixed bottom-0 left-0 w-full flex overflow-x-auto justify-between items-center p-2 z-50">
         <Link
           href="/"
           className={`flex flex-col items-center ${
@@ -228,11 +228,11 @@ export default function Leftbar() {
           } group p-2 rounded-md`}
         >
           <GoHome
-            className={`group-hover:text-white text-2xl ${
+            className={`group-hover:text-white text-4xl ${
               isActive("/") ? "text-white" : "text-[#7C67FE]"
             }`}
           />
-          <span className="text-xs">Home</span>
+          {/* <span className="text-xs">Home</span> */}
         </Link>
         <Link
           href="/createPost"
@@ -242,37 +242,35 @@ export default function Leftbar() {
             isActive("/createPost") ? "bg-[#7C67FE]" : "hover:bg-[#7C67FE]"
           }`}
         >
-          <Image
+          <img
             src={
               isActive("/createPost") || hoveredLink === "createPost"
                 ? "/createW.svg"
                 : "/create.svg"
             }
             alt="create-icon"
-            width={22}
-            height={22}
+            className="w-8 h-auto"
           />
-          <span className="text-xs">Create</span>
+          {/* <span className="text-xs">Create</span> */}
         </Link>
         <Link
           href="/people"
-          onMouseEnter={() => handleMouseEnter("createPost")}
+          onMouseEnter={() => handleMouseEnter("people")}
           onMouseLeave={handleMouseLeave}
           className={`flex flex-col items-center p-2 rounded-md ${
             isActive("/people") ? "bg-[#7C67FE]" : "hover:bg-[#7C67FE]"
           }`}
         >
-          <Image
+          <img
             src={
-              isActive("/people") || hoveredLink === "createPost"
+              isActive("/people") || hoveredLink === "people"
                 ? "/peopleW.svg"
                 : "/people.svg"
             }
             alt="people-icon"
-            width={21}
-            height={21}
+            className="w-8 h-auto"
           />
-          <span className="text-xs">People</span>
+          {/* <span className="text-xs">People</span> */}
         </Link>
         <Link
           href="/notifications"
@@ -281,11 +279,11 @@ export default function Leftbar() {
           } group p-2 rounded-md`}
         >
           <IoMdNotificationsOutline
-            className={`group-hover:text-white text-2xl ${
+            className={`group-hover:text-white text-4xl ${
               isActive("/notifications") ? "text-white" : "text-[#7C67FE]"
             }`}
           />
-          <span className="text-xs">Notify</span>
+          {/* <span className="text-xs">Notify</span> */}
         </Link>
         <Link
           href="/messages"
@@ -294,18 +292,18 @@ export default function Leftbar() {
           } group p-2 rounded-md`}
         >
           <IoChatbubbleEllipsesOutline
-            className={`group-hover:text-white text-2xl ${
+            className={`group-hover:text-white text-4xl ${
               isActive("/messages") ? "text-white" : "text-[#7C67FE]"
             }`}
           />
-          <span className="text-xs">Messages</span>
+          {/* <span className="text-xs">Messages</span> */}
         </Link>
         <button
           onClick={handleSignOut}
           className="flex flex-col items-center group p-2 rounded-md hover:bg-[#7C67FE]"
         >
-          <RiLogoutCircleLine className="group-hover:text-white text-2xl text-[#7C67FE]" />
-          <span className="text-xs">Logout</span>
+          <RiLogoutCircleLine className="group-hover:text-white text-4xl text-[#7C67FE]" />
+          {/* <span className="text-xs">Logout</span> */}
         </button>
       </footer>
     </>
