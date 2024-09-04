@@ -93,30 +93,30 @@ export default function Posts() {
     }
   };
 
-  return (
-    <div className="posts-container px-4 sm:px-6 lg:px-8 py-6">
-      <div className="post-list space-y-6 max-w-full md:max-w-[600px] mx-auto">
-        <h1 className="text-3xl font-bold mb-4 text-center md:text-left">
-          Home Feed
-        </h1>
-        {loading ? (
-          <div className="flex justify-center items-center h-[70vh] w-full">
-            <Loading />
-          </div>
-        ) : (
-          posts.map((post) => (
-            <PostCard
-              key={post._id}
-              post={post}
-              session={session}
-              onEdit={handleEditPost}
-              onDelete={handleDeletePost}
-              onLike={handleLikePost}
-              onFetchComments={fetchComments}
-            />
-          ))
-        )}
+   return (
+      <div className="w-full px-4 sm:px-6 lg:px-8 py-6">
+        <div className="space-y-6">
+          <h1 className="text-3xl font-bold mb-4 text-center md:text-left">
+            Home Feed
+          </h1>
+          {loading ? (
+            <div className="flex justify-center items-center h-[70vh] w-full">
+              <Loading />
+            </div>
+          ) : (
+            posts.map((post) => (
+              <PostCard
+                key={post._id}
+                post={post}
+                session={session}
+                onEdit={handleEditPost}
+                onDelete={handleDeletePost}
+                onLike={handleLikePost}
+                onFetchComments={fetchComments}
+              />
+            ))
+          )}
+        </div>
       </div>
-    </div>
   );
 }

@@ -70,50 +70,176 @@ export default function Leftbar() {
     : "?";
 
   return (
-    <div className="hidden lg:block">
-    <div className="bg-[#09090A] text-white fixed left-0 top-0 h-screen min-w-16 sm:min-w-20 lg:min-w-64 overflow-y-auto hide-scroll flex flex-col p-4">
-      <div className="mb-8">
-        <Link href="/" className="cursor-pointer">
-          <div className="mb-10 mt-6">
-            <img src="/logo.png" alt="logo" className="w-[170px] h-auto" />
+    <>
+      {/* Header for small screens */}
+      <header className="sm:hidden bg-[#09090A] text-white fixed top-0 left-0 w-full flex items-center justify-between p-4 z-50">
+        <Link href="/" className="app-logo cursor-pointer">
+          <img src="/logo.png" alt="logo" className="w-[120px] h-auto" />
+        </Link>
+        <Link
+          href={`/profile/${session?.user?.id}`}
+          className="user-avatar cursor-pointer"
+        >
+          <div
+            className={`w-10 h-10 rounded-full text-black flex items-center justify-center text-xl font-semibold ${getAvatarBgColor(
+              userAvatar
+            )}`}
+          >
+            {userAvatar}
           </div>
         </Link>
-        <Link href={`/profile/${session.user.id}`} className="cursor-pointer">
-          <div className="user-avatar flex gap-2">
-            <div
-              className={`w-12 h-12 rounded-full text-black flex items-center justify-center text-2xl font-semibold ${getAvatarBgColor(
-                userAvatar
-              )}`}
+      </header>
+
+      {/* Sidebar for large screens */}
+      <div className="hidden sm:block">
+        <div className="bg-[#09090A] text-white fixed left-0 top-0 h-screen min-w-16 sm:min-w-20 lg:min-w-64 overflow-y-auto hide-scroll flex flex-col p-4">
+          <div className="mb-8">
+            <Link href="/" className="app-logo cursor-pointer">
+              <div className="mb-10 mt-6">
+                <img src="/logo.png" alt="logo" className="w-[170px] h-auto" />
+              </div>
+            </Link>
+            <Link
+              href={`/profile/${session.user.id}`}
+              className="user-avatar cursor-pointer"
             >
-              {userAvatar}
-            </div>
-            <div>
-              <p className="text-lg font-semibold">{session.user.name}</p>
-              <p className="text-sm text-slate-500">{session.user.email}</p>
-            </div>
+              <div className="user-avatar flex gap-2">
+                <div
+                  className={`w-12 h-12 rounded-full text-black flex items-center justify-center text-2xl font-semibold ${getAvatarBgColor(
+                    userAvatar
+                  )}`}
+                >
+                  {userAvatar}
+                </div>
+                <div>
+                  <p className="text-lg font-semibold">{session.user.name}</p>
+                  <p className="text-sm text-slate-500">{session.user.email}</p>
+                </div>
+              </div>
+            </Link>
           </div>
-        </Link>
+          <nav className="flex flex-col space-y-4">
+            <Link
+              href="/"
+              className={`flex items-center gap-2 px-4 py-4 rounded-lg ${
+                isActive("/") ? "bg-[#7C67FE]" : "hover:bg-[#7C67FE]"
+              } group font-semibold`}
+            >
+              <GoHome
+                className={`group-hover:text-white text-2xl mr-1 ${
+                  isActive("/") ? "text-white" : "text-[#7C67FE]"
+                }`}
+              />
+              Home
+            </Link>
+            <Link
+              href="/createPost"
+              onMouseEnter={() => handleMouseEnter("createPost")}
+              onMouseLeave={handleMouseLeave}
+              className={`flex items-center gap-2 px-4 py-4 rounded-lg font-semibold ${
+                isActive("/createPost") ? "bg-[#7C67FE]" : "hover:bg-[#7C67FE]"
+              }`}
+            >
+              <Image
+                src={
+                  isActive("/createPost") || hoveredLink === "createPost"
+                    ? "/createW.svg"
+                    : "/create.svg"
+                }
+                alt="create-icon"
+                width={23}
+                height={23}
+              />
+              Create Post
+            </Link>
+
+            <Link
+              href="/people"
+              onMouseEnter={() => handleMouseEnter("people")}
+              onMouseLeave={handleMouseLeave}
+              className={`flex items-center gap-2 px-4 py-4 rounded-lg font-semibold ${
+                isActive("/people") ? "bg-[#7C67FE]" : "hover:bg-[#7C67FE]"
+              }`}
+            >
+              <Image
+                src={
+                  isActive("/people") || hoveredLink === "people"
+                    ? "/peopleW.svg"
+                    : "/people.svg"
+                }
+                alt="people-icon"
+                width={23}
+                height={23}
+              />
+              People
+            </Link>
+            <Link
+              href="/notifications"
+              className={`relative flex items-center gap-2 px-4 py-4 rounded-lg ${
+                isActive("/notifications")
+                  ? "bg-[#7C67FE]"
+                  : "hover:bg-[#7C67FE]"
+              } group font-semibold`}
+            >
+              <div className="relative">
+                <IoMdNotificationsOutline
+                  className={`group-hover:text-white text-2xl mr-1 ${
+                    isActive("/notifications") ? "text-white" : "text-[#7C67FE]"
+                  }`}
+                />
+                {unreadCount >= 0 && (
+                  <span className="bubble-count absolute -top-2 -right-1 bg-red-500 text-white text-xs rounded-full px-1.5 py-0.5">
+                    {unreadCount}
+                  </span>
+                )}
+              </div>
+              Notifications
+            </Link>
+            <Link
+              href="/messages"
+              className={`flex items-center gap-2 px-4 py-4 rounded-lg ${
+                isActive("/messages") ? "bg-[#7C67FE]" : "hover:bg-[#7C67FE]"
+              } group font-semibold`}
+            >
+              <IoChatbubbleEllipsesOutline
+                className={`group-hover:text-white text-2xl mr-1 ${
+                  isActive("/messages") ? "text-white" : "text-[#7C67FE]"
+                }`}
+              />
+              Messages
+            </Link>
+            <button
+              onClick={handleSignOut}
+              className="flex items-center gap-2 px-4 py-4 rounded-lg w-full text-left hover:bg-[#7C67FE] group font-semibold"
+            >
+              <RiLogoutCircleLine className="text-2xl text-[#7C67FE] mr-1 group-hover:text-white" />
+              Logout
+            </button>
+          </nav>
+        </div>
       </div>
-      <nav className="flex flex-col space-y-4">
+
+      {/* Footer for small screens */}
+      <footer className="sm:hidden bg-[#09090A] text-white fixed bottom-0 left-0 w-full flex overflow-x-auto justify-between items-center p-2 z-50 space-x-4">
         <Link
           href="/"
-          className={`flex items-center gap-2 px-4 py-4 rounded-lg ${
-            isActive("/") ? "bg-[#877EFF]" : "hover:bg-[#877EFF]"
-          } group font-semibold`}
+          className={`flex flex-col items-center ${
+            isActive("/") ? "bg-[#7C67FE]" : "hover:bg-[#7C67FE]"
+          } group p-2 rounded-md`}
         >
           <GoHome
-            className={`group-hover:text-white text-2xl mr-1 ${
-              isActive("/") ? "text-white" : "text-[#877EFF]"
+            className={`group-hover:text-white text-2xl ${
+              isActive("/") ? "text-white" : "text-[#7C67FE]"
             }`}
           />
-          Home
+          <span className="text-xs">Home</span>
         </Link>
         <Link
           href="/createPost"
           onMouseEnter={() => handleMouseEnter("createPost")}
           onMouseLeave={handleMouseLeave}
-          className={`flex items-center gap-2 px-4 py-4 rounded-lg font-semibold ${
-            isActive("/createPost") ? "bg-[#877EFF]" : "hover:bg-[#877EFF]"
+          className={`flex flex-col items-center p-2 rounded-md ${
+            isActive("/createPost") ? "bg-[#7C67FE]" : "hover:bg-[#7C67FE]"
           }`}
         >
           <Image
@@ -123,74 +249,65 @@ export default function Leftbar() {
                 : "/create.svg"
             }
             alt="create-icon"
-            width={23}
-            height={23}
+            width={22}
+            height={22}
           />
-          Create Post
+          <span className="text-xs">Create</span>
         </Link>
-
         <Link
           href="/people"
-          onMouseEnter={() => handleMouseEnter("people")}
+          onMouseEnter={() => handleMouseEnter("createPost")}
           onMouseLeave={handleMouseLeave}
-          className={`flex items-center gap-2 px-4 py-4 rounded-lg font-semibold ${
-            isActive("/people") ? "bg-[#877EFF]" : "hover:bg-[#877EFF]"
+          className={`flex flex-col items-center p-2 rounded-md ${
+            isActive("/people") ? "bg-[#7C67FE]" : "hover:bg-[#7C67FE]"
           }`}
         >
           <Image
             src={
-              isActive("/people") || hoveredLink === "people"
+              isActive("/people") || hoveredLink === "createPost"
                 ? "/peopleW.svg"
                 : "/people.svg"
             }
             alt="people-icon"
-            width={23}
-            height={23}
+            width={21}
+            height={21}
           />
-          People
+          <span className="text-xs">People</span>
         </Link>
         <Link
           href="/notifications"
-          className={`relative flex items-center gap-2 px-4 py-4 rounded-lg ${
-            isActive("/notifications") ? "bg-[#877EFF]" : "hover:bg-[#877EFF]"
-          } group font-semibold`}
+          className={`flex flex-col items-center ${
+            isActive("/notifications") ? "bg-[#7C67FE]" : "hover:bg-[#7C67FE]"
+          } group p-2 rounded-md`}
         >
-          <div className="relative">
-            <IoMdNotificationsOutline
-              className={`group-hover:text-white text-2xl mr-1 ${
-                isActive("/notifications") ? "text-white" : "text-[#877EFF]"
-              }`}
-            />
-            {unreadCount >= 0 && (
-              <span className="bubble-count absolute -top-2 -right-1 bg-red-500 text-white text-xs rounded-full px-1.5 py-0.5">
-                {unreadCount}
-              </span>
-            )}
-          </div>
-          Notifications
+          <IoMdNotificationsOutline
+            className={`group-hover:text-white text-2xl ${
+              isActive("/notifications") ? "text-white" : "text-[#7C67FE]"
+            }`}
+          />
+          <span className="text-xs">Notify</span>
         </Link>
         <Link
           href="/messages"
-          className={`flex items-center gap-2 px-4 py-4 rounded-lg ${
-            isActive("/messages") ? "bg-[#877EFF]" : "hover:bg-[#877EFF]"
-          } group font-semibold`}
+          className={`flex flex-col items-center ${
+            isActive("/messages") ? "bg-[#7C67FE]" : "hover:bg-[#7C67FE]"
+          } group p-2 rounded-md`}
         >
           <IoChatbubbleEllipsesOutline
-            className={`group-hover:text-white text-2xl mr-1 ${
-              isActive("/messages") ? "text-white" : "text-[#877EFF]"
+            className={`group-hover:text-white text-2xl ${
+              isActive("/messages") ? "text-white" : "text-[#7C67FE]"
             }`}
           />
-          Messages
+          <span className="text-xs">Messages</span>
         </Link>
         <button
           onClick={handleSignOut}
-          className="flex items-center gap-2 px-4 py-4 rounded-lg w-full text-left hover:bg-[#877EFF] group font-semibold"
+          className="flex flex-col items-center group p-2 rounded-md hover:bg-[#7C67FE]"
         >
-          <RiLogoutCircleLine className="text-2xl text-[#7C67FE] mr-1 group-hover:text-white" />
-          Logout
+          <RiLogoutCircleLine className="group-hover:text-white text-2xl text-[#7C67FE]" />
+          <span className="text-xs">Logout</span>
         </button>
-      </nav>
-    </div>
-    </div>
+      </footer>
+    </>
   );
 }

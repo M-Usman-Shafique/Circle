@@ -86,8 +86,8 @@ export default function CreatePost() {
   }
 
   return (
-    <div className="max-w-full mx-auto p-6 mt-8 ml-4 bg-black text-white rounded-lg shadow-lg">
-      <div className="flex gap-2 items-center text-3xl font-bold">
+    <div className="max-w-full mt-14 mb-20 lg:mb-5 bg-black text-white rounded-lg shadow-lg">
+      <div className="flex gap-2 items-center text-3xl font-bold justify-center md:justify-start">
         <Image
           src={"/create.svg"}
           alt="create"
@@ -96,7 +96,7 @@ export default function CreatePost() {
         />
         <span>Create Post</span>
       </div>
-      <form onSubmit={handleSubmit} className="flex flex-col mx-auto mt-8">
+      <form onSubmit={handleSubmit} className="flex flex-col mx-2 lg:mx-auto mt-8">
         <div className="mb-4">
           <textarea
             id="caption"
@@ -163,22 +163,18 @@ export default function CreatePost() {
             />
           </label>
         </div>
-        <div className="flex gap-3">
+        <div className="flex gap-1 justify-center md:justify-start">
           <button
             type="button"
             onClick={handleCancel}
-            className="bg-gray-700 px-4 py-[8px] text-base font-medium text-white rounded-md"
+            className="flex-1 bg-gray-700 px-4 py-[8px] text-base font-medium text-white rounded-md"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={isLoading}
-            className={`px-4 py-2 text-base font-medium text-white rounded-md ${
-              isLoading
-                ? "bg-indigo-200 text-slate-700 cursor-not-allowed"
-                : "bg-[#877EFF] hover:bg-[#7C67FE] active:scale-95"
-            }`}
+            className="flex-1 px-4 py-2 text-base font-medium text-white rounded-md hover:bg-[#877EFF] bg-[#7C67FE] active:scale-95"
           >
             {isLoading ? "Creating..." : "Create Post"}
           </button>

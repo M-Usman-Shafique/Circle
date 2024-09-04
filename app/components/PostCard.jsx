@@ -1,7 +1,7 @@
 // app/components/PostCard.jsx
 import { useState, useRef, useEffect } from "react";
 import { multiFormatDateString } from "@/lib/date";
-import { BsThreeDots } from "react-icons/bs";
+import { TbDots } from "react-icons/tb";
 import { getAvatarBgColor } from "@/lib/Avatar";
 import { AiOutlineComment } from "react-icons/ai";
 import { AiOutlineHeart, AiFillHeart } from "react-icons/ai";
@@ -62,8 +62,8 @@ export default function PostCard({
 return (
   <div
     key={post._id}
-    className="post-card relative bg-[#09090A] text-white p-4 md:p-6 rounded-2xl border border-gray-800 shadow-lg max-w-full md:max-w-[600px] mx-auto"
-  >
+    className="post-card relative bg-[#09090A] text-white p-4 md:p-6 rounded-2xl border border-gray-800 shadow-lg w-full">
+
     {isUserPost && (
       <div className="relative">
         <button
@@ -72,7 +72,7 @@ return (
             setDropdownOpen(dropdownOpen === post._id ? null : post._id)
           }
         >
-          <BsThreeDots className="text-2xl md:text-3xl" />
+          <TbDots className="text-2xl md:text-3xl" />
         </button>
         {dropdownOpen === post._id && (
           <div

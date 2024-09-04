@@ -20,7 +20,7 @@ export default function EditPost() {
   useEffect(() => {
     const fetchPostData = async () => {
       if (!postId) return;
-  
+
       try {
         const response = await fetch(`/api/posts/${postId}`);
         if (response.ok) {
@@ -36,7 +36,7 @@ export default function EditPost() {
         console.error("Error loading post data:", error);
       }
     };
-  
+
     fetchPostData();
   }, [postId]);
 
@@ -61,24 +61,24 @@ export default function EditPost() {
       return;
     }
     setIsLoading(true);
-  
+
     try {
       const formData = new FormData();
       formData.append("caption", caption);
-  
+
       // Add files that are new (edit-preview)
       files.forEach((file) => {
         formData.append("files", file);
       });
-  
+
       // Add current files (current-preview) that the user still wants to keep
       formData.append("currentImages", JSON.stringify(currentFiles));
-  
+
       const response = await fetch(`/api/posts/${postId}`, {
         method: "PUT",
         body: formData,
       });
-  
+
       if (response.ok) {
         const updatedPost = await response.json();
         // Redirect or show a success message
@@ -91,25 +91,28 @@ export default function EditPost() {
     } finally {
       setIsLoading(false);
     }
-  };  
+  };
 
   const handleCancel = () => {
     router.push("/posts");
   };
 
   return (
-    <div className="max-w-full mx-auto p-6 mt-8 ml-4 bg-black text-white rounded-lg shadow-lg">
+    <div className="max-w-full mt-14 mb-20 lg:mb-5 bg-black text-white rounded-lg shadow-lg">
       <div className="flex gap-2 items-center text-3xl font-bold">
-            <Image
-            src={"/edit.svg"}
-            alt="edit"
-            width={35}
-            height={35}
-            className=""
-          />
+        <Image
+          src={"/edit.svg"}
+          alt="edit"
+          width={35}
+          height={35}
+          className=""
+        />
         <span>Edit Post</span>
       </div>
-      <form onSubmit={handleSubmit} className="flex flex-col mx-auto mt-8">
+      <form
+        onSubmit={handleSubmit}
+        className="flex flex-col mt-8 mx-3 lg:mx-auto"
+      >
         <div className="mb-4">
           <textarea
             id="caption"
@@ -123,7 +126,6 @@ export default function EditPost() {
             }}
             className="hide-scroll w-full min-h-36 p-3 bg-[#101012] rounded-lg text-base text-white placeholder-gray-500 resize-none focus:outline-1 focus:outline-[#877EFF] outline-none"
             placeholder={`What's on your mind, ${session.user.name}?`}
-
           />
           <div className="flex flex-wrap gap-3">
             <div className="edit-preview flex flex-wrap">
@@ -184,10 +186,9 @@ export default function EditPost() {
             className="flex flex-col items-center justify-center w-full h-64 bg-[#101012] rounded-lg cursor-pointer hover:border-[#877EFF]"
           >
             <div className="flex flex-col items-center justify-center pt-5 pb-6">
-              <TbCloudUpload className="text-5xl text-gray-600" />
-              <p className="mb-2 text-sm text-gray-500">
-                <span className="font-semibold">Click to upload</span> or drag
-                and drop
+              <Image src={"/upload.svg"} alt="upload" width={80} height={80} />
+              <p className="my-3 text-sm font-semibold text-gray-500">
+                <span>Click to upload</span> or <span>Drag & drop</span>
               </p>
               <p className="text-xs text-gray-500">SVG, PNG, JPG, GIF</p>
             </div>
@@ -200,21 +201,17 @@ export default function EditPost() {
             />
           </label>
         </div>
-        <div className="flex gap-3">
+        <div className="flex gap-1 justify-center md:justify-start">
           <button
             type="button"
             onClick={handleCancel}
-            className="bg-gray-700 px-4 py-[8px] text-base font-medium text-white rounded-md active:scale-95"
+            className="flex-1 bg-gray-700 px-4 py-[8px] text-base font-medium text-white rounded-md active:scale-95"
           >
             Cancel
           </button>
           <button
             type="submit"
-            className={`px-4 py-2 text-base font-medium text-white rounded-md ${
-              isLoading
-                ? "bg-indigo-200 text-slate-700 cursor-not-allowed"
-                : "bg-[#877EFF] hover:bg-[#7C67FE]"
-            }`}
+            className="flex-1 px-4 py-2 text-base font-medium text-white rounded-md bg-[#7C67FE] hover:bg-[#877EFF]"
             disabled={isLoading}
           >
             {isLoading ? "Updating..." : "Update"}

@@ -10,3 +10,41 @@ After signing up to my app, the user can post caption, images & both combine. I 
 
 
 Note: Don't give the entire code. Just give necessary changes.
+
+
+
+
+
+I made a (vertically scrollable) Leftbar for my social media app (next.js) to navigate into different pages of my app and I'm using it this way:
+// app/clientLayout.js
+"use client";
+import Leftbar from "./components/Leftbar";
+import Rightbar from "./components/Rightbar";
+import { SessionProvider } from "next-auth/react";
+import { FollowProvider } from "@/context/FollowContext";
+
+export default function ClientLayout({ children }) {
+  return (
+    <SessionProvider>
+      <FollowProvider>
+        <Leftbar />
+        <main className="flex-grow md:ml-[210px] lg:ml-[300px] lg:mr-[300px]">
+          {children}
+        </main>
+        <Rightbar />
+      </FollowProvider>
+    </SessionProvider>
+  );
+}
+
+But on small screen devices, I dont want to show this leftbar. Rather I want to make header & footer (position-fixed) navigation menus with the following specifications:
+1. Header menu should have two things:
+a. app-logo on the left corner
+b. user-avatar on the right corner
+2. Footer menu should be horizontally scrollable having all these icons (links):
+a. Home
+b. Create Post
+c. People
+d. Notifications
+e. Messages
+f. Logout

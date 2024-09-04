@@ -21,9 +21,9 @@ export default function Rightbar() {
   }
 
   return (
-    <div className="hidden lg:block">
-    <div className="lg:block bg-[#09090A] fixed right-0 top-0 min-h-screen min-w-16 sm:min-w-20 lg:min-w-64 overflow-y-auto flex flex-col items-center p-4 space-y-4">
-      <h1 className="text-xl font-bold text-center mb-3">Following</h1>
+    <div className="hidden lg:block bg-[#09090A] overflow-y-auto fixed right-0 top-0 min-h-screen min-w-64 p-4">
+    <div className="flex flex-col gap-4 items-center justify-center">
+      <h1 className="text-xl font-bold">Following</h1>
       {followingUsers.length === 0 ? (
         <p className="text-gray-500">You're not following anyone.</p>
       ) : (

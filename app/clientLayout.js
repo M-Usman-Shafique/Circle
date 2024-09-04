@@ -10,7 +10,7 @@ export default function ClientLayout({ children }) {
     <SessionProvider>
       <FollowProvider>
         <Leftbar />
-        <main className="flex-grow ml-[64px] mr-[64px] sm:ml-[80px] sm:mr-[80px] lg:ml-[256px] lg:mr-[256px]">
+        <main className="flex-grow md:ml-[210px] lg:ml-[300px] lg:mr-[300px]">
           {children}
         </main>
         <Rightbar />
