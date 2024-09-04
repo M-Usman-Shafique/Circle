@@ -7,15 +7,17 @@ import PostCard from "@/app/components/PostCard";
 import { useSession } from "next-auth/react";
 import Loading from "@/app/components/Loading";
 import Link from "next/link";
+import { useFollow } from "@/context/FollowContext";
 
 export default function Profile() {
   const { userId } = useParams();
   const [user, setUser] = useState(null);
   const [posts, setPosts] = useState([]);
   const { data: session } = useSession();
-  const [isFollowing, setIsFollowing] = useState(false);
+  // const [isFollowing, setIsFollowing] = useState(false);
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+  const { isFollowing, followUser, unfollowUser } = useFollow();
 
   useEffect(() => {
     if (!userId) return;
@@ -60,7 +62,11 @@ export default function Profile() {
 
       if (response.ok) {
         const data = await response.json();
-        setIsFollowing(data.isFollowing);
+        if (data.isFollowing) {
+          followUser(userId);
+        } else {
+          unfollowUser(userId);
+        }
       } else {
         console.error("Failed to follow/unfollow user");
       }
@@ -159,10 +165,10 @@ export default function Profile() {
                     onClick={handleFollow}
                     disabled={loading}
                     className={`${
-                      isFollowing ? "border border-slate-600" : "bg-[#877EFF]"
+                      isFollowing(userId) ? "border border-slate-600" : "bg-[#877EFF]"
                     } px-6 py-2 rounded-md text-lg font-semibold text-white`}
                   >
-                    {isFollowing ? "Unfollow" : "Follow"}
+                    {isFollowing(userId) ? "Unfollow" : "Follow"}
                   </button>
                 ) : (
                   <Link

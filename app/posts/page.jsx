@@ -95,12 +95,16 @@ export default function Posts() {
 
   return (
     <div className="posts-container px-4 sm:px-6 lg:px-8 py-6">
-      {loading ? (
-        <Loading />
-      ) : (
-        <div className="post-list space-y-6 max-w-full md:max-w-[600px] mx-auto">
-          <h1 className="text-3xl font-bold mb-4 text-center md:text-left">Home Feed</h1>
-          {posts.map((post) => (
+      <div className="post-list space-y-6 max-w-full md:max-w-[600px] mx-auto">
+        <h1 className="text-3xl font-bold mb-4 text-center md:text-left">
+          Home Feed
+        </h1>
+        {loading ? (
+          <div className="flex justify-center items-center h-[70vh] w-full">
+            <Loading />
+          </div>
+        ) : (
+          posts.map((post) => (
             <PostCard
               key={post._id}
               post={post}
@@ -110,9 +114,9 @@ export default function Posts() {
               onLike={handleLikePost}
               onFetchComments={fetchComments}
             />
-          ))}
-        </div>
-      )}
+          ))
+        )}
+      </div>
     </div>
   );
 }

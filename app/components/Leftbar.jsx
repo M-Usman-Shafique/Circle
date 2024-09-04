@@ -8,10 +8,10 @@ import { GoHome } from "react-icons/go";
 import { RiLogoutCircleLine } from "react-icons/ri";
 import { IoChatbubbleEllipsesOutline } from "react-icons/io5";
 import { IoMdNotificationsOutline } from "react-icons/io";
-import Loader from "./Loader";
 import { getAvatarBgColor } from "@/lib/Avatar";
 import { database, ref, onValue, off } from "@/lib/firebase";
 import Image from "next/image";
+import Loading from "./Loading";
 
 export default function Leftbar() {
   const [unreadCount, setUnreadCount] = useState(0);
@@ -41,10 +41,19 @@ export default function Leftbar() {
     };
   }, [session]);
 
+  if (status === "loading") {
+    console.log("Loading...");
+    return <Loading />;
+  }
+
   if (pathname === "/signin" || pathname === "/signup") return null;
 
+  if (status === "unauthenticated") {
+    return null;
+  }
+
   const isActive = (path) => pathname === path;
-  
+
   const handleMouseEnter = (link) => {
     setHoveredLink(link);
   };
@@ -52,14 +61,6 @@ export default function Leftbar() {
   const handleMouseLeave = () => {
     setHoveredLink(null);
   };
-
-  if (status === "loading") {
-    return <Loader />;
-  }
-
-  if (status === "unauthenticated") {
-    return null;
-  }
 
   const handleSignOut = () => {
     signOut({ callbackUrl: "/signin" });
@@ -108,36 +109,46 @@ export default function Leftbar() {
           Home
         </Link>
         <Link
-        href="/createPost"
-        onMouseEnter={() => handleMouseEnter('createPost')}
-        onMouseLeave={handleMouseLeave}
-        className={`flex items-center gap-2 px-4 py-4 rounded-lg font-semibold ${
-          isActive("/createPost") ? "bg-[#877EFF]" : "hover:bg-[#877EFF]"}`}
-      >
-        <Image
-          src={isActive("/createPost") || hoveredLink === 'createPost' ? "/createW.svg" : "/create.svg"}
-          alt="create-icon"
-          width={23}
-          height={23}
-        />
-        Create Post
-      </Link>
+          href="/createPost"
+          onMouseEnter={() => handleMouseEnter("createPost")}
+          onMouseLeave={handleMouseLeave}
+          className={`flex items-center gap-2 px-4 py-4 rounded-lg font-semibold ${
+            isActive("/createPost") ? "bg-[#877EFF]" : "hover:bg-[#877EFF]"
+          }`}
+        >
+          <Image
+            src={
+              isActive("/createPost") || hoveredLink === "createPost"
+                ? "/createW.svg"
+                : "/create.svg"
+            }
+            alt="create-icon"
+            width={23}
+            height={23}
+          />
+          Create Post
+        </Link>
 
-      <Link
-        href="/people"
-        onMouseEnter={() => handleMouseEnter('people')}
-        onMouseLeave={handleMouseLeave}
-        className={`flex items-center gap-2 px-4 py-4 rounded-lg font-semibold ${
-          isActive("/people") ? "bg-[#877EFF]" : "hover:bg-[#877EFF]"}`}
-      >
-        <Image
-          src={isActive("/people") || hoveredLink === 'people' ? "/peopleW.svg" : "/people.svg"}
-          alt="people-icon"
-          width={23}
-          height={23}
-        />
-        People
-      </Link>
+        <Link
+          href="/people"
+          onMouseEnter={() => handleMouseEnter("people")}
+          onMouseLeave={handleMouseLeave}
+          className={`flex items-center gap-2 px-4 py-4 rounded-lg font-semibold ${
+            isActive("/people") ? "bg-[#877EFF]" : "hover:bg-[#877EFF]"
+          }`}
+        >
+          <Image
+            src={
+              isActive("/people") || hoveredLink === "people"
+                ? "/peopleW.svg"
+                : "/people.svg"
+            }
+            alt="people-icon"
+            width={23}
+            height={23}
+          />
+          People
+        </Link>
         <Link
           href="/notifications"
           className={`relative flex items-center gap-2 px-4 py-4 rounded-lg ${
