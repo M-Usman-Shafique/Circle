@@ -70,6 +70,7 @@ export default function Leftbar() {
     : "?";
 
   return (
+    <div className="hidden lg:block">
     <div className="bg-[#09090A] text-white fixed left-0 top-0 h-screen min-w-16 sm:min-w-20 lg:min-w-64 overflow-y-auto hide-scroll flex flex-col p-4">
       <div className="mb-8">
         <Link href="/" className="cursor-pointer">
@@ -189,6 +190,7 @@ export default function Leftbar() {
           Logout
         </button>
       </nav>
+    </div>
     </div>
   );
 }

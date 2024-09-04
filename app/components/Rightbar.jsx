@@ -14,19 +14,20 @@ export default function Rightbar() {
 
   if (pathname === "/signin" || pathname === "/signup") return null;
 
-  const followedUsers = users.filter((user) => user.isFollowing);
+  const followingUsers = users.filter((user) => user.isFollowing);
 
   if (loading) {
     return <Loading />;
   }
 
   return (
-    <div className="bg-[#09090A] fixed right-0 top-0 min-h-screen min-w-16 sm:min-w-20 lg:min-w-64 overflow-y-auto flex flex-col items-center p-4 space-y-4">
-      <h1 className="text-xl font-bold">Following</h1>
-      {followedUsers.length === 0 ? (
+    <div className="hidden lg:block">
+    <div className="lg:block bg-[#09090A] fixed right-0 top-0 min-h-screen min-w-16 sm:min-w-20 lg:min-w-64 overflow-y-auto flex flex-col items-center p-4 space-y-4">
+      <h1 className="text-xl font-bold text-center mb-3">Following</h1>
+      {followingUsers.length === 0 ? (
         <p className="text-gray-500">You're not following anyone.</p>
       ) : (
-        followedUsers.map((user) => (
+        followingUsers.map((user) => (
           <Link href={`/profile/${user._id}`} key={user._id} className="w-full">
             <div className="user-card px-4 py-6 bg-black border border-gray-700 rounded-2xl shadow-lg flex flex-col items-center space-y-2">
               <div
@@ -55,6 +56,7 @@ export default function Rightbar() {
           </Link>
         ))
       )}
+    </div>
     </div>
   );
 }
