@@ -17,7 +17,9 @@ export default function Rightbar() {
   const followingUsers = users.filter((user) => user.isFollowing);
 
   if (loading) {
-    return <Loading />;
+    return (
+      console.log("Loading...")
+    );
   }
 
   return (

@@ -11,13 +11,11 @@ import { IoMdNotificationsOutline } from "react-icons/io";
 import { getAvatarBgColor } from "@/lib/Avatar";
 import { database, ref, onValue, off } from "@/lib/firebase";
 import Loading from "./Loading";
-import { HiOutlineUsers } from "react-icons/hi2";
-import { TbPhotoPlus } from "react-icons/tb";
 import Image from "next/image";
-import Create from "@/public/create.svg"
-import CreateW from "@/public/createW.svg"
-import People from "@/public/people.svg"
-import PeopleW from "@/public/peopleW.svg"
+import Create from "@/public/create.svg";
+import CreateW from "@/public/createW.svg";
+import People from "@/public/people.svg";
+import PeopleW from "@/public/peopleW.svg";
 
 export default function Leftbar() {
   const [unreadCount, setUnreadCount] = useState(0);
@@ -46,7 +44,9 @@ export default function Leftbar() {
   }, [session]);
 
   if (status === "loading") {
-    return <Loading />;
+    return (
+     console.log("Loading...")
+    )
   }
 
   if (pathname === "/signin" || pathname === "/signup") return null;
@@ -100,7 +100,13 @@ export default function Leftbar() {
           <div className="mb-8">
             <Link href="/" className="app-logo cursor-pointer">
               <div className="mb-10 mt-6">
-                <Image src="/logo.png" alt="logo" width={80} height={80} className="w-40 h-auto" />
+                <Image
+                  src="/logo.png"
+                  alt="logo"
+                  width={80}
+                  height={80}
+                  className="w-40 h-auto"
+                />
               </div>
             </Link>
             <Link
@@ -136,33 +142,6 @@ export default function Leftbar() {
               />
               Home
             </Link>
-            {/* <Link
-              href="/createPost"
-              className={`flex items-center gap-2 px-4 py-4 rounded-lg ${
-                isActive("/createPost") ? "bg-[#877EFF]" : "hover:bg-[#877EFF]"
-              } group font-semibold`}
-            >
-              <TbPhotoPlus
-                className={`group-hover:text-white text-2xl mr-1 ${
-                  isActive("/createPost") ? "text-white" : "text-[#877EFF]"
-                }`}
-              />
-              Create Post
-            </Link>
-
-            <Link
-              href="/people"
-              className={`flex items-center gap-2 px-4 py-4 rounded-lg ${
-                isActive("/people") ? "bg-[#877EFF]" : "hover:bg-[#877EFF]"
-              } group font-semibold`}
-            >
-              <HiOutlineUsers
-                className={`group-hover:text-white text-2xl mr-1 ${
-                  isActive("/people") ? "text-white" : "text-[#877EFF]"
-                }`}
-              />
-              People
-            </Link> */}
             <Link
               href="/createPost"
               onMouseEnter={() => handleMouseEnter("createPost")}
@@ -172,18 +151,29 @@ export default function Leftbar() {
               }`}
             >
               <Image
-                src={
-                  isActive("/createPost") || hoveredLink === "createPost"
-                    ? CreateW
-                    : Create
-                }
+                src={Create}
                 alt="create-icon"
                 width={23}
                 height={23}
+                className={`${
+                  isActive("/createPost") || hoveredLink === "createPost"
+                    ? "hidden"
+                    : "block"
+                }`}
+              />
+              <Image
+                src={CreateW}
+                alt="create-icon-hover"
+                width={23}
+                height={23}
+                className={`${
+                  isActive("/createPost") || hoveredLink === "createPost"
+                    ? "block"
+                    : "hidden"
+                }`}
               />
               Create Post
             </Link>
-
             <Link
               href="/people"
               onMouseEnter={() => handleMouseEnter("people")}
@@ -193,14 +183,26 @@ export default function Leftbar() {
               }`}
             >
               <Image
-                src={
-                  isActive("/people") || hoveredLink === "people"
-                    ? PeopleW
-                    : People
-                }
+                src={People}
                 alt="people-icon"
                 width={23}
                 height={23}
+                className={`${
+                  isActive("/people") || hoveredLink === "people"
+                    ? "hidden"
+                    : "block"
+                }`}
+              />
+              <Image
+                src={PeopleW}
+                alt="people-icon-hover"
+                width={23}
+                height={23}
+                className={`${
+                  isActive("/people") || hoveredLink === "people"
+                    ? "block"
+                    : "hidden"
+                }`}
               />
               People
             </Link>
@@ -264,30 +266,6 @@ export default function Leftbar() {
             }`}
           />
         </Link>
-        {/* <Link
-          href="/createPost"
-          className={`flex flex-col items-center ${
-            isActive("/createPost") ? "bg-[#877EFF]" : "hover:bg-[#877EFF]"
-          } group p-2 rounded-md`}
-        >
-          <TbPhotoPlus
-            className={`group-hover:text-white text-4xl ${
-              isActive("/createPost") ? "text-white" : "text-[#877EFF]"
-            }`}
-          />
-        </Link>
-        <Link
-          href="/people"
-          className={`flex flex-col items-center ${
-            isActive("/people") ? "bg-[#877EFF]" : "hover:bg-[#877EFF]"
-          } group p-2 rounded-md`}
-        >
-          <HiOutlineUsers
-            className={`group-hover:text-white text-4xl ${
-              isActive("/people") ? "text-white" : "text-[#877EFF]"
-            }`}
-          />
-        </Link> */}
         <Link
           href="/createPost"
           onMouseEnter={() => handleMouseEnter("createPost")}
@@ -297,17 +275,27 @@ export default function Leftbar() {
           }`}
         >
           <Image
-            src={
-              isActive("/createPost") || hoveredLink === "createPost"
-                ? CreateW
-                : Create
-            }
+            src={Create}
             alt="create-icon"
-            width={70}
-            height={70}
-            className="w-8 h-auto"
+            width={32}
+            height={32}
+            className={`${
+              isActive("/createPost") || hoveredLink === "createPost"
+                ? "hidden"
+                : "block"
+            }`}
           />
-          {/* <span className="text-xs">Create</span> */}
+          <Image
+            src={CreateW}
+            alt="create-icon-hover"
+            width={32}
+            height={32}
+            className={`${
+              isActive("/createPost") || hoveredLink === "createPost"
+                ? "block"
+                : "hidden"
+            }`}
+          />
         </Link>
         <Link
           href="/people"
@@ -318,17 +306,27 @@ export default function Leftbar() {
           }`}
         >
           <Image
-            src={
-              isActive("/people") || hoveredLink === "people"
-                ? PeopleW
-                : People
-            }
+            src={People}
             alt="people-icon"
-            width={70}
-            height={70}
-            className="w-8 h-auto"
+            width={32}
+            height={32}
+            className={`${
+              isActive("/people") || hoveredLink === "people"
+                ? "hidden"
+                : "block"
+            }`}
           />
-          {/* <span className="text-xs">People</span> */}
+          <Image
+            src={PeopleW}
+            alt="people-icon-hover"
+            width={32}
+            height={32}
+            className={`${
+              isActive("/people") || hoveredLink === "people"
+                ? "block"
+                : "hidden"
+            }`}
+          />
         </Link>
         <Link
           href="/notifications"

@@ -87,6 +87,7 @@ return (
                 alt="edit"
                 width={20}
                 height={20}
+                priority={true}
                 className="mr-2"
               />
               Edit
