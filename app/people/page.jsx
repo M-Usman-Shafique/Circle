@@ -26,7 +26,9 @@ export default function People() {
         <h1 className="text-2xl font-bold">All Users</h1>
       </div>
       {loading ? (
-        <Loading />
+        <div className="flex justify-center items-center h-[70vh] w-full">
+          <Loading />
+        </div>
       ) : (
         <div className="flex flex-wrap justify-center md:justify-start gap-5">
           {users.map((user) => (

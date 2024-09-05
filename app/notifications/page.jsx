@@ -57,7 +57,6 @@ export default function Notifications() {
     const session = await getSession();
     if (!session) return;
     if (notifications.length === 0) return;
-    setLoading(true);
 
     await fetch("/api/notifications/read-delete", { method: "PATCH" });
     setNotifications(
@@ -70,14 +69,12 @@ export default function Notifications() {
       `notifications/${session.user.id}/unreadCount`
     );
     await set(notificationCountRef, 0);
-    setLoading(false);
   };
 
   const deleteAllNotifications = async () => {
     const session = await getSession();
     if (!session) return;
     if (notifications.length === 0) return;
-    setLoading(true);
 
     await fetch("/api/notifications/read-delete", { method: "DELETE" });
     // Then, delete notifications from Firebase
@@ -89,16 +86,21 @@ export default function Notifications() {
     } catch (error) {
       console.error("Failed to delete notifications from Firebase:", error);
     } finally {
-      setLoading(false);
     }
   };
 
-  if (loading) return <Loading />;
+  if (loading)
+    return (
+      <div className="flex justify-center items-center h-[100vh] w-full">
+        <Loading />
+      </div>
+    );
 
   return (
     <div className="text-white min-h-screen p-6 my-14 md:my-0">
       <h1 className="flex items-center text-2xl gap-1 font-bold mb-4">
-        <IoMdNotificationsOutline className="text-[#877EFF] text-4xl"/> Notifications
+        <IoMdNotificationsOutline className="text-[#877EFF] text-4xl" />{" "}
+        Notifications
       </h1>
       <div className="mb-4 flex space-x-4">
         <button

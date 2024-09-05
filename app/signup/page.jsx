@@ -67,9 +67,10 @@ export default function SignUp() {
         <Image
           src={Best}
           alt="best"
-          layout="fill"
-          objectFit="cover"
-          className="w-full h-full"
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          priority={true}
+          className="object-cover"
         />
       </div>
 
@@ -82,6 +83,7 @@ export default function SignUp() {
               alt="logo"
               width={70}
               height={70}
+              priority={true}
               className="w-44 h-auto"
             />
             <h2 className="text-[27px] font-bold text-center text-[#877EFF]">

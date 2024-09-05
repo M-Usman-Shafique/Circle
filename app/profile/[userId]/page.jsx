@@ -73,7 +73,7 @@ export default function Profile() {
     } finally {
       setLoading(false);
     }
-  }
+  };
 
   const handleEditPost = (postId) => {
     router.push(`/posts/${postId}/editPost`);
@@ -134,7 +134,13 @@ export default function Profile() {
     }
   };
 
-  if (!user) return <Loading />;
+  if (!user) {
+    return (
+      <div className="flex justify-center items-center h-[100vh] w-full">
+        <Loading />
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col flex-1 gap-10 py-10 px-5 md:p-14 w-full h-full my-10 md:my-0">
@@ -170,18 +176,14 @@ export default function Profile() {
                   </button>
                 ) : (
                   <Link
-                  href="#"
-                  className="flex justify-center items-center h-12 bg-[#1F1F22] px-5 text-light-1 flex-center gap-2 rounded-lg">
-                  <Image
-                    src="/edit.svg"
-                    alt="edit"
-                    width={20}
-                    height={20}
-                  />
-                  <p className="flex whitespace-nowrap small-medium">
-                    Edit Profile
-                  </p>
-                </Link>
+                    href="#"
+                    className="flex justify-center items-center h-12 bg-[#1F1F22] px-5 text-light-1 flex-center gap-2 rounded-lg"
+                  >
+                    <Image src="/edit.svg" alt="edit" width={20} height={20} />
+                    <p className="flex whitespace-nowrap small-medium">
+                      Edit Profile
+                    </p>
+                  </Link>
                 )}
               </div>
             </div>

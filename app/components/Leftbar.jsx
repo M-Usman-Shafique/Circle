@@ -44,9 +44,7 @@ export default function Leftbar() {
   }, [session]);
 
   if (status === "loading") {
-    return (
-     console.log("Loading...")
-    )
+    return console.log("Loading...");
   }
 
   if (pathname === "/signin" || pathname === "/signup") return null;
@@ -78,7 +76,13 @@ export default function Leftbar() {
       {/* Header for small screens */}
       <header className="sm:hidden bg-[#09090A] text-white fixed top-0 left-0 w-full flex items-center justify-between p-4 z-50">
         <Link href="/" className="app-logo cursor-pointer">
-          <Image src="/logo.png" alt="logo" width={80} height={80} />
+          <Image
+            src="/logo.png"
+            alt="logo"
+            width={80}
+            height={80}
+            priority={true}
+          />
         </Link>
         <Link
           href={`/profile/${session?.user?.id}`}
@@ -105,6 +109,7 @@ export default function Leftbar() {
                   alt="logo"
                   width={80}
                   height={80}
+                  priority={true}
                   className="w-40 h-auto"
                 />
               </div>

@@ -101,7 +101,7 @@ export default function Posts() {
             <GoHome className="text-[#877EFF] text-3xl md:text-4xl"/>Home Feed
           </h1>
           {loading ? (
-            <div className="flex justify-center items-center h-[60vh] w-full">
+            <div className="flex justify-center items-center min-h-[60vh] w-full">
               <Loading />
             </div>
           ) : (
