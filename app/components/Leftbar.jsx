@@ -10,8 +10,9 @@ import { IoChatbubbleEllipsesOutline } from "react-icons/io5";
 import { IoMdNotificationsOutline } from "react-icons/io";
 import { getAvatarBgColor } from "@/lib/Avatar";
 import { database, ref, onValue, off } from "@/lib/firebase";
-import Image from "next/image";
 import Loading from "./Loading";
+import { HiOutlineUsers } from "react-icons/hi2";
+import { TbPhotoPlus } from "react-icons/tb";
 
 export default function Leftbar() {
   const [unreadCount, setUnreadCount] = useState(0);
@@ -136,19 +137,14 @@ export default function Leftbar() {
               href="/createPost"
               onMouseEnter={() => handleMouseEnter("createPost")}
               onMouseLeave={handleMouseLeave}
-              className={`flex items-center gap-2 px-4 py-4 rounded-lg font-semibold ${
+              className={`flex items-center gap-2 px-4 py-4 rounded-lg ${
                 isActive("/createPost") ? "bg-[#877EFF]" : "hover:bg-[#877EFF]"
-              }`}
+              } group font-semibold`}
             >
-              <Image
-                src={
-                  isActive("/createPost") || hoveredLink === "createPost"
-                    ? "/createW.svg"
-                    : "/create.svg"
-                }
-                alt="create-icon"
-                width={23}
-                height={23}
+              <TbPhotoPlus
+                className={`group-hover:text-white text-2xl mr-1 ${
+                  isActive("/createPost") ? "text-white" : "text-[#877EFF]"
+                }`}
               />
               Create Post
             </Link>
@@ -157,19 +153,14 @@ export default function Leftbar() {
               href="/people"
               onMouseEnter={() => handleMouseEnter("people")}
               onMouseLeave={handleMouseLeave}
-              className={`flex items-center gap-2 px-4 py-4 rounded-lg font-semibold ${
+              className={`flex items-center gap-2 px-4 py-4 rounded-lg ${
                 isActive("/people") ? "bg-[#877EFF]" : "hover:bg-[#877EFF]"
-              }`}
+              } group font-semibold`}
             >
-              <Image
-                src={
-                  isActive("/people") || hoveredLink === "people"
-                    ? "/peopleW.svg"
-                    : "/people.svg"
-                }
-                alt="people-icon"
-                width={23}
-                height={23}
+              <HiOutlineUsers
+                className={`group-hover:text-white text-2xl mr-1 ${
+                  isActive("/people") ? "text-white" : "text-[#877EFF]"
+                }`}
               />
               People
             </Link>
@@ -236,20 +227,14 @@ export default function Leftbar() {
         </Link>
         <Link
           href="/createPost"
-          onMouseEnter={() => handleMouseEnter("createPost")}
-          onMouseLeave={handleMouseLeave}
-          className={`flex flex-col items-center p-[10px] rounded-md ${
+          className={`flex flex-col items-center ${
             isActive("/createPost") ? "bg-[#877EFF]" : "hover:bg-[#877EFF]"
-          }`}
+          } group p-2 rounded-md`}
         >
-          <img
-            src={
-              isActive("/createPost") || hoveredLink === "createPost"
-                ? "/createW.svg"
-                : "/create.svg"
-            }
-            alt="create-icon"
-            className="w-8 h-auto"
+          <TbPhotoPlus
+            className={`group-hover:text-white text-4xl ${
+              isActive("/createPost") ? "text-white" : "text-[#877EFF]"
+            }`}
           />
           {/* <span className="text-xs">Create</span> */}
         </Link>
@@ -257,18 +242,14 @@ export default function Leftbar() {
           href="/people"
           onMouseEnter={() => handleMouseEnter("people")}
           onMouseLeave={handleMouseLeave}
-          className={`flex flex-col items-center p-[10px] rounded-md ${
+          className={`flex flex-col items-center ${
             isActive("/people") ? "bg-[#877EFF]" : "hover:bg-[#877EFF]"
-          }`}
+          } group p-2 rounded-md`}
         >
-          <img
-            src={
-              isActive("/people") || hoveredLink === "people"
-                ? "/peopleW.svg"
-                : "/people.svg"
-            }
-            alt="people-icon"
-            className="w-8 h-auto"
+          <HiOutlineUsers
+            className={`group-hover:text-white text-4xl ${
+              isActive("/people") ? "text-white" : "text-[#877EFF]"
+            }`}
           />
           {/* <span className="text-xs">People</span> */}
         </Link>
