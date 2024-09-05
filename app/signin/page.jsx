@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import Best from "@/public/landy.png";
+import Logo from "@/public/logo.png"
 
 export default function SignIn() {
   const { data: session, status } = useSession();
@@ -60,11 +61,11 @@ export default function SignIn() {
         <div className="w-full max-w-md p-8 space-y-8">
           <div className="flex flex-col items-center gap-8">
             <Image
-              src="/logo.png"
+              src={Logo}
               alt="logo"
-              width={120}
-              height={120}
-              className="w-52 h-auto"
+              width={70}
+              height={70}
+              className="w-44 h-auto"
             />
             <h2 className="text-[27px] font-bold text-center text-[#877EFF]">
               Login

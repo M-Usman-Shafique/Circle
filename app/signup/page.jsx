@@ -4,7 +4,8 @@ import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
 import Image from "next/image";
-import Best from "@/public/landy.png"
+import Best from "@/public/landy.png";
+import Logo from "@/public/logo.png";
 
 export default function SignUp() {
   const { data: session, status } = useSession();
@@ -63,7 +64,7 @@ export default function SignUp() {
     <div className="flex min-h-screen">
       {/* Left side with hero image */}
       <div className="relative w-2/3 h-screen">
-      <Image
+        <Image
           src={Best}
           alt="best"
           layout="fill"
@@ -77,11 +78,11 @@ export default function SignUp() {
         <div className="w-full max-w-md p-8 space-y-8">
           <div className="flex flex-col items-center gap-8">
             <Image
-              src="/logo.png"
+              src={Logo}
               alt="logo"
-              width={120}
-              height={120}
-              className="w-52 h-auto"
+              width={70}
+              height={70}
+              className="w-44 h-auto"
             />
             <h2 className="text-[27px] font-bold text-center text-[#877EFF]">
               Create New Account
