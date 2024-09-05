@@ -144,7 +144,6 @@ export default function Comments({
   return (
     <div className="flex flex-col mt-6 border-t border-slate-700">
       {comments.map((comment) => {
-        // console.log("comment:", comment)
         const commentId = comment.id || comment._id;
         const commentDate = new Date(comment.createdAt).toLocaleString();
         const formattedCommentDate = multiFormatDateString(commentDate);
@@ -152,7 +151,6 @@ export default function Comments({
         const firstLetter = userComment.charAt(0).toUpperCase();
         const avatarLetter = getAvatarBgColor(firstLetter);
         const isEditing = editingCommentId === commentId;
-        // console.log("commentId:", commentId)
 
         return (
           <div key={commentId} className="mt-4 flex items-start">
@@ -212,9 +210,7 @@ export default function Comments({
                   )}
                 </div>
                 {isEditing ? (
-                  <form
-                    onSubmit={(e) => handleUpdateComment(comment.id, e)}
-                  >
+                  <form onSubmit={(e) => handleUpdateComment(comment.id, e)}>
                     <input
                       type="text"
                       value={editingCommentText}
@@ -247,10 +243,7 @@ export default function Comments({
           </div>
         );
       })}
-      <form
-        onSubmit={handleCommentSubmit}
-        className="flex mt-4 items-center"
-      >
+      <form onSubmit={handleCommentSubmit} className="flex mt-4 items-center">
         <input
           type="text"
           value={newComment}

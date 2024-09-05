@@ -27,7 +27,6 @@ export default function Leftbar() {
       `notifications/${session.user.id}/unreadCount`
     );
 
-    // Listen for real-time updates from Firebase
     const handleValueChange = (snapshot) => {
       const count = snapshot.val() || 0;
       setUnreadCount(count);
@@ -36,8 +35,7 @@ export default function Leftbar() {
     onValue(unreadCountRef, handleValueChange);
 
     return () => {
-      // Clean up the listener when the component unmounts
-      off(unreadCountRef, "value", handleValueChange); // Correct usage of off function
+      off(unreadCountRef, "value", handleValueChange);
     };
   }, [session]);
 

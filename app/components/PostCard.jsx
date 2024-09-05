@@ -3,8 +3,7 @@ import { useState, useRef, useEffect } from "react";
 import { multiFormatDateString } from "@/lib/date";
 import { TbDots } from "react-icons/tb";
 import { getAvatarBgColor } from "@/lib/Avatar";
-import { AiOutlineComment } from "react-icons/ai";
-import { AiOutlineHeart, AiFillHeart } from "react-icons/ai";
+import { AiOutlineHeart, AiFillHeart, AiOutlineComment } from "react-icons/ai";
 import { GoTrash } from "react-icons/go";
 import Comments from "./Comments";
 import Link from "next/link";
@@ -83,7 +82,7 @@ return (
               onClick={handleEditPost}
               className="flex items-center pr-16 py-2 pl-3 text-base md:text-lg w-full hover:bg-slate-900 rounded-t-md text-[#877EFF] border-b border-gray-800"
             >
-              <Image
+              <img
                 src={"/edit.svg"}
                 alt="edit"
                 width={20}

@@ -86,7 +86,7 @@ export default function CreatePost() {
   }
 
   return (
-    <div className="max-w-full mx-2 lg:mx-auto my-20 md:mt-14 mb-20 lg:mb-5 bg-black text-white rounded-lg shadow-lg">
+    <div className="max-w-full mx-2 lg:mx-auto my-20 md:mt-12 mb-20 lg:mb-5 bg-black text-white rounded-lg shadow-lg">
       <div className="flex gap-2 items-center">
         <Image
           src={"/create.svg"}
