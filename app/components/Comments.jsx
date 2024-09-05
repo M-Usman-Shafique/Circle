@@ -223,17 +223,17 @@ export default function Comments({
                       onChange={(e) => setEditingCommentText(e.target.value)}
                       className="bg-transparent outline-none w-full text-white mt-2"
                     />
-                    <div className="flex gap-3">
+                    <div className="flex gap-3 justify-end mt-2 text-sm">
                       <button
                         type="button"
                         onClick={handleCancel}
-                        className="text-red-600 mt-2 text-sm"
+                        className="text-red-600 border border-slate-700 rounded-md py-[2px] px-[4px]"
                       >
                         Cancel
                       </button>
                       <button
                         type="submit"
-                        className="text-green-500 mt-2 text-sm"
+                        className="text-green-500 border border-slate-700 rounded-md py-[2px] px-[4px]"
                       >
                         {isLoading ? "Updating..." : "Update"}
                       </button>

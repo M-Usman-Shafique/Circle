@@ -22,14 +22,14 @@ export default function CreatePost() {
     }
   }, [status, router]);
 
-  const handleFileChange = (e) => {
-    const selectedFiles = e.target.files;
-    setFiles(Array.from(selectedFiles));
-    setIsPreview(true);
-  };
-
   const handleCaptionChange = (e) => {
     setCaption(e.target.value);
+  };
+
+  const handleFileChange = (e) => {
+    const selectedFiles = Array.from(e.target.files);
+    setFiles((prevFiles) => [...prevFiles, ...selectedFiles]);
+    setIsPreview(true);
   };
 
   const handleRemoveImage = (index) => {
@@ -86,17 +86,17 @@ export default function CreatePost() {
   }
 
   return (
-    <div className="max-w-full mt-14 mb-20 lg:mb-5 bg-black text-white rounded-lg shadow-lg">
-      <div className="flex gap-2 items-center text-3xl font-bold justify-center md:justify-start">
+    <div className="max-w-full mx-2 lg:mx-auto my-20 md:mt-14 mb-20 lg:mb-5 bg-black text-white rounded-lg shadow-lg">
+      <div className="flex gap-2 items-center">
         <Image
           src={"/create.svg"}
           alt="create"
           width={35}
           height={35}
         />
-        <span>Create Post</span>
+        <span className="text-2xl md:text-3xl font-bold">Create Post</span>
       </div>
-      <form onSubmit={handleSubmit} className="flex flex-col mx-2 lg:mx-auto mt-8">
+      <form onSubmit={handleSubmit} className="flex flex-col mt-8">
         <div className="mb-4">
           <textarea
             id="caption"
@@ -116,12 +116,12 @@ export default function CreatePost() {
               {files.map((file, index) => (
                 <div
                   key={index}
-                  className="relative border border-gray-600 rounded-lg"
+                  className="relative w-56 h-auto overflow-hidden border border-gray-600 rounded-lg"
                 >
                   <img
                     src={URL.createObjectURL(file)}
                     alt={`post-${index}`}
-                    className="w-56 h-auto rounded-md shadow-lg"
+                    className="w-full h-full rounded-md shadow-lg object-cover"
                   />
                   <button
                     type="button"
@@ -174,7 +174,7 @@ export default function CreatePost() {
           <button
             type="submit"
             disabled={isLoading}
-            className="flex-1 px-4 py-2 text-base font-medium text-white rounded-md hover:bg-[#877EFF] bg-[#7C67FE] active:scale-95"
+            className="flex-1 px-4 py-2 text-base font-medium text-white rounded-md hover:bg-[#7C67FE] bg-[#877EFF] active:scale-95"
           >
             {isLoading ? "Creating..." : "Create Post"}
           </button>

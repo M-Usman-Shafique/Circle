@@ -2,7 +2,6 @@
 "use client";
 import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
-import { TbPhotoPlus, TbCloudUpload } from "react-icons/tb";
 import { AiOutlineClose } from "react-icons/ai";
 import { useParams, useRouter } from "next/navigation";
 import Image from "next/image";
@@ -99,7 +98,7 @@ export default function EditPost() {
 
   return (
     <div className="max-w-full mx-3 md:mx-auto mt-20 md:mt-14 mb-20 md:mb-5 bg-black text-white rounded-lg shadow-lg">
-      <div className="flex gap-2 items-center text-3xl font-bold">
+      <div className="flex gap-2 items-center">
         <Image
           src={"/edit.svg"}
           alt="edit"
@@ -107,7 +106,7 @@ export default function EditPost() {
           height={35}
           className=""
         />
-        <span>Edit Post</span>
+        <span className="text-3xl font-bold">Edit Post</span>
       </div>
       <form
         onSubmit={handleSubmit}
@@ -134,12 +133,12 @@ export default function EditPost() {
                   {files.map((file, index) => (
                     <div
                       key={index}
-                      className="relative border border-gray-600 rounded-lg"
+                      className="relative w-56 h-auto overflow-hidden border border-gray-600 rounded-lg"
                     >
                       <img
                         src={URL.createObjectURL(file)}
                         alt={`post-${index}`}
-                        className="w-56 h-auto rounded-md shadow-lg"
+                        className="w-full h-full object-cover rounded-md shadow-lg"
                       />
                       <button
                         type="button"
@@ -159,12 +158,12 @@ export default function EditPost() {
                   {currentFiles.map((file, index) => (
                     <div
                       key={index}
-                      className="relative border border-gray-600 rounded-lg"
+                      className="relative w-56 h-auto overflow-hidden border border-gray-600 rounded-lg"
                     >
                       <img
                         src={file.url}
                         alt={`current-post-${index}`}
-                        className="w-56 h-auto rounded-md shadow-lg"
+                        className="w-full h-full object-cover rounded-md shadow-lg"
                       />
                       <button
                         type="button"
@@ -211,7 +210,7 @@ export default function EditPost() {
           </button>
           <button
             type="submit"
-            className="flex-1 px-4 py-2 text-base font-medium text-white rounded-md bg-[#7C67FE] hover:bg-[#877EFF]"
+            className="flex-1 px-4 py-2 text-base font-medium text-white rounded-md bg-[#877EFF] hover:bg-[#7C67FE]"
             disabled={isLoading}
           >
             {isLoading ? "Updating..." : "Update"}
