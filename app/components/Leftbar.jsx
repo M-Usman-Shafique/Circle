@@ -17,7 +17,6 @@ import { TbPhotoPlus } from "react-icons/tb";
 export default function Leftbar() {
   const [unreadCount, setUnreadCount] = useState(0);
   const { data: session, status } = useSession();
-  const [hoveredLink, setHoveredLink] = useState(null);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -48,19 +47,11 @@ export default function Leftbar() {
 
   if (pathname === "/signin" || pathname === "/signup") return null;
 
-  // if (status === "unauthenticated") {
-  //   return null;
-  // }
+  if (status === "unauthenticated") {
+    return null;
+  }
 
   const isActive = (path) => pathname === path;
-
-  const handleMouseEnter = (link) => {
-    setHoveredLink(link);
-  };
-
-  const handleMouseLeave = () => {
-    setHoveredLink(null);
-  };
 
   const handleSignOut = () => {
     signOut({ callbackUrl: "/signin" });
@@ -135,8 +126,6 @@ export default function Leftbar() {
             </Link>
             <Link
               href="/createPost"
-              onMouseEnter={() => handleMouseEnter("createPost")}
-              onMouseLeave={handleMouseLeave}
               className={`flex items-center gap-2 px-4 py-4 rounded-lg ${
                 isActive("/createPost") ? "bg-[#877EFF]" : "hover:bg-[#877EFF]"
               } group font-semibold`}
@@ -151,8 +140,6 @@ export default function Leftbar() {
 
             <Link
               href="/people"
-              onMouseEnter={() => handleMouseEnter("people")}
-              onMouseLeave={handleMouseLeave}
               className={`flex items-center gap-2 px-4 py-4 rounded-lg ${
                 isActive("/people") ? "bg-[#877EFF]" : "hover:bg-[#877EFF]"
               } group font-semibold`}
@@ -223,7 +210,6 @@ export default function Leftbar() {
               isActive("/") ? "text-white" : "text-[#877EFF]"
             }`}
           />
-          {/* <span className="text-xs">Home</span> */}
         </Link>
         <Link
           href="/createPost"
@@ -236,12 +222,9 @@ export default function Leftbar() {
               isActive("/createPost") ? "text-white" : "text-[#877EFF]"
             }`}
           />
-          {/* <span className="text-xs">Create</span> */}
         </Link>
         <Link
           href="/people"
-          onMouseEnter={() => handleMouseEnter("people")}
-          onMouseLeave={handleMouseLeave}
           className={`flex flex-col items-center ${
             isActive("/people") ? "bg-[#877EFF]" : "hover:bg-[#877EFF]"
           } group p-2 rounded-md`}
@@ -251,7 +234,6 @@ export default function Leftbar() {
               isActive("/people") ? "text-white" : "text-[#877EFF]"
             }`}
           />
-          {/* <span className="text-xs">People</span> */}
         </Link>
         <Link
           href="/notifications"
@@ -269,7 +251,6 @@ export default function Leftbar() {
               {unreadCount}
             </span>
           )}
-          {/* <span className="text-xs">Notify</span> */}
         </Link>
         <Link
           href="/messages"
@@ -282,14 +263,12 @@ export default function Leftbar() {
               isActive("/messages") ? "text-white" : "text-[#877EFF]"
             }`}
           />
-          {/* <span className="text-xs">Messages</span> */}
         </Link>
         <button
           onClick={handleSignOut}
           className="flex flex-col items-center group p-2 rounded-md hover:bg-[#877EFF]"
         >
           <RiLogoutCircleLine className="group-hover:text-white text-4xl text-[#877EFF]" />
-          {/* <span className="text-xs">Logout</span> */}
         </button>
       </footer>
     </>
