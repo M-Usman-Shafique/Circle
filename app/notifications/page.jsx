@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { getSession } from "next-auth/react";
 import Loading from "../components/Loading";
+import { IoMdNotificationsOutline } from "react-icons/io";
 import { IoCloseOutline } from "react-icons/io5";
 import { FcLike } from "react-icons/fc";
 import { FaUser } from "react-icons/fa6";
@@ -95,8 +96,10 @@ export default function Notifications() {
   if (loading) return <Loading />;
 
   return (
-    <div className="text-white min-h-screen p-6">
-      <h1 className="text-2xl font-bold mb-4">Notifications</h1>
+    <div className="text-white min-h-screen p-6 my-14 md:my-0">
+      <h1 className="flex items-center text-2xl gap-1 font-bold mb-4">
+        <IoMdNotificationsOutline className="text-[#877EFF] text-4xl"/> Notifications
+      </h1>
       <div className="mb-4 flex space-x-4">
         <button
           onClick={markAllAsRead}

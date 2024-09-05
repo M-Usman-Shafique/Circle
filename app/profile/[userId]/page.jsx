@@ -53,26 +53,6 @@ export default function Profile() {
     fetchUserPosts();
   }, [userId, users]);
 
-  // const handleFollow = async () => {
-  //   setLoading(true);
-  //   try {
-  //     const response = await fetch(`/api/users/${userId}/follow`, {
-  //       method: "PATCH",
-  //     });
-
-  //     if (response.ok) {
-  //       const data = await response.json();
-  //       setIsFollowing(data.isFollowing);
-  //     } else {
-  //       console.error("Failed to follow/unfollow user");
-  //     }
-  //   } catch (error) {
-  //     console.error("Error following/unfollowing user:", error);
-  //   } finally {
-  //     setLoading(false);
-  //   }
-  // };
-
   const handleFollowClick = async () => {
     setLoading(true);
     try {
@@ -83,7 +63,7 @@ export default function Profile() {
       if (response.ok) {
         const data = await response.json();
         setIsFollowing(data.isFollowing);
-        fetchUsers();  // Refresh users in context
+        fetchUsers();
       } else {
         console.error("Failed to follow/unfollow user");
       }
@@ -156,7 +136,7 @@ export default function Profile() {
   if (!user) return <Loading />;
 
   return (
-    <div className="flex flex-col flex-1 gap-10 py-10 px-5 md:p-14 w-full h-full">
+    <div className="flex flex-col flex-1 gap-10 py-10 px-5 md:p-14 w-full h-full my-10 md:my-0">
       <div className="flex flex-col gap-8 relative max-w-5xl w-full">
         <div className="flex xl:flex-row flex-col items-center flex-1 gap-7">
           <div

@@ -12,15 +12,15 @@ export default function People() {
   const { loading, loadingBtn, users, handleFollow } = useFollow(session?.user.id);
 
   return (
-    <div className="mx-auto p-8">
-      <div className="flex items-center gap-2 mb-5">
+    <div className="mx-auto my-10 md:my-0 p-8">
+      <div className="flex items-center justify-center md:justify-start gap-2 mb-5">
         <Image src={"/people.svg"} alt="people" width={28} height={28} />
         <h1 className="text-2xl font-bold">All Users</h1>
       </div>
       {loading ? (
         <Loading />
       ) : (
-        <div className="flex flex-wrap gap-5">
+        <div className="flex flex-wrap justify-center md:justify-start gap-5">
           {users.map((user) => (
             <Link href={`/profile/${user._id}`} key={user._id}>
               <div className="user-card flex flex-col items-center px-16 py-4 border border-gray-700 rounded-2xl shadow-lg space-y-4">
