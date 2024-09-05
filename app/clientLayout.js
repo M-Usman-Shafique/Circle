@@ -4,13 +4,22 @@ import Leftbar from "./components/Leftbar";
 import Rightbar from "./components/Rightbar";
 import { SessionProvider } from "next-auth/react";
 import { FollowProvider } from "@/context/FollowContext";
+import { usePathname } from "next/navigation";
 
 export default function ClientLayout({ children }) {
+  const pathname = usePathname();
+
+  const authRoutes = ["/signin", "/signup"];
+
+  const isAuthRoute = authRoutes.includes(pathname);
+
   return (
     <SessionProvider>
       <FollowProvider>
         <Leftbar />
-        <main className="flex-grow md:ml-[210px] lg:ml-[300px] lg:mr-[300px]">
+        <main
+          className={`flex-grow ${!isAuthRoute ? "md:ml-[210px] lg:ml-[300px] lg:mr-[300px]" : ""}`}
+        >
           {children}
         </main>
         <Rightbar />

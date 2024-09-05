@@ -13,6 +13,7 @@ import { database, ref, onValue, off } from "@/lib/firebase";
 import Loading from "./Loading";
 import { HiOutlineUsers } from "react-icons/hi2";
 import { TbPhotoPlus } from "react-icons/tb";
+import Image from "next/image";
 
 export default function Leftbar() {
   const [unreadCount, setUnreadCount] = useState(0);
@@ -64,7 +65,7 @@ export default function Leftbar() {
       {/* Header for small screens */}
       <header className="sm:hidden bg-[#09090A] text-white fixed top-0 left-0 w-full flex items-center justify-between p-4 z-50">
         <Link href="/" className="app-logo cursor-pointer">
-          <img src="/logo.png" alt="logo" className="w-[120px] h-auto" />
+          <Image src="/logo.png" alt="logo" width={80} height={80} />
         </Link>
         <Link
           href={`/profile/${session?.user?.id}`}

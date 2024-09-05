@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
+import Image from "next/image";
+import Best from "@/public/landy.png"
 
 export default function SignUp() {
   const { data: session, status } = useSession();
@@ -29,7 +31,7 @@ export default function SignUp() {
         },
         body: JSON.stringify({ email, username, password }),
       });
-  
+
       let data;
       try {
         data = await res.json();
@@ -38,11 +40,13 @@ export default function SignUp() {
         alert("An unexpected error occurred. Please try again.");
         return;
       }
-  
+
       if (res.ok) {
         router.push("/signin");
       } else {
-        alert(data.error || "An error occurred during sign-up. Please try again.");
+        alert(
+          data.error || "An error occurred during sign-up. Please try again."
+        );
       }
     } catch (error) {
       alert("An unexpected error occurred. Please try again.");
@@ -56,61 +60,81 @@ export default function SignUp() {
   }
 
   return (
-    <div className="flex items-center justify-center min-h-screen">
-      <div className="w-full max-w-md p-8 space-y-8 rounded-lg shadow">
-        <h2 className="text-[27px] font-bold text-center text-[#877EFF]">
-          Create New Account
-        </h2>
-        <form onSubmit={handleSignUp} className="mt-8 space-y-6">
-          <div className="rounded-md shadow-sm">
-            <div>
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Email"
-                required
-                className="w-full h-12 px-3 py-3 border rounded-md focus:outline-none sm:text-sm bg-[#101012] text-white placeholder-gray-600 border-none"
-              />
-            </div>
-            <div className="mt-4">
-              <input
-                type="text"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                placeholder="Username"
-                required
-                className="w-full h-12 px-3 py-3 border rounded-md focus:outline-none sm:text-sm bg-[#101012] text-white placeholder-gray-600 border-none"
-              />
-            </div>
-            <div className="mt-4">
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Password"
-                required
-                className="w-full h-12 px-3 py-3 border rounded-md focus:outline-none sm:text-sm bg-[#101012] text-white placeholder-gray-600 border-none"
-              />
-            </div>
+    <div className="flex min-h-screen">
+      {/* Left side with hero image */}
+      <div className="relative w-2/3 h-screen">
+      <Image
+          src={Best}
+          alt="best"
+          layout="fill"
+          objectFit="cover"
+          className="w-full h-full"
+        />
+      </div>
+
+      {/* Right side with hero section */}
+      <div className="flex items-center justify-center w-1/2">
+        <div className="w-full max-w-md p-8 space-y-8">
+          <div className="flex flex-col items-center gap-8">
+            <Image
+              src="/logo.png"
+              alt="logo"
+              width={120}
+              height={120}
+              className="w-52 h-auto"
+            />
+            <h2 className="text-[27px] font-bold text-center text-[#877EFF]">
+              Create New Account
+            </h2>
           </div>
-          <button
-            type="submit"
-            className="w-full py-2 mt-4 font-medium text-white rounded-md bg-[#877EFF]"
-            disabled={isLoading}
-          >
-            {isLoading ? "Loading..." : "Sign Up"}
-          </button>
-        </form>
-        <p className="mt-2 text-center text-gray-400">
-          Already have an account?{" "}
-          <Link
-            href="/signin"
-            className="font-medium text-[#877EFF]"
-          >
-            Login
-          </Link>
-        </p>
+          <form onSubmit={handleSignUp} className="mt-8 space-y-6">
+            <div className="rounded-md shadow-sm">
+              <div>
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Email"
+                  required
+                  className="w-full h-12 px-3 py-3 border rounded-md focus:outline-none sm:text-sm bg-[#101012] text-white placeholder-gray-600 border-none"
+                />
+              </div>
+              <div className="mt-4">
+                <input
+                  type="text"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  placeholder="Username"
+                  required
+                  className="w-full h-12 px-3 py-3 border rounded-md focus:outline-none sm:text-sm bg-[#101012] text-white placeholder-gray-600 border-none"
+                />
+              </div>
+              <div className="mt-4">
+                <input
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Password"
+                  required
+                  className="w-full h-12 px-3 py-3 border rounded-md focus:outline-none sm:text-sm bg-[#101012] text-white placeholder-gray-600 border-none"
+                />
+              </div>
+            </div>
+            <button
+              type="submit"
+              className="w-full py-2 mt-4 font-medium text-white rounded-md bg-[#877EFF]"
+              disabled={isLoading}
+            >
+              {isLoading ? "Loading..." : "Sign Up"}
+            </button>
+          </form>
+          <p className="mt-2 text-center text-gray-400">
+            Already have an account?{" "}
+            <Link href="/signin" className="font-medium text-[#877EFF]">
+              Login
+            </Link>
+          </p>
+        </div>
       </div>
     </div>
   );
