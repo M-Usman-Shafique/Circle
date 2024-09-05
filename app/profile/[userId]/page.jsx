@@ -8,6 +8,7 @@ import { useSession } from "next-auth/react";
 import Loading from "@/app/components/Loading";
 import Link from "next/link";
 import { useFollow } from "@/context/FollowContext";
+import Image from "next/image";
 
 export default function Profile() {
   const { userId } = useParams();
@@ -171,8 +172,8 @@ export default function Profile() {
                   <Link
                   href="#"
                   className="flex justify-center items-center h-12 bg-[#1F1F22] px-5 text-light-1 flex-center gap-2 rounded-lg">
-                  <img
-                    src={"/edit.svg"}
+                  <Image
+                    src="/edit.svg"
                     alt="edit"
                     width={20}
                     height={20}

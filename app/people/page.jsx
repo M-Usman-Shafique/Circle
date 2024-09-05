@@ -14,7 +14,7 @@ export default function People() {
   return (
     <div className="mx-auto my-10 md:my-0 p-8">
       <div className="flex items-center justify-center md:justify-start gap-2 mb-5">
-        <Image src={"/people.svg"} alt="people" width={28} height={28} />
+        <Image src="/people.svg" alt="people" width={28} height={28} />
         <h1 className="text-2xl font-bold">All Users</h1>
       </div>
       {loading ? (

@@ -14,11 +14,16 @@ import Loading from "./Loading";
 import { HiOutlineUsers } from "react-icons/hi2";
 import { TbPhotoPlus } from "react-icons/tb";
 import Image from "next/image";
+import Create from "@/public/create.svg"
+import CreateW from "@/public/createW.svg"
+import People from "@/public/people.svg"
+import PeopleW from "@/public/peopleW.svg"
 
 export default function Leftbar() {
   const [unreadCount, setUnreadCount] = useState(0);
   const { data: session, status } = useSession();
   const pathname = usePathname();
+  const [hoveredLink, setHoveredLink] = useState(null);
 
   useEffect(() => {
     if (!session) return;
@@ -51,6 +56,14 @@ export default function Leftbar() {
   }
 
   const isActive = (path) => pathname === path;
+
+  const handleMouseEnter = (link) => {
+    setHoveredLink(link);
+  };
+
+  const handleMouseLeave = () => {
+    setHoveredLink(null);
+  };
 
   const handleSignOut = () => {
     signOut({ callbackUrl: "/signin" });
@@ -87,7 +100,7 @@ export default function Leftbar() {
           <div className="mb-8">
             <Link href="/" className="app-logo cursor-pointer">
               <div className="mb-10 mt-6">
-                <img src="/logo.png" alt="logo" className="w-[170px] h-auto" />
+                <Image src="/logo.png" alt="logo" width={80} height={80} className="w-40 h-auto" />
               </div>
             </Link>
             <Link
@@ -123,7 +136,7 @@ export default function Leftbar() {
               />
               Home
             </Link>
-            <Link
+            {/* <Link
               href="/createPost"
               className={`flex items-center gap-2 px-4 py-4 rounded-lg ${
                 isActive("/createPost") ? "bg-[#877EFF]" : "hover:bg-[#877EFF]"
@@ -147,6 +160,47 @@ export default function Leftbar() {
                 className={`group-hover:text-white text-2xl mr-1 ${
                   isActive("/people") ? "text-white" : "text-[#877EFF]"
                 }`}
+              />
+              People
+            </Link> */}
+            <Link
+              href="/createPost"
+              onMouseEnter={() => handleMouseEnter("createPost")}
+              onMouseLeave={handleMouseLeave}
+              className={`flex items-center gap-2 px-4 py-4 rounded-lg font-semibold ${
+                isActive("/createPost") ? "bg-[#877EFF]" : "hover:bg-[#877EFF]"
+              }`}
+            >
+              <Image
+                src={
+                  isActive("/createPost") || hoveredLink === "createPost"
+                    ? CreateW
+                    : Create
+                }
+                alt="create-icon"
+                width={23}
+                height={23}
+              />
+              Create Post
+            </Link>
+
+            <Link
+              href="/people"
+              onMouseEnter={() => handleMouseEnter("people")}
+              onMouseLeave={handleMouseLeave}
+              className={`flex items-center gap-2 px-4 py-4 rounded-lg font-semibold ${
+                isActive("/people") ? "bg-[#877EFF]" : "hover:bg-[#877EFF]"
+              }`}
+            >
+              <Image
+                src={
+                  isActive("/people") || hoveredLink === "people"
+                    ? PeopleW
+                    : People
+                }
+                alt="people-icon"
+                width={23}
+                height={23}
               />
               People
             </Link>
@@ -210,7 +264,7 @@ export default function Leftbar() {
             }`}
           />
         </Link>
-        <Link
+        {/* <Link
           href="/createPost"
           className={`flex flex-col items-center ${
             isActive("/createPost") ? "bg-[#877EFF]" : "hover:bg-[#877EFF]"
@@ -233,6 +287,48 @@ export default function Leftbar() {
               isActive("/people") ? "text-white" : "text-[#877EFF]"
             }`}
           />
+        </Link> */}
+        <Link
+          href="/createPost"
+          onMouseEnter={() => handleMouseEnter("createPost")}
+          onMouseLeave={handleMouseLeave}
+          className={`flex flex-col items-center p-[10px] rounded-md ${
+            isActive("/createPost") ? "bg-[#877EFF]" : "hover:bg-[#877EFF]"
+          }`}
+        >
+          <Image
+            src={
+              isActive("/createPost") || hoveredLink === "createPost"
+                ? CreateW
+                : Create
+            }
+            alt="create-icon"
+            width={70}
+            height={70}
+            className="w-8 h-auto"
+          />
+          {/* <span className="text-xs">Create</span> */}
+        </Link>
+        <Link
+          href="/people"
+          onMouseEnter={() => handleMouseEnter("people")}
+          onMouseLeave={handleMouseLeave}
+          className={`flex flex-col items-center p-[10px] rounded-md ${
+            isActive("/people") ? "bg-[#877EFF]" : "hover:bg-[#877EFF]"
+          }`}
+        >
+          <Image
+            src={
+              isActive("/people") || hoveredLink === "people"
+                ? PeopleW
+                : People
+            }
+            alt="people-icon"
+            width={70}
+            height={70}
+            className="w-8 h-auto"
+          />
+          {/* <span className="text-xs">People</span> */}
         </Link>
         <Link
           href="/notifications"

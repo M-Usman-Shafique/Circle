@@ -2,7 +2,6 @@
 "use client";
 import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
-import { TbPhotoPlus, TbCloudUpload } from "react-icons/tb";
 import { AiOutlineClose } from "react-icons/ai";
 import { useRouter } from "next/navigation";
 import Loading from "../components/Loading";
@@ -89,7 +88,7 @@ export default function CreatePost() {
     <div className="max-w-full mx-2 lg:mx-auto my-20 md:mt-12 mb-20 lg:mb-5 bg-black text-white rounded-lg shadow-lg">
       <div className="flex gap-2 items-center">
         <Image
-          src={"/create.svg"}
+          src="/create.svg"
           alt="create"
           width={35}
           height={35}
@@ -142,7 +141,7 @@ export default function CreatePost() {
           >
             <div className="flex flex-col items-center justify-center pt-5 pb-6">
               <Image
-                src={"/upload.svg"}
+                src="/upload.svg"
                 alt="upload"
                 width={80}
                 height={80}

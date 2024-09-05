@@ -82,8 +82,8 @@ return (
               onClick={handleEditPost}
               className="flex items-center pr-16 py-2 pl-3 text-base md:text-lg w-full hover:bg-slate-900 rounded-t-md text-[#877EFF] border-b border-gray-800"
             >
-              <img
-                src={"/edit.svg"}
+              <Image
+                src="/edit.svg"
                 alt="edit"
                 width={20}
                 height={20}

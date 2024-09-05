@@ -9,6 +9,7 @@ import { HiOutlineDotsVertical } from "react-icons/hi";
 import { getAvatarBgColor } from "@/lib/Avatar";
 import { useSession } from "next-auth/react";
 import { database, ref, onValue } from "@/lib/firebase";
+import Image from "next/image";
 
 export default function Comments({
   postId,
@@ -188,8 +189,8 @@ export default function Comments({
                         }}
                         className="flex items-center pr-5 py-2 pl-2 w-full hover:bg-slate-900 rounded-t-md text-[#877EFF] border-b border-gray-800"
                       >
-                        <img
-                          src={"/edit.svg"}
+                        <Image
+                          src="/edit.svg"
                           alt="edit"
                           width={20}
                           height={20}
