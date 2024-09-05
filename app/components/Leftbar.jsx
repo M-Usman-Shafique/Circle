@@ -82,6 +82,7 @@ export default function Leftbar() {
             width={80}
             height={80}
             priority={true}
+            className="w-40 h-auto"
           />
         </Link>
         <Link
@@ -97,7 +98,6 @@ export default function Leftbar() {
           </div>
         </Link>
       </header>
-
       {/* Sidebar for large screens */}
       <div className="hidden sm:block">
         <div className="bg-[#09090A] text-white fixed left-0 top-0 h-screen min-w-16 sm:min-w-20 lg:min-w-64 overflow-y-auto hide-scroll flex flex-col p-4">

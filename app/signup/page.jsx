@@ -63,7 +63,7 @@ export default function SignUp() {
   return (
     <div className="flex min-h-screen">
       {/* Left side with hero image */}
-      <div className="relative w-2/3 h-screen">
+      <div className="hidden md:block relative w-2/3 h-screen">
         <Image
           src={Best}
           alt="best"
@@ -75,7 +75,7 @@ export default function SignUp() {
       </div>
 
       {/* Right side with hero section */}
-      <div className="flex items-center justify-center w-1/2">
+      <div className="flex items-center justify-center w-full md:w-1/3">
         <div className="w-full max-w-md p-8 space-y-8">
           <div className="flex flex-col items-center gap-8">
             <Image
