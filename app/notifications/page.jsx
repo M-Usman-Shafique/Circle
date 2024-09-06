@@ -6,9 +6,9 @@ import Loading from "../components/Loading";
 import { IoMdNotificationsOutline } from "react-icons/io";
 import { IoCloseOutline } from "react-icons/io5";
 import { FcLike } from "react-icons/fc";
-import { FaUser } from "react-icons/fa6";
 import { MdComment } from "react-icons/md";
 import { database, ref, set, remove } from "@/lib/firebase";
+import { useAvatar } from "@/lib/useAvatar";
 
 export default function Notifications() {
   const [notifications, setNotifications] = useState([]);
@@ -96,63 +96,76 @@ export default function Notifications() {
       </div>
     );
 
-  return (
-    <div className="text-white min-h-screen p-6 my-14 md:my-0">
-      <h1 className="flex items-center text-2xl gap-1 font-bold mb-4">
-        <IoMdNotificationsOutline className="text-[#877EFF] text-4xl" />{" "}
-        Notifications
-      </h1>
-      <div className="mb-4 flex space-x-4">
-        <button
-          onClick={markAllAsRead}
-          className="bg-gray-700 hover:bg-gray-600 text-white font-semibold py-2 px-4 rounded"
-        >
-          Mark as Read
-        </button>
-        <button
-          onClick={deleteAllNotifications}
-          className="bg-red-700 hover:bg-red-600 text-white font-semibold py-2 px-4 rounded"
-        >
-          Delete All
-        </button>
+    return (
+      <div className="text-white min-h-screen p-6 my-14 md:my-0">
+        <h1 className="flex items-center text-2xl gap-2 font-bold mb-6">
+          <IoMdNotificationsOutline className="text-[#877EFF] text-4xl" />{" "}
+          Notifications
+        </h1>
+        <div className="mb-6 flex space-x-4">
+          <button
+            onClick={markAllAsRead}
+            className="bg-gray-700 hover:bg-gray-600 text-white font-semibold py-2 px-4 rounded-lg shadow-md transition duration-300"
+          >
+            Mark as Read
+          </button>
+          <button
+            onClick={deleteAllNotifications}
+            className="bg-red-700 hover:bg-red-600 text-white font-semibold py-2 px-4 rounded-lg shadow-md transition duration-300"
+          >
+            Delete All
+          </button>
+        </div>
+        {notifications.length === 0 ? (
+          <p className="text-gray-400 text-lg">No notifications yet</p>
+        ) : (
+          <ul className="space-y-4">
+            {notifications.map((notification) => {
+              const { userAvatar, avatarBgColor } = useAvatar(
+                notification.fromUser.username
+              );
+              return (
+                <li
+                  key={notification._id}
+                  className="flex items-center gap-4 bg-gray-800 p-4 rounded-lg shadow-lg"
+                >
+                  <div className={`w-8 h-8 flex items-center justify-center rounded-full text-black font-semibold text-xl ${avatarBgColor}`}>
+                    {userAvatar}
+                  </div>
+                  <div className="flex-1">
+                    {notification.type === "like" && (
+                      <span className="flex items-center gap-2">
+                        <FcLike className="text-xl" />
+                        <p>{notification.fromUser.username} liked your post.</p>
+                      </span>
+                    )}
+                    {notification.type === "comment" && (
+                      <span className="flex items-center gap-2">
+                        <MdComment className="text-xl text-[#877EFF]" />
+                        <p>
+                          {notification.fromUser.username} commented on your post.
+                        </p>
+                      </span>
+                    )}
+                    {notification.type === "follow" && (
+                      <span className="flex items-center gap-2">
+                        <p>
+                          {notification.fromUser.username} started following you.
+                        </p>
+                      </span>
+                    )}
+                  </div>
+                  <span
+                    onClick={() => handleDelete(notification._id)}
+                    className="text-lg text-slate-200 opacity-50 cursor-pointer hover:bg-red-900 p-1 rounded-full hover:opacity-100 transition duration-300"
+                  >
+                    <IoCloseOutline />
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        )}
       </div>
-      {notifications.length === 0 ? (
-        <p className="text-gray-400">No notifications yet</p>
-      ) : (
-        <ul className="space-y-2">
-          {notifications.map((notification) => (
-            <li
-              key={notification._id}
-              className="flex justify-between items-center bg-gray-800 p-4 rounded shadow-md"
-            >
-              {notification.type === "like" && (
-                <span className="flex justify-center items-center gap-2">
-                  <FcLike className="text-xl" />
-                  <p>{notification.fromUser.username} liked your post</p>
-                </span>
-              )}
-              {notification.type === "comment" && (
-                <span className="flex justify-center items-center gap-2">
-                  <MdComment className="text-xl text-[#877EFF]" />
-                  <p>{notification.fromUser.username} commented on your post</p>
-                </span>
-              )}
-              {notification.type === "follow" && (
-                <span className="flex justify-center items-center gap-2">
-                  <FaUser className="text-lg text-[#877EFF]" />
-                  <p>{notification.fromUser.username} started following you</p>
-                </span>
-              )}
-              <span
-                onClick={() => handleDelete(notification._id)}
-                className="hover:bg-red-600 opacity-30 hover:opacity-80 rounded-full p-1 cursor-pointer text-lg"
-              >
-                <IoCloseOutline />
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-}
+    );
+  }
