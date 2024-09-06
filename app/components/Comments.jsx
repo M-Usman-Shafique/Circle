@@ -6,10 +6,10 @@ import { GoTrash } from "react-icons/go";
 import { PiPaperPlaneTiltLight } from "react-icons/pi";
 import { RiLoader2Line } from "react-icons/ri";
 import { HiOutlineDotsVertical } from "react-icons/hi";
-import { getAvatarBgColor } from "@/lib/Avatar";
 import { useSession } from "next-auth/react";
 import { database, ref, onValue } from "@/lib/firebase";
 import Image from "next/image";
+import { useAvatar } from "@/lib/useAvatar";
 
 export default function Comments({
   postId,
@@ -149,17 +149,16 @@ export default function Comments({
         const commentDate = new Date(comment.createdAt).toLocaleString();
         const formattedCommentDate = multiFormatDateString(commentDate);
         const userComment = comment.user?.username || "Unknown User";
-        const firstLetter = userComment.charAt(0).toUpperCase();
-        const avatarLetter = getAvatarBgColor(firstLetter);
+        const { userAvatar, avatarBgColor } = useAvatar(userComment);
         const isEditing = editingCommentId === commentId;
 
         return (
           <div key={commentId} className="mt-4 flex items-start">
             <div className="flex space-x-2">
               <div
-                className={`w-9 h-9 flex items-center justify-center rounded-full text-black font-semibold ${avatarLetter}`}
+                className={`w-9 h-9 flex items-center justify-center rounded-full text-black font-semibold ${avatarBgColor}`}
               >
-                {firstLetter}
+                {userAvatar}
               </div>
               <div className="comment-bubble relative flex flex-col flex-wrap rounded-full rounded-tl-none border border-gray-700 pl-5 pr-10 py-2 max-w-96 break-words">
                 <div className="flex flex-wrap gap-3 items-center">

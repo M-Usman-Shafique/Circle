@@ -8,9 +8,8 @@ import { GoHome } from "react-icons/go";
 import { RiLogoutCircleLine } from "react-icons/ri";
 import { IoChatbubbleEllipsesOutline } from "react-icons/io5";
 import { IoMdNotificationsOutline } from "react-icons/io";
-import { getAvatarBgColor } from "@/lib/Avatar";
+import { useAvatar } from "@/lib/useAvatar";
 import { database, ref, onValue, off } from "@/lib/firebase";
-import Loading from "./Loading";
 import Image from "next/image";
 import Create from "@/public/create.svg";
 import CreateW from "@/public/createW.svg";
@@ -20,6 +19,7 @@ import PeopleW from "@/public/peopleW.svg";
 export default function Leftbar() {
   const [unreadCount, setUnreadCount] = useState(0);
   const { data: session, status } = useSession();
+  const { userAvatar, avatarBgColor } = useAvatar(session?.user?.name);
   const pathname = usePathname();
   const [hoveredLink, setHoveredLink] = useState(null);
 
@@ -67,10 +67,6 @@ export default function Leftbar() {
     signOut({ callbackUrl: "/signin" });
   };
 
-  const userAvatar = session.user.name
-    ? session.user.name.charAt(0).toUpperCase()
-    : "?";
-
   return (
     <>
       {/* Header for small screens */}
@@ -82,7 +78,7 @@ export default function Leftbar() {
             width={80}
             height={80}
             priority={true}
-            className="w-40 h-auto"
+            className="w-36 h-auto"
           />
         </Link>
         <Link
@@ -90,9 +86,7 @@ export default function Leftbar() {
           className="user-avatar cursor-pointer"
         >
           <div
-            className={`w-10 h-10 rounded-full text-black flex items-center justify-center text-xl font-semibold ${getAvatarBgColor(
-              userAvatar
-            )}`}
+            className={`w-10 h-10 rounded-full text-black flex items-center justify-center text-xl font-semibold ${avatarBgColor}`}
           >
             {userAvatar}
           </div>
@@ -120,9 +114,7 @@ export default function Leftbar() {
             >
               <div className="user-avatar flex gap-2">
                 <div
-                  className={`w-12 h-12 rounded-full text-black flex items-center justify-center text-2xl font-semibold ${getAvatarBgColor(
-                    userAvatar
-                  )}`}
+                  className={`w-14 h-14 rounded-full text-black flex items-center justify-center text-2xl font-semibold ${avatarBgColor}`}
                 >
                   {userAvatar}
                 </div>
@@ -235,7 +227,7 @@ export default function Leftbar() {
             </Link>
             <Link
               href="/messages"
-              className={`flex items-center gap-2 px-4 py-4 rounded-lg ${
+              className={`relative flex items-center gap-2 px-4 py-4 rounded-lg ${
                 isActive("/messages") ? "bg-[#877EFF]" : "hover:bg-[#877EFF]"
               } group font-semibold`}
             >
@@ -244,6 +236,9 @@ export default function Leftbar() {
                   isActive("/messages") ? "text-white" : "text-[#877EFF]"
                 }`}
               />
+              <span className="msg-count absolute top-2 left-7 bg-red-500 text-white text-xs rounded-full px-1.5 py-0.5">
+                0
+              </span>
               Messages
             </Link>
             <button
@@ -352,7 +347,7 @@ export default function Leftbar() {
         </Link>
         <Link
           href="/messages"
-          className={`flex flex-col items-center ${
+          className={`relative flex flex-col items-center ${
             isActive("/messages") ? "bg-[#877EFF]" : "hover:bg-[#877EFF]"
           } group p-2 rounded-md`}
         >
@@ -361,6 +356,9 @@ export default function Leftbar() {
               isActive("/messages") ? "text-white" : "text-[#877EFF]"
             }`}
           />
+           <span className="msg-count absolute top-1 right-1 bg-red-500 text-white text-xs rounded-full px-1.5 py-0.5">
+              0
+            </span>
         </Link>
         <button
           onClick={handleSignOut}

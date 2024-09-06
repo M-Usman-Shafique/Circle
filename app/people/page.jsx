@@ -2,10 +2,10 @@
 "use client";
 import { useFollow } from "@/context/FollowContext";
 import { useSession } from "next-auth/react";
-import { getAvatarBgColor } from "@/lib/Avatar";
 import Link from "next/link";
 import Image from "next/image";
 import Loading from "../components/Loading";
+import { useAvatar } from "@/lib/useAvatar";
 
 export default function People() {
   const { data: session } = useSession();
@@ -31,36 +31,38 @@ export default function People() {
         </div>
       ) : (
         <div className="flex flex-wrap justify-center md:justify-start gap-5">
-          {users.map((user) => (
-            <Link href={`/profile/${user._id}`} key={user._id}>
-              <div className="user-card flex flex-col items-center px-16 py-4 border border-gray-700 rounded-2xl shadow-lg space-y-4">
-                <div
-                  className={`w-14 h-14 flex items-center justify-center rounded-full text-3xl text-black ${getAvatarBgColor(
-                    user.username
-                  )}`}
-                >
-                  {user.username.charAt(0).toUpperCase()}
-                </div>
-                <div className="flex flex-col justify-center items-center">
-                  <div className="text-lg font-semibold">{user.username}</div>
-                  <div className="text-gray-400 text-sm">{user.email}</div>
-                </div>
-                {session && session.user.id !== user._id && (
-                  <button
-                    onClick={(e) => handleFollow(user._id, e)}
-                    disabled={loadingBtn}
-                    className={`${
-                      user.isFollowing
-                        ? "border border-slate-600"
-                        : "bg-[#877EFF]"
-                    } px-6 py-2 rounded-md text-sm font-semibold mt-2 text-white`}
+          {users.map((user) => {
+            const { userAvatar, avatarBgColor } = useAvatar(user.username);
+
+            return (
+              <Link href={`/profile/${user._id}`} key={user._id}>
+                <div className="user-card flex flex-col items-center px-16 py-4 border border-gray-700 rounded-2xl shadow-lg space-y-4">
+                  <div
+                    className={`w-14 h-14 flex items-center justify-center rounded-full text-3xl text-black ${avatarBgColor}`}
                   >
-                    {user.isFollowing ? "Unfollow" : "Follow"}
-                  </button>
-                )}
-              </div>
-            </Link>
-          ))}
+                    {userAvatar}
+                  </div>
+                  <div className="flex flex-col justify-center items-center">
+                    <div className="text-lg font-semibold">{user.username}</div>
+                    <div className="text-gray-400 text-sm">{user.email}</div>
+                  </div>
+                  {session && session.user.id !== user._id && (
+                    <button
+                      onClick={(e) => handleFollow(user._id, e)}
+                      disabled={loadingBtn}
+                      className={`${
+                        user.isFollowing
+                          ? "border border-slate-600"
+                          : "bg-[#877EFF]"
+                      } px-6 py-2 rounded-md text-sm font-semibold mt-2 text-white`}
+                    >
+                      {user.isFollowing ? "Unfollow" : "Follow"}
+                    </button>
+                  )}
+                </div>
+              </Link>
+            );
+          })}
         </div>
       )}
     </div>

@@ -2,13 +2,13 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { getAvatarBgColor } from "@/lib/Avatar";
 import PostCard from "@/app/components/PostCard";
 import { useSession } from "next-auth/react";
 import Loading from "@/app/components/Loading";
 import Link from "next/link";
 import { useFollow } from "@/context/FollowContext";
 import Image from "next/image";
+import { useAvatar } from "@/lib/useAvatar";
 
 export default function Profile() {
   const { userId } = useParams();
@@ -19,6 +19,8 @@ export default function Profile() {
   const [loading, setLoading] = useState(false);
   const router = useRouter();
   const { users, fetchUsers } = useFollow();
+  const { userAvatar, avatarBgColor } = user ? useAvatar(user.username) : { userAvatar: null, avatarBgColor: '' };
+
 
   useEffect(() => {
     if (!userId) return;
@@ -147,11 +149,9 @@ export default function Profile() {
       <div className="flex flex-col gap-8 relative max-w-5xl w-full">
         <div className="flex xl:flex-row flex-col items-center flex-1 gap-7">
           <div
-            className={`w-36 h-36 rounded-full flex items-center justify-center text-8xl text-black ${getAvatarBgColor(
-              user.username
-            )}`}
+            className={`w-36 h-36 rounded-full flex items-center justify-center text-8xl text-black ${avatarBgColor}`}
           >
-            {user.username.charAt(0).toUpperCase()}
+            {userAvatar}
           </div>
           <div className="flex flex-col flex-1 justify-between md:mt-2">
             <div className="flex w-full justify-between">
