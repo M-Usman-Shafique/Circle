@@ -5,8 +5,6 @@ import { getSession } from "next-auth/react";
 import Loading from "../components/Loading";
 import { IoMdNotificationsOutline } from "react-icons/io";
 import { IoCloseOutline } from "react-icons/io5";
-import { FcLike } from "react-icons/fc";
-import { MdComment } from "react-icons/md";
 import { database, ref, set, remove } from "@/lib/firebase";
 import { useAvatar } from "@/lib/useAvatar";
 
@@ -119,7 +117,7 @@ export default function Notifications() {
         {notifications.length === 0 ? (
           <p className="text-gray-400 text-lg">No notifications yet</p>
         ) : (
-          <ul className="space-y-4">
+          <ul className="space-y-2">
             {notifications.map((notification) => {
               const { userAvatar, avatarBgColor } = useAvatar(
                 notification.fromUser.username
@@ -127,21 +125,19 @@ export default function Notifications() {
               return (
                 <li
                   key={notification._id}
-                  className="flex items-center gap-4 bg-gray-800 p-4 rounded-lg shadow-lg"
+                  className="flex items-center gap-4 bg-[#101012] p-3 rounded-lg shadow-lg"
                 >
-                  <div className={`w-8 h-8 flex items-center justify-center rounded-full text-black font-semibold text-xl ${avatarBgColor}`}>
+                  <div className={`w-6 h-6 flex items-center justify-center rounded-full text-black font-semibold text-sm ${avatarBgColor}`}>
                     {userAvatar}
                   </div>
                   <div className="flex-1">
                     {notification.type === "like" && (
                       <span className="flex items-center gap-2">
-                        <FcLike className="text-xl" />
                         <p>{notification.fromUser.username} liked your post.</p>
                       </span>
                     )}
                     {notification.type === "comment" && (
                       <span className="flex items-center gap-2">
-                        <MdComment className="text-xl text-[#877EFF]" />
                         <p>
                           {notification.fromUser.username} commented on your post.
                         </p>
@@ -157,7 +153,7 @@ export default function Notifications() {
                   </div>
                   <span
                     onClick={() => handleDelete(notification._id)}
-                    className="text-lg text-slate-200 opacity-50 cursor-pointer hover:bg-red-900 p-1 rounded-full hover:opacity-100 transition duration-300"
+                    className="text-lg text-slate-200 opacity-30 cursor-pointer hover:bg-red-900 p-1 rounded-full hover:opacity-80 transition duration-300"
                   >
                     <IoCloseOutline />
                   </span>
