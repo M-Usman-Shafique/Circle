@@ -149,14 +149,14 @@ export default function Profile() {
       <div className="flex flex-col gap-8 relative max-w-5xl w-full">
         <div className="flex xl:flex-row flex-col items-center flex-1 gap-7">
           <div
-            className={`w-36 h-36 rounded-full flex items-center justify-center text-8xl text-black ${avatarBgColor}`}
+            className={`w-28 h-28 md:w-32 md:h-32 rounded-full flex items-center justify-center text-7xl text-black ${avatarBgColor}`}
           >
             {userAvatar}
           </div>
           <div className="flex flex-col flex-1 justify-between md:mt-2">
-            <div className="flex w-full justify-between">
+            <div className="flex gap-8">
               <div>
-                <h1 className="text-center xl:text-left text-4xl font-bold w-full">
+                <h1 className="text-center xl:text-left text-3xl md:text-4xl font-bold w-full">
                   {user.username}
                 </h1>
                 <p className="text-center xl:text-left text-lg text-slate-500">
