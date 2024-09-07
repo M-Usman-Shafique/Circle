@@ -125,7 +125,7 @@ export default function Notifications() {
               return (
                 <li
                   key={notification._id}
-                  className="flex items-center gap-4 bg-[#101012] p-3 rounded-lg shadow-lg"
+                  className="flex items-center gap-4 bg-[#1a1a1b] p-3 rounded-lg shadow-lg"
                 >
                   <div className={`w-6 h-6 flex items-center justify-center rounded-full text-black font-semibold text-sm ${avatarBgColor}`}>
                     {userAvatar}

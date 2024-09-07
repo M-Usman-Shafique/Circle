@@ -145,6 +145,7 @@ export default function CreatePost() {
                 alt="upload"
                 width={80}
                 height={80}
+                className="w-auto h-auto"
               />
               <p className="my-3 text-sm font-semibold text-gray-500">
                 <span>Click to upload</span> or <span>Drag

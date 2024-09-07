@@ -99,19 +99,10 @@ export default function EditPost() {
   return (
     <div className="max-w-full mx-3 md:mx-auto mt-20 md:mt-14 mb-20 md:mb-5 bg-black text-white rounded-lg shadow-lg">
       <div className="flex gap-2 items-center">
-        <Image
-          src="/edit.svg"
-          alt="edit"
-          width={35}
-          height={35}
-          className=""
-        />
+        <Image src="/edit.svg" alt="edit" width={35} height={35} />
         <span className="text-3xl font-bold">Edit Post</span>
       </div>
-      <form
-        onSubmit={handleSubmit}
-        className="flex flex-col mt-8"
-      >
+      <form onSubmit={handleSubmit} className="flex flex-col mt-8">
         <div className="mb-4">
           <textarea
             id="caption"
@@ -185,7 +176,13 @@ export default function EditPost() {
             className="flex flex-col items-center justify-center w-full h-64 bg-[#101012] rounded-lg cursor-pointer hover:border-[#877EFF]"
           >
             <div className="flex flex-col items-center justify-center pt-5 pb-6">
-              <Image src="/upload.svg" alt="upload" width={80} height={80} />
+              <Image
+                src="/upload.svg"
+                alt="upload"
+                width={80}
+                height={80}
+                className="w-auto h-auto"
+              />
               <p className="my-3 text-sm font-semibold text-gray-500">
                 <span>Click to upload</span> or <span>Drag & drop</span>
               </p>

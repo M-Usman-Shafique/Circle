@@ -44,7 +44,8 @@ export default function Leftbar() {
   }, [session]);
 
   if (status === "loading") {
-    return console.log("Loading...");
+    // return console.log("Loading...");
+    return null;
   }
 
   if (pathname === "/signin" || pathname === "/signup") return null;
