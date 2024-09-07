@@ -1,4 +1,4 @@
-// // app/components/Rightbar.jsx
+// app/components/Rightbar.jsx
 "use client";
 import { useFollow } from "@/context/FollowContext";
 import { useSession } from "next-auth/react";
@@ -15,7 +15,8 @@ export default function Rightbar() {
 
   if (pathname === "/signin" || pathname === "/signup") return null;
 
-  const followingUsers = users.filter((user) => user.isFollowing);
+  const followingUsers = Array.isArray(users) ? users.filter((user) => user.isFollowing) : [];
+
 
   if (loading) {
     return console.log("Loading...");
