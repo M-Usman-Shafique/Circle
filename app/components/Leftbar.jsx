@@ -18,6 +18,7 @@ import PeopleW from "@/public/peopleW.svg";
 
 export default function Leftbar() {
   const [unreadCount, setUnreadCount] = useState(0);
+  const [chatCount, setChatCount] = useState(0);
   const { data: session, status } = useSession();
   const { userAvatar, avatarBgColor } = useAvatar(session?.user?.name);
   const pathname = usePathname();
@@ -30,25 +31,38 @@ export default function Leftbar() {
       database,
       `notifications/${session.user.id}/unreadCount`
     );
+    const chatCountRef = ref(database, `messages/${session.user.id}/chatCount`);
 
-    const handleValueChange = (snapshot) => {
+    const handleUnreadChange = (snapshot) => {
       const count = snapshot.val() || 0;
       setUnreadCount(count);
     };
 
-    onValue(unreadCountRef, handleValueChange);
+    const handleChatCountChange = (snapshot) => {
+      // Handle msgCount updates
+      const countObj = snapshot.val() || {};
+      setChatCount(Object.keys(countObj).length);
+    };
+
+    onValue(unreadCountRef, handleUnreadChange);
+    onValue(chatCountRef, handleChatCountChange);
 
     return () => {
-      off(unreadCountRef, "value", handleValueChange);
+      off(unreadCountRef, "value", handleUnreadChange);
+      off(chatCountRef, "value", handleChatCountChange);
     };
   }, [session]);
 
   if (status === "loading") {
-    // return console.log("Loading...");
     return null;
   }
 
-  if (pathname === "/signin" || pathname === "/signup") return null;
+  if (
+    pathname === "/signin" ||
+    pathname === "/signup" ||
+    pathname === "/messages"
+  )
+    return null;
 
   if (status === "unauthenticated") {
     return null;
@@ -219,7 +233,7 @@ export default function Leftbar() {
                   }`}
                 />
                 {unreadCount >= 0 && (
-                  <span className="bubble-count absolute -top-2 -right-1 bg-red-500 text-white text-xs rounded-full px-1.5 py-0.5">
+                  <span className="notify-count absolute -top-2 -right-1 bg-red-500 text-white text-xs rounded-full px-1.5 py-0.5">
                     {unreadCount}
                   </span>
                 )}
@@ -237,9 +251,11 @@ export default function Leftbar() {
                   isActive("/messages") ? "text-white" : "text-[#877EFF]"
                 }`}
               />
-              <span className="msg-count absolute top-2 left-7 bg-red-500 text-white text-xs rounded-full px-1.5 py-0.5">
-                0
-              </span>
+              {chatCount >= 0 && (
+                <span className="msg-count absolute top-2 left-7 bg-red-500 text-white text-xs rounded-full px-1.5 py-0.5">
+                  {chatCount}
+                </span>
+              )}
               Messages
             </Link>
             <button
@@ -357,9 +373,11 @@ export default function Leftbar() {
               isActive("/messages") ? "text-white" : "text-[#877EFF]"
             }`}
           />
-           <span className="msg-count absolute top-1 right-1 bg-red-500 text-white text-xs rounded-full px-1.5 py-0.5">
-              0
+          {chatCount > 0 && (
+            <span className="msg-count absolute top-2 left-7 bg-red-500 text-white text-xs rounded-full px-1.5 py-0.5">
+              {chatCount}
             </span>
+          )}
         </Link>
         <button
           onClick={handleSignOut}

@@ -9,7 +9,7 @@ import { usePathname } from "next/navigation";
 export default function ClientLayout({ children }) {
   const pathname = usePathname();
 
-  const authRoutes = ["/signin", "/signup"];
+  const authRoutes = ["/signin", "/signup", "/messages"];
 
   const isAuthRoute = authRoutes.includes(pathname);
 

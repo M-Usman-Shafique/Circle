@@ -1,3 +1,4 @@
+// app/messages/page.jsx
 "use client";
 import { useMemo, useState } from "react";
 import { IoChatbubbleEllipsesOutline } from "react-icons/io5";
@@ -12,9 +13,11 @@ export default function Messages() {
   const [activeChat, setActiveChat] = useState(null);
 
   const searchedUsers = useMemo(() => {
-    return users.filter((user) =>
-      user.username.toLowerCase().includes(search.toLowerCase())
-    );
+    return Array.isArray(users) 
+      ? users.filter((user) =>
+          user.username.toLowerCase().includes(search.toLowerCase())
+        )
+      : [];
   }, [users, search]);
 
   const handleUserClick = (user) => {
