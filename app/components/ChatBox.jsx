@@ -7,7 +7,7 @@ import { useSession } from "next-auth/react";
 
 export default function ChatBox({ user }) {
   const { data: session } = useSession();
-  const currentUserId = session?.user?.id; // Assuming you have the current user's ID from the session
+  const currentUserId = session?.user?.id;
 
   const [messages, setMessages] = useState([]);
   const [newMessage, setNewMessage] = useState("");
@@ -48,11 +48,6 @@ export default function ChatBox({ user }) {
           return (
             <div
               key={index}
-              // className={`mb-2 p-2 rounded-lg ${
-              //   msg.senderId === currentUserId
-              //     ? "bg-blue-600 ml-auto"
-              //     : "bg-gray-600"
-              // }`}
             >
               <div className="flex ">
                 <div

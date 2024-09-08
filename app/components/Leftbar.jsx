@@ -31,17 +31,20 @@ export default function Leftbar() {
       database,
       `notifications/${session.user.id}/unreadCount`
     );
-    const chatCountRef = ref(database, `messages/${session.user.id}/chatCount`);
 
     const handleUnreadChange = (snapshot) => {
       const count = snapshot.val() || 0;
       setUnreadCount(count);
     };
 
+    const chatCountRef = ref(database, `messages/${session.user.id}/chatCount`);
+
     const handleChatCountChange = (snapshot) => {
-      // Handle msgCount updates
       const countObj = snapshot.val() || {};
-      setChatCount(Object.keys(countObj).length);
+      const count = Object.keys(countObj).filter(
+        (key) => countObj[key] > 0
+      ).length;
+      setChatCount(count);
     };
 
     onValue(unreadCountRef, handleUnreadChange);
@@ -252,7 +255,7 @@ export default function Leftbar() {
                 }`}
               />
               {chatCount >= 0 && (
-                <span className="msg-count absolute top-2 left-7 bg-red-500 text-white text-xs rounded-full px-1.5 py-0.5">
+                <span className="chat-count absolute top-2 left-7 bg-red-500 text-white text-xs rounded-full px-1.5 py-0.5">
                   {chatCount}
                 </span>
               )}
@@ -374,7 +377,7 @@ export default function Leftbar() {
             }`}
           />
           {chatCount > 0 && (
-            <span className="msg-count absolute top-2 left-7 bg-red-500 text-white text-xs rounded-full px-1.5 py-0.5">
+            <span className="chat-count absolute top-2 left-7 bg-red-500 text-white text-xs rounded-full px-1.5 py-0.5">
               {chatCount}
             </span>
           )}

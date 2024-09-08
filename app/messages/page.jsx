@@ -1,19 +1,41 @@
 // app/messages/page.jsx
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { IoChatbubbleEllipsesOutline } from "react-icons/io5";
 import { CiSearch } from "react-icons/ci";
 import { useAvatar } from "@/lib/useAvatar";
 import ChatBox from "@/app/components/ChatBox";
 import { useFollow } from "@/context/FollowContext";
+import { useSession } from "next-auth/react";
+import { database, ref, set, onValue, off } from "@/lib/firebase";
 
 export default function Messages() {
+  const [msgCounts, setMsgCounts] = useState(0);
+  const { data: session, status } = useSession();
   const { users } = useFollow();
   const [search, setSearch] = useState("");
   const [activeChat, setActiveChat] = useState(null);
 
+  useEffect(() => {
+    if (!session) return;
+
+    const msgCountRef = ref(database, `messages/${session.user.id}/msgCount`);
+
+    const handleMsgCountChange = (snapshot) => {
+      // Handle chatCount updates
+      const count = snapshot.val() || {};
+      setMsgCounts(count);
+    };
+
+    onValue(msgCountRef, handleMsgCountChange);
+
+    return () => {
+      off(msgCountRef, "value", handleMsgCountChange);
+    };
+  }, [session]);
+
   const searchedUsers = useMemo(() => {
-    return Array.isArray(users) 
+    return Array.isArray(users)
       ? users.filter((user) =>
           user.username.toLowerCase().includes(search.toLowerCase())
         )
@@ -22,7 +44,15 @@ export default function Messages() {
 
   const handleUserClick = (user) => {
     setActiveChat(user);
-  };
+  
+    // Reset the message count for the selected user
+    const userMsgCountRef = ref(database, `messages/${session.user.id}/msgCount/${user._id}`);
+    set(userMsgCountRef, 0);
+  
+    // Update the chatCount when a conversation is viewed
+    const chatCountRef = ref(database, `messages/${session.user.id}/chatCount/${user._id}`);
+    set(chatCountRef, 0);  // Assuming 0 indicates the chat has been viewed
+  };  
 
   return (
     <div className="bg-black min-h-screen text-white p-4 flex">
@@ -46,10 +76,11 @@ export default function Messages() {
           {searchedUsers.length > 0 ? (
             searchedUsers.map((user) => {
               const { userAvatar, avatarBgColor } = useAvatar(user.username);
+              const userMsgCount = msgCounts[user._id] || 0;
               return (
                 <div
                   key={user._id}
-                  className="flex items-center gap-2  p-2 hover:bg-[#202020] transition-colors cursor-pointer"
+                  className="relative flex items-center gap-2  p-2 hover:bg-[#202020] transition-colors cursor-pointer"
                   onClick={() => handleUserClick(user)}
                 >
                   <div
@@ -58,6 +89,11 @@ export default function Messages() {
                     {userAvatar}
                   </div>
                   {user.username}
+                  {userMsgCount >= 0 && (
+                    <span className="msg-count absolute top-2 left-7 bg-red-500 text-white text-xs rounded-full px-1.5 py-0.5">
+                      {userMsgCount}
+                    </span>
+                  )}
                 </div>
               );
             })
