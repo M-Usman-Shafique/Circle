@@ -153,17 +153,17 @@ export default function Comments({
         const isEditing = editingCommentId === commentId;
 
         return (
-          <div key={commentId} className="mt-4 flex items-start">
+          <div key={commentId} className="mt-4 flex">
             <div className="flex space-x-2">
               <div
                 className={`w-9 h-9 flex items-center justify-center rounded-full text-black font-semibold ${avatarBgColor}`}
               >
                 {userAvatar}
               </div>
-              <div className="comment-bubble relative flex flex-col flex-wrap rounded-full rounded-tl-none border border-gray-700 pl-5 pr-10 py-2 max-w-96 break-words">
+              <div className="relative flex flex-col flex-wrap rounded-full rounded-tl-none border border-gray-700 pl-5 pr-10 py-2 max-w-96 break-words">
                 <div className="flex flex-wrap gap-3 items-center">
                   <span className="font-semibold text-sm">{userComment}</span>
-                  <span className="text-gray-400 text-sm">
+                  <span className="text-gray-400 text-xs">
                     {formattedCommentDate}
                   </span>
                   {comment.user?.id === session?.user.id && !isEditing && (

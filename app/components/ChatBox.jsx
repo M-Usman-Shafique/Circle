@@ -42,20 +42,47 @@ export default function ChatBox({ user }) {
 
       {/* Chat Messages */}
       <div className="flex-grow overflow-y-auto p-4">
-        {messages.map((msg, index) => (
-          <div
-            key={index}
-            className={`mb-2 p-2 rounded-lg ${
-              msg.senderId === currentUserId ? "bg-blue-600 ml-auto" : "bg-gray-600"
-            }`}
-          >
-            {msg.text}
-          </div>
-        ))}
+        {messages.map((msg, index) => {
+          const { userAvatar, avatarBgColor } = useAvatar(msg.senderName);
+          // console.log(msg);
+          return (
+            <div
+              key={index}
+              // className={`mb-2 p-2 rounded-lg ${
+              //   msg.senderId === currentUserId
+              //     ? "bg-blue-600 ml-auto"
+              //     : "bg-gray-600"
+              // }`}
+            >
+              <div className="flex ">
+                <div
+                  className={`w-8 h-8 flex items-center justify-center rounded-full text-black font-semibold text-sm ${avatarBgColor}`}
+                >
+                  {userAvatar}
+                </div>
+                <div
+                  className={`mb-2 p-2 rounded-lg ${
+                    msg.senderId === currentUserId
+                      ? "bg-blue-600 ml-auto"
+                      : "bg-gray-600"
+                  }`}
+                >
+                  <span className="block font-semibold ">
+                    {msg.senderId === currentUserId ? "You" : msg.senderName}
+                  </span>
+                  {msg.text}
+                </div>
+              </div>
+            </div>
+          );
+        })}
       </div>
 
       {/* Message Input */}
-      <form onSubmit={handleSendMessage} className="flex items-center p-2 bg-[#101012]">
+      <form
+        onSubmit={handleSendMessage}
+        className="flex items-center p-2 bg-[#101012]"
+      >
         <input
           type="text"
           value={newMessage}

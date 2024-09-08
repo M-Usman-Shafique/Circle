@@ -43,7 +43,7 @@ export default function Messages() {
           />
         </div>
         <div className="overflow-y-auto">
-          {search && searchedUsers.length > 0 ? (
+          {searchedUsers.length > 0 ? (
             searchedUsers.map((user) => {
               const { userAvatar, avatarBgColor } = useAvatar(user.username);
               return (
