@@ -1,5 +1,5 @@
 // app/components/ChatBox.jsx
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { IoSend } from "react-icons/io5";
 import { useAvatar } from "@/lib/useAvatar";
 import { fetchMessages, sendMessage, deleteMessage } from "@/lib/chat";
@@ -7,6 +7,7 @@ import { useSession } from "next-auth/react";
 import { multiFormatDateString } from "@/lib/date";
 import { RiLoader2Line } from "react-icons/ri";
 import { HiOutlineDotsVertical } from "react-icons/hi";
+import { GoTrash } from "react-icons/go";
 
 export default function ChatBox({ user }) {
   const { data: session } = useSession();
@@ -15,6 +16,7 @@ export default function ChatBox({ user }) {
   const [newMessage, setNewMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(null);
+  const dropdownRef = useRef(null);
 
   const { userAvatar, avatarBgColor } = useAvatar(user.username);
 
@@ -46,13 +48,22 @@ export default function ChatBox({ user }) {
     }
   };
 
-  const handleEditMsg = (msg) => {
-    console.log("edit", msg);
-  };
-
   const toggleDropdown = (index) => {
     setDropdownOpen(dropdownOpen === index ? null : index);
   };
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setDropdownOpen(null);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   return (
     <div className="flex flex-col justify-between h-full">
@@ -87,23 +98,18 @@ export default function ChatBox({ user }) {
                     <HiOutlineDotsVertical className="text-xl text-gray-400" />
                   </button>
                   {dropdownOpen === index && (
-                    <div className="absolute right-0 bg-white border rounded shadow-lg w-32">
-                      <button
-                        onClick={() => {
-                          handleEditMsg(msg.id);
-                          setDropdownOpen(null);
-                        }}
-                        className="block px-4 py-2 text-black hover:bg-gray-200 w-full text-left"
-                      >
-                        Edit
-                      </button>
+                    <div
+                      ref={dropdownRef}
+                      className="absolute right-7 -top-3 border border-gray-700 rounded shadow-lg w-32"
+                    >
                       <button
                         onClick={() => {
                           handleDeleteMsg(msg.id);
                           setDropdownOpen(null);
                         }}
-                        className="block px-4 py-2 text-black hover:bg-gray-200 w-full text-left"
+                        className="flex items-center pr-5 py-2 pl-2 w-full hover:bg-slate-900 rounded-b-md text-red-600"
                       >
+                        <GoTrash className="inline-block text-lg mr-2" />
                         Delete
                       </button>
                     </div>
