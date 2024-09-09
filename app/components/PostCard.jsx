@@ -1,5 +1,5 @@
 // app/components/PostCard.jsx
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 import { multiFormatDateString } from "@/lib/date";
 import { TbDots } from "react-icons/tb";
 import { AiOutlineHeart, AiFillHeart, AiOutlineComment } from "react-icons/ai";
@@ -8,6 +8,7 @@ import Comments from "./Comments";
 import Link from "next/link";
 import Image from "next/image";
 import { useAvatar } from "@/lib/useAvatar";
+import { useClickOutside } from "@/lib/useClickOutside";
 
 export default function PostCard({
   post,
@@ -44,18 +45,8 @@ export default function PostCard({
     onFetchComments(post._id);
   };
 
-  useEffect(() => {
-    const handleClickOutside = (e) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
-        setDropdownOpen(null);
-      }
-    };
+  useClickOutside(dropdownRef, () => setDropdownOpen(null));
 
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, []);
 
   return (
     <div

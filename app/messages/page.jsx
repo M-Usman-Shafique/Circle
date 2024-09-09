@@ -51,11 +51,11 @@ export default function Messages() {
   
     // Update the chatCount when a conversation is viewed
     const chatCountRef = ref(database, `messages/${session.user.id}/chatCount/${user._id}`);
-    set(chatCountRef, 0);  // Assuming 0 indicates the chat has been viewed
+    set(chatCountRef, 0);
   };  
 
   return (
-    <div className="bg-black min-h-screen text-white p-4 flex">
+    <div className="bg-black min-h-screen text-white flex">
       {/* Left Sidebar */}
       <div className="w-1/3 bg-[#101012] p-4 flex flex-col">
         <div className="flex items-center gap-2 mb-4">
@@ -79,18 +79,22 @@ export default function Messages() {
               const userMsgCount = msgCounts[user._id] || 0;
               return (
                 <div
-                  key={user._id}
-                  className="relative flex items-center gap-2  p-2 hover:bg-[#202020] transition-colors cursor-pointer"
-                  onClick={() => handleUserClick(user)}
-                >
+                key={user._id}
+                className={`user-card relative flex items-center gap-2 p-3 rounded cursor-pointer transition-colors mb-1
+                  ${activeChat?._id === user._id ? "bg-[#202020]" : "hover:bg-[#202020]"}`}
+                onClick={() => handleUserClick(user)}
+              >
                   <div
-                    className={`w-8 h-8 flex items-center justify-center rounded-full text-black font-semibold text-lg ${avatarBgColor}`}
+                    className={`w-10 h-10 flex items-center justify-center rounded-full text-black font-semibold text-lg ${avatarBgColor}`}
                   >
                     {userAvatar}
                   </div>
-                  {user.username}
+                  <div className="flex flex-col">
+                  <p className="text-sm font-semibold">{user.username}</p>
+                  <p className="text-xs text-slate-500">{user.email}</p>
+                  </div>
                   {userMsgCount >= 0 && (
-                    <span className="msg-count absolute top-2 left-7 bg-red-500 text-white text-xs rounded-full px-1.5 py-0.5">
+                    <span className="msg-count absolute top-1 left-2 bg-red-500 text-white text-xs rounded-full px-1.5 py-0.5">
                       {userMsgCount}
                     </span>
                   )}
@@ -104,7 +108,7 @@ export default function Messages() {
       </div>
 
       {/* Right Chat Interface */}
-      <div className="w-2/3 p-4 flex flex-col">
+      <div className="w-2/3 flex flex-col">
         {activeChat ? (
           <ChatBox user={activeChat} />
         ) : (

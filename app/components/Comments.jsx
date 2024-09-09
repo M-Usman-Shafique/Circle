@@ -10,6 +10,7 @@ import { useSession } from "next-auth/react";
 import { database, ref, onValue } from "@/lib/firebase";
 import Image from "next/image";
 import { useAvatar } from "@/lib/useAvatar";
+import { useClickOutside } from "@/lib/useClickOutside";
 
 export default function Comments({
   postId,
@@ -129,18 +130,7 @@ export default function Comments({
     }
   };
 
-  useEffect(() => {
-    const handleClickOutside = (e) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
-        setDropdownOpen(null);
-      }
-    };
-
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, []);
+  useClickOutside(dropdownRef, () => setDropdownOpen(null));
 
   return (
     <div className="flex flex-col mt-6 border-t border-slate-700">

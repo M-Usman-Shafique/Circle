@@ -8,6 +8,7 @@ import { multiFormatDateString } from "@/lib/date";
 import { RiLoader2Line } from "react-icons/ri";
 import { HiOutlineDotsVertical } from "react-icons/hi";
 import { GoTrash } from "react-icons/go";
+import { useClickOutside } from "@/lib/useClickOutside";
 
 export default function ChatBox({ user }) {
   const { data: session } = useSession();
@@ -32,8 +33,8 @@ export default function ChatBox({ user }) {
     if (newMessage.trim()) {
       const senderName = session?.user?.name || "Unknown User";
       await sendMessage(currentUserId, user._id, newMessage, senderName);
-      setNewMessage("");
       setLoading(false);
+      setNewMessage("");
     }
   };
 
@@ -52,18 +53,7 @@ export default function ChatBox({ user }) {
     setDropdownOpen(dropdownOpen === index ? null : index);
   };
 
-  useEffect(() => {
-    const handleClickOutside = (e) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
-        setDropdownOpen(null);
-      }
-    };
-
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, []);
+  useClickOutside(dropdownRef, () => setDropdownOpen(null));
 
   return (
     <div className="flex flex-col justify-between h-full">
@@ -74,7 +64,7 @@ export default function ChatBox({ user }) {
         >
           {userAvatar}
         </div>
-        <h1>{user.username}</h1>
+        <h1 className="font-semibold">{user.username}</h1>
       </div>
       {/* Chat Messages */}
       <div className="flex-grow overflow-y-auto p-4 space-y-2">
@@ -93,7 +83,7 @@ export default function ChatBox({ user }) {
                 <div className="relative">
                   <button
                     onClick={() => toggleDropdown(index)}
-                    className="flex-shrink-0 mr-2 opacity-40 hover:opacity-70"
+                    className="opacity-40 hover:opacity-70"
                   >
                     <HiOutlineDotsVertical className="text-xl text-gray-400" />
                   </button>
@@ -119,15 +109,15 @@ export default function ChatBox({ user }) {
 
               {/* Message Bubble */}
               <div
-                className={`msg-bubble px-2 py-1 rounded max-w-[70%] ${
+                className={`msg-bubble px-2 py-2 rounded max-w-[70%] ${
                   msg.senderId === currentUserId
-                    ? "bg-[#877EFF] text-right"
-                    : "bg-[#1a1a1b] text-left"
+                    ? "bg-[#877EFF] righty"
+                    : "bg-[#1a1a1b] text-left lefty"
                 }`}
               >
                 <p className="break-words text-sm">{msg.text}</p>
                 <p
-                  className={`text-xs ${
+                  className={`pl-16 text-[10px] text-right ${
                     msg.senderId === currentUserId
                       ? "text-slate-200"
                       : "text-slate-400"
@@ -147,13 +137,13 @@ export default function ChatBox({ user }) {
       {/* Message Input */}
       <form
         onSubmit={handleSendMessage}
-        className="flex items-center p-2 bg-[#101012]"
+        className="flex items-center p-3 border-t border-gray-800"
       >
         <input
           type="text"
           value={newMessage}
           onChange={(e) => setNewMessage(e.target.value)}
-          className="flex-grow bg-transparent outline-none text-white mr-2"
+          className="flex-grow bg-transparent outline-none text-white mr-2 placeholder-gray-500"
           placeholder="Type a message..."
         />
         <button type="submit" className="text-[#877EFF]">
