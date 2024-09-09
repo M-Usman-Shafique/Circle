@@ -114,7 +114,7 @@ export default function Messages() {
         activeChat ? "block w-full" : "hidden"
       } md:block md:w-2/3 h-screen flex flex-col`}>
         {activeChat ? (
-          <ChatBox user={activeChat} />
+          <ChatBox user={activeChat} handleBack={() => setActiveChat(null)} />
         ) : (
           <div className="text-center text-gray-500">
             Select a conversation to start chatting

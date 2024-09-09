@@ -9,9 +9,9 @@ import { RiLoader2Line } from "react-icons/ri";
 import { HiOutlineDotsVertical } from "react-icons/hi";
 import { GoTrash } from "react-icons/go";
 import { useClickOutside } from "@/lib/useClickOutside";
-import { RiArrowLeftSLine } from "react-icons/ri";
+import { SlArrowLeft } from "react-icons/sl";
 
-export default function ChatBox({ user }) {
+export default function ChatBox({ user, handleBack }) {
   const { data: session } = useSession();
   const currentUserId = session?.user?.id;
   const [messages, setMessages] = useState([]);
@@ -59,12 +59,12 @@ export default function ChatBox({ user }) {
   return (
     <div className="flex flex-col justify-between h-full">
       {/* Chat Header */}
-      <div className="flex items-center md:gap-2 py-2 md:px-2 bg-[#101012]">
-        <button className="md:hidden">
-        <RiArrowLeftSLine className="text-xl"/>
+      <div className="flex items-center gap-2 p-2 bg-[#101012]">
+        <button onClick={handleBack} className="md:hidden">
+        <SlArrowLeft className="text-sm text-slate-500"/>
         </button>
         <div
-          className={`w-8 h-8 flex items-center justify-center rounded-full text-black font-semibold text-lg mr-2 md:mr-0 ${avatarBgColor}`}
+          className={`w-8 h-8 flex items-center justify-center rounded-full text-black font-semibold text-lg ${avatarBgColor}`}
         >
           {userAvatar}
         </div>
@@ -87,7 +87,7 @@ export default function ChatBox({ user }) {
                 <div className="relative">
                   <button
                     onClick={() => toggleDropdown(index)}
-                    className="opacity-40 hover:opacity-70"
+                    className="opacity-0 hover:opacity-70"
                   >
                     <HiOutlineDotsVertical className="text-xl text-gray-400" />
                   </button>
