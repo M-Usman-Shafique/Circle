@@ -9,6 +9,7 @@ import { RiLoader2Line } from "react-icons/ri";
 import { HiOutlineDotsVertical } from "react-icons/hi";
 import { GoTrash } from "react-icons/go";
 import { useClickOutside } from "@/lib/useClickOutside";
+import { RiArrowLeftSLine } from "react-icons/ri";
 
 export default function ChatBox({ user }) {
   const { data: session } = useSession();
@@ -58,9 +59,12 @@ export default function ChatBox({ user }) {
   return (
     <div className="flex flex-col justify-between h-full">
       {/* Chat Header */}
-      <div className="flex items-center gap-2 p-2 bg-[#101012]">
+      <div className="flex items-center md:gap-2 py-2 md:px-2 bg-[#101012]">
+        <button className="md:hidden">
+        <RiArrowLeftSLine className="text-xl"/>
+        </button>
         <div
-          className={`w-8 h-8 flex items-center justify-center rounded-full text-black font-semibold text-lg ${avatarBgColor}`}
+          className={`w-8 h-8 flex items-center justify-center rounded-full text-black font-semibold text-lg mr-2 md:mr-0 ${avatarBgColor}`}
         >
           {userAvatar}
         </div>

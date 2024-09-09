@@ -39,7 +39,7 @@ body {
   }
 
   .msg-bubble {
-    --r: 0.75em;  /* the radius */
+    --r: 0.60em;  /* the radius */
     --t: 1.5em; /* the size of the tail */
     
     max-width: 300px;

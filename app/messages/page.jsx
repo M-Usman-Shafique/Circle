@@ -55,9 +55,11 @@ export default function Messages() {
   };  
 
   return (
-    <div className="bg-black min-h-screen text-white flex">
+    <div className="bg-black min-h-screen text-white flex flex-col md:flex-row">
       {/* Left Sidebar */}
-      <div className="w-1/3 bg-[#101012] p-4 flex flex-col">
+      <div className={`${
+        activeChat ? "hidden" : "block"
+      } w-full min-h-screen md:w-1/3 bg-[#101012] p-4 flex flex-col md:block`}>
         <div className="flex items-center gap-2 mb-4">
           <IoChatbubbleEllipsesOutline className="text-[#877EFF] text-3xl" />
           <h1 className="text-2xl font-semibold">Messages</h1>
@@ -108,7 +110,9 @@ export default function Messages() {
       </div>
 
       {/* Right Chat Interface */}
-      <div className="w-2/3 flex flex-col">
+      <div className={`${
+        activeChat ? "block w-full" : "hidden"
+      } md:block md:w-2/3 h-screen flex flex-col`}>
         {activeChat ? (
           <ChatBox user={activeChat} />
         ) : (
