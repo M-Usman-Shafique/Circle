@@ -34,8 +34,8 @@ export default function ChatBox({ user, handleBack }) {
     if (newMessage.trim()) {
       const senderName = session?.user?.name || "Unknown User";
       await sendMessage(currentUserId, user._id, newMessage, senderName);
-      setLoading(false);
       setNewMessage("");
+      setLoading(false);
     }
   };
 
@@ -60,9 +60,7 @@ export default function ChatBox({ user, handleBack }) {
     <div className="flex flex-col justify-between h-full">
       {/* Chat Header */}
       <div className="flex items-center gap-2 p-2 bg-[#101012]">
-        <button onClick={handleBack} className="md:hidden">
-        <SlArrowLeft className="text-sm text-slate-500"/>
-        </button>
+        <SlArrowLeft onClick={handleBack} className="md:hidden text-sm text-slate-500"/>
         <div
           className={`w-8 h-8 flex items-center justify-center rounded-full text-black font-semibold text-lg ${avatarBgColor}`}
         >

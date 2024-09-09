@@ -63,7 +63,7 @@ export default function Leftbar() {
   if (
     pathname === "/signin" ||
     pathname === "/signup" ||
-    pathname === "/messages"
+    pathname === "/messenger"
   )
     return null;
 
@@ -244,14 +244,14 @@ export default function Leftbar() {
               Notifications
             </Link>
             <Link
-              href="/messages"
+              href="/messenger"
               className={`relative flex items-center gap-2 px-4 py-4 rounded-lg ${
-                isActive("/messages") ? "bg-[#877EFF]" : "hover:bg-[#877EFF]"
+                isActive("/messenger") ? "bg-[#877EFF]" : "hover:bg-[#877EFF]"
               } group font-semibold`}
             >
               <IoChatbubbleEllipsesOutline
                 className={`group-hover:text-white text-2xl mr-1 ${
-                  isActive("/messages") ? "text-white" : "text-[#877EFF]"
+                  isActive("/messenger") ? "text-white" : "text-[#877EFF]"
                 }`}
               />
               {chatCount >= 0 && (
@@ -259,7 +259,7 @@ export default function Leftbar() {
                   {chatCount}
                 </span>
               )}
-              Messages
+              Messenger
             </Link>
             <button
               onClick={handleSignOut}
@@ -366,18 +366,18 @@ export default function Leftbar() {
           )}
         </Link>
         <Link
-          href="/messages"
+          href="/messenger"
           className={`relative flex flex-col items-center ${
-            isActive("/messages") ? "bg-[#877EFF]" : "hover:bg-[#877EFF]"
+            isActive("/messenger") ? "bg-[#877EFF]" : "hover:bg-[#877EFF]"
           } group p-2 rounded-md`}
         >
           <IoChatbubbleEllipsesOutline
             className={`group-hover:text-white text-4xl ${
-              isActive("/messages") ? "text-white" : "text-[#877EFF]"
+              isActive("/messenger") ? "text-white" : "text-[#877EFF]"
             }`}
           />
-          {chatCount > 0 && (
-            <span className="chat-count absolute top-2 left-7 bg-red-500 text-white text-xs rounded-full px-1.5 py-0.5">
+          {chatCount >= 0 && (
+            <span className="chat-count absolute top-1 right-1 bg-red-500 text-white text-xs rounded-full px-1.5 py-0.5">
               {chatCount}
             </span>
           )}

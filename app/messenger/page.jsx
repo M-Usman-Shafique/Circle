@@ -8,8 +8,10 @@ import ChatBox from "@/app/components/ChatBox";
 import { useFollow } from "@/context/FollowContext";
 import { useSession } from "next-auth/react";
 import { database, ref, set, onValue, off } from "@/lib/firebase";
+import { SlArrowLeft } from "react-icons/sl";
+import Link from "next/link";
 
-export default function Messages() {
+export default function Messenger() {
   const [msgCounts, setMsgCounts] = useState(0);
   const { data: session, status } = useSession();
   const { users } = useFollow();
@@ -44,25 +46,36 @@ export default function Messages() {
 
   const handleUserClick = (user) => {
     setActiveChat(user);
-  
+
     // Reset the message count for the selected user
-    const userMsgCountRef = ref(database, `messages/${session.user.id}/msgCount/${user._id}`);
+    const userMsgCountRef = ref(
+      database,
+      `messages/${session.user.id}/msgCount/${user._id}`
+    );
     set(userMsgCountRef, 0);
-  
+
     // Update the chatCount when a conversation is viewed
-    const chatCountRef = ref(database, `messages/${session.user.id}/chatCount/${user._id}`);
+    const chatCountRef = ref(
+      database,
+      `messages/${session.user.id}/chatCount/${user._id}`
+    );
     set(chatCountRef, 0);
-  };  
+  };
 
   return (
     <div className="bg-black min-h-screen text-white flex flex-col md:flex-row">
       {/* Left Sidebar */}
-      <div className={`${
-        activeChat ? "hidden" : "block"
-      } w-full min-h-screen md:w-1/3 bg-[#101012] p-4 flex flex-col md:block`}>
+      <div
+        className={`${
+          activeChat ? "hidden" : "block"
+        } w-full min-h-screen md:w-1/3 bg-[#101012] p-4 flex flex-col md:block`}
+      >
         <div className="flex items-center gap-2 mb-4">
+          <Link href="/">
+            <SlArrowLeft className="text-sm text-slate-500" />
+          </Link>
           <IoChatbubbleEllipsesOutline className="text-[#877EFF] text-3xl" />
-          <h1 className="text-2xl font-semibold">Messages</h1>
+          <h1 className="text-2xl font-semibold">Messenger</h1>
         </div>
         <div className="flex items-center bg-[#202020] rounded-lg p-2 mb-4">
           <CiSearch className="text-gray-500 text-xl" />
@@ -81,19 +94,23 @@ export default function Messages() {
               const userMsgCount = msgCounts[user._id] || 0;
               return (
                 <div
-                key={user._id}
-                className={`user-card relative flex items-center gap-2 p-3 rounded cursor-pointer transition-colors mb-1
-                  ${activeChat?._id === user._id ? "bg-[#202020]" : "hover:bg-[#202020]"}`}
-                onClick={() => handleUserClick(user)}
-              >
+                  key={user._id}
+                  className={`user-card relative flex items-center gap-2 p-3 rounded cursor-pointer transition-colors mb-1
+                  ${
+                    activeChat?._id === user._id
+                      ? "bg-[#202020]"
+                      : "hover:bg-[#202020]"
+                  }`}
+                  onClick={() => handleUserClick(user)}
+                >
                   <div
                     className={`w-10 h-10 flex items-center justify-center rounded-full text-black font-semibold text-lg ${avatarBgColor}`}
                   >
                     {userAvatar}
                   </div>
                   <div className="flex flex-col">
-                  <p className="text-sm font-semibold">{user.username}</p>
-                  <p className="text-xs text-slate-500">{user.email}</p>
+                    <p className="text-sm font-semibold">{user.username}</p>
+                    <p className="text-xs text-slate-500">{user.email}</p>
                   </div>
                   {userMsgCount >= 0 && (
                     <span className="msg-count absolute top-1 left-2 bg-red-500 text-white text-xs rounded-full px-1.5 py-0.5">
@@ -110,9 +127,11 @@ export default function Messages() {
       </div>
 
       {/* Right Chat Interface */}
-      <div className={`${
-        activeChat ? "block w-full" : "hidden"
-      } md:block md:w-2/3 h-screen flex flex-col`}>
+      <div
+        className={`${
+          activeChat ? "block w-full" : "hidden"
+        } md:block md:w-2/3 h-screen flex flex-col`}
+      >
         {activeChat ? (
           <ChatBox user={activeChat} handleBack={() => setActiveChat(null)} />
         ) : (

@@ -13,7 +13,7 @@ export default function Rightbar() {
     session?.user.id
   );
 
-  if (pathname === "/signin" || pathname === "/signup" || pathname === "/messages") return null;
+  if (pathname === "/signin" || pathname === "/signup" || pathname === "/messenger") return null;
 
   const followingUsers = Array.isArray(users) ? users.filter((user) => user.isFollowing) : [];
 
