@@ -10,6 +10,8 @@ import { HiOutlineDotsVertical } from "react-icons/hi";
 import { GoTrash } from "react-icons/go";
 import { useClickOutside } from "@/lib/useClickOutside";
 import { SlArrowLeft } from "react-icons/sl";
+import { PiSmileySadThin } from "react-icons/pi";
+import Loading from "./Loading";
 
 export default function ChatBox({ user, handleBack }) {
   const { data: session } = useSession();
@@ -17,14 +19,26 @@ export default function ChatBox({ user, handleBack }) {
   const [messages, setMessages] = useState([]);
   const [newMessage, setNewMessage] = useState("");
   const [loading, setLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [dropdownOpen, setDropdownOpen] = useState(null);
   const dropdownRef = useRef(null);
 
   const { userAvatar, avatarBgColor } = useAvatar(user.username);
 
   useEffect(() => {
+    // Start loading state
+    setIsLoading(true);
+
     // Fetch messages from Firebase for the conversation between the current user and the selected user
-    const unsubscribe = fetchMessages(currentUserId, user._id, setMessages);
+    const unsubscribe = fetchMessages(
+      currentUserId,
+      user._id,
+      (fetchedMessages) => {
+        setMessages(fetchedMessages);
+        setIsLoading(false); // Stop loading once messages are fetched
+      }
+    );
+
     return () => unsubscribe(); // Clean up the listener on unmount
   }, [currentUserId, user._id]);
 
@@ -62,7 +76,7 @@ export default function ChatBox({ user, handleBack }) {
       <div className="flex items-center gap-2 p-2 bg-blackover">
         <SlArrowLeft
           onClick={handleBack}
-          className="md:hidden text-sm text-slate-500"
+          className="md:hidden text-sm text-slate-500 mx-2"
         />
         <div
           className={`w-8 h-8 flex items-center justify-center rounded-full text-black font-semibold text-lg ${avatarBgColor}`}
@@ -73,71 +87,84 @@ export default function ChatBox({ user, handleBack }) {
       </div>
       {/* Chat Messages */}
       <div className="flex-grow overflow-y-auto p-4 space-y-2">
-        {messages.map((msg, index) => {
-          const msgDate = new Date(msg.timestamp).toLocaleString();
-          const formattedMsgDate = multiFormatDateString(msgDate);
+        {isLoading ? (
+          <div className="flex justify-center items-center h-full">
+            <Loading />
+          </div>
+        ) : messages.length === 0 ? (
+          <div className="flex flex-col justify-center items-center h-full text-gray-500 opacity-60">
+            <PiSmileySadThin className="text-5xl" />
+            No messages
+          </div>
+        ) : (
+          messages.map((msg, index) => {
+            const msgDate = new Date(msg.timestamp).toLocaleString();
+            const formattedMsgDate = multiFormatDateString(msgDate);
 
-          return (
-            <div
-              key={msg.id}
-              className={`flex items-center ${
-                msg.senderId === currentUserId ? "justify-end" : "justify-start"
-              }`}
-            >
-              {msg.senderId === currentUserId && (
-                <div className="relative">
-                  <button
-                    onClick={() => toggleDropdown(index)}
-                    className="opacity-0 hover:opacity-70"
-                  >
-                    <HiOutlineDotsVertical className="text-xl text-gray-400" />
-                  </button>
-                  {dropdownOpen === index && (
-                    <div
-                      ref={dropdownRef}
-                      className="absolute right-7 -top-3 border border-gray-700 rounded shadow-lg w-32"
-                    >
-                      <button
-                        onClick={() => {
-                          handleDeleteMsg(msg.id);
-                          setDropdownOpen(null);
-                        }}
-                        className="flex items-center pr-5 py-2 pl-2 w-full hover:bg-slate-900 rounded-b-md text-red-600"
-                      >
-                        <GoTrash className="inline-block text-lg mr-2" />
-                        Delete
-                      </button>
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {/* Message Bubble */}
+            return (
               <div
-                className={`msg-bubble px-2 py-2 rounded max-w-[70%] ${
+                key={msg.id}
+                className={`flex items-center ${
                   msg.senderId === currentUserId
-                    ? "bg-litepurple righty"
-                    : "bg-blackover text-left lefty"
+                    ? "justify-end"
+                    : "justify-start"
                 }`}
               >
-                <p className="break-words text-sm">{msg.text}</p>
-                <p
-                  className={`pl-16 text-[10px] text-right ${
+                {msg.senderId === currentUserId && (
+                  <div className="relative">
+                    <button
+                      onClick={() => toggleDropdown(index)}
+                      className="opacity-0 hover:opacity-70"
+                    >
+                      <HiOutlineDotsVertical className="text-xl text-gray-400" />
+                    </button>
+                    {dropdownOpen === index && (
+                      <div
+                        ref={dropdownRef}
+                        className="absolute right-7 -top-3 border border-gray-700 rounded shadow-lg w-32"
+                      >
+                        <button
+                          onClick={() => {
+                            handleDeleteMsg(msg.id);
+                            setDropdownOpen(null);
+                          }}
+                          className="flex items-center pr-5 py-2 pl-2 w-full hover:bg-slate-900 rounded-b-md text-red-600"
+                        >
+                          <GoTrash className="inline-block text-lg mr-2" />
+                          Delete
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* Message Bubble */}
+                <div
+                  className={`msg-bubble px-2 py-2 rounded max-w-[70%] ${
                     msg.senderId === currentUserId
-                      ? "text-slate-200"
-                      : "text-slate-400"
+                      ? "bg-litepurple righty"
+                      : "bg-blackover text-left lefty"
                   }`}
                 >
-                  {formattedMsgDate}
-                </p>
-              </div>
+                  <p className="break-words text-sm">{msg.text}</p>
+                  <p
+                    className={`pl-16 text-[10px] text-right ${
+                      msg.senderId === currentUserId
+                        ? "text-slate-200"
+                        : "text-slate-400"
+                    }`}
+                  >
+                    {formattedMsgDate}
+                  </p>
+                </div>
 
-              {msg.senderId !== currentUserId && (
-                <div className="flex-shrink-0 ml-2" />
-              )}
-            </div>
-          );
-        })}
+                {msg.senderId !== currentUserId && (
+                  <div className="flex-shrink-0 ml-2" />
+                )}
+              </div>
+            );
+          })
+        )}
       </div>
       {/* Message Input */}
       <form

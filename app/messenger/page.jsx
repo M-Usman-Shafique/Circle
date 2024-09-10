@@ -1,4 +1,4 @@
-// app/messages/page.jsx
+// app/messenger/page.jsx
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { IoChatbubbleEllipsesOutline } from "react-icons/io5";
@@ -10,11 +10,13 @@ import { useSession } from "next-auth/react";
 import { database, ref, set, onValue, off } from "@/lib/firebase";
 import { SlArrowLeft } from "react-icons/sl";
 import Link from "next/link";
+import { PiWechatLogo } from "react-icons/pi";
+import Loading from "../components/Loading";
 
 export default function Messenger() {
   const [msgCounts, setMsgCounts] = useState(0);
   const { data: session, status } = useSession();
-  const { users } = useFollow();
+  const { users, loading } = useFollow();
   const [search, setSearch] = useState("");
   const [activeChat, setActiveChat] = useState(null);
 
@@ -87,8 +89,12 @@ export default function Messenger() {
             placeholder="Search..."
           />
         </div>
-        <div className="overflow-y-auto">
-          {searchedUsers.length > 0 ? (
+        <div className="">
+          {loading ? (
+            <div className="flex justify-center items-center">
+              <Loading />
+            </div>
+          ) : searchedUsers.length > 0 ? (
             searchedUsers.map((user) => {
               const { userAvatar, avatarBgColor } = useAvatar(user.username);
               const userMsgCount = msgCounts[user._id] || 0;
@@ -104,13 +110,17 @@ export default function Messenger() {
                   onClick={() => handleUserClick(user)}
                 >
                   <div
-                    className={`w-10 h-10 flex items-center justify-center rounded-full text-black font-semibold text-lg ${avatarBgColor}`}
+                    className={`w-12 h-12 md:w-10 md:h-10 flex items-center justify-center rounded-full text-black font-semibold text-lg ${avatarBgColor}`}
                   >
                     {userAvatar}
                   </div>
                   <div className="flex flex-col">
-                    <p className="text-sm font-semibold">{user.username}</p>
-                    <p className="text-xs text-slate-500">{user.email}</p>
+                    <p className="text-lg md:text-sm font-semibold">
+                      {user.username}
+                    </p>
+                    <p className="text-sm md:text-xs text-slate-500">
+                      {user.email}
+                    </p>
                   </div>
                   {userMsgCount > 0 && (
                     <span className="msg-count absolute top-1 left-2 bg-red-500 text-white text-xs rounded-full px-1.5 py-0.5">
@@ -135,7 +145,8 @@ export default function Messenger() {
         {activeChat ? (
           <ChatBox user={activeChat} handleBack={() => setActiveChat(null)} />
         ) : (
-          <div className="text-center text-gray-500">
+          <div className="flex flex-col justify-center items-center h-full text-gray-500 opacity-60">
+            <PiWechatLogo className="text-7xl " />
             Select a conversation to start chatting
           </div>
         )}
