@@ -176,7 +176,7 @@ export default function Comments({
                           handleEditComment(comment.id);
                           setDropdownOpen(null);
                         }}
-                        className="flex items-center pr-5 py-2 pl-2 w-full hover:bg-slate-900 rounded-t-md text-litepurple border-b border-gray-800"
+                        className="flex items-center pr-5 py-2 pl-2 w-full hover:bg-slate-900 rounded-t-md text-darkpurple border-b border-gray-800"
                       >
                         <Image
                           src="/edit.svg"
@@ -241,9 +241,9 @@ export default function Comments({
           placeholder="Add a comment..."
           required
           ref={inputRef}
-          className="flex-grow px-4 py-3 bg-transparent text-white rounded-full border border-slate-700 outline-none focus:border-litepurple mr-2"
+          className="flex-grow px-4 py-3 bg-transparent text-white rounded-full border border-slate-700 outline-none focus:border-darkpurple mr-2"
         />
-        <button type="submit" className="text-litepurple">
+        <button type="submit" className="text-darkpurple">
           {isLoading ? (
             <RiLoader2Line className="animate-spin text-2xl" />
           ) : (

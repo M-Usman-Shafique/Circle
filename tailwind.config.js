@@ -10,8 +10,6 @@ module.exports = {
     extend: {
       colors: {
         darkpurple: "#877EFF",
-        litepurple: "#9992ff",
-        // litepurple: "#aba6ff",
         liteblack: "#090909",
         blackover: "#1A1A1A",
       },

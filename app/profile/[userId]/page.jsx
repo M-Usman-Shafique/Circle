@@ -170,7 +170,7 @@ export default function Profile() {
                     onClick={handleFollowClick}
                     disabled={loading}
                     className={`${
-                      isFollowing ? "border border-slate-600" : "bg-litepurple"
+                      isFollowing ? "border border-slate-600" : "bg-darkpurple"
                     } px-6 py-2 rounded-md text-lg font-semibold text-white`}
                   >
                     {isFollowing ? "Unfollow" : "Follow"}
@@ -190,19 +190,19 @@ export default function Profile() {
             </div>
             <div className="flex gap-8 mt-6 items-center justify-center xl:justify-start flex-wrap">
               <div>
-                <span className="text-xl text-litepurple font-bold mr-1">
+                <span className="text-xl text-darkpurple font-bold mr-1">
                   {posts.length}
                 </span>
                 <span className="font-medium text-lg">Posts</span>
               </div>
               <div>
-                <span className="text-xl text-litepurple font-bold mr-1">
+                <span className="text-xl text-darkpurple font-bold mr-1">
                   {user.followers.length}
                 </span>
                 <span className="font-medium text-lg">Followers</span>
               </div>
               <div>
-                <span className="text-xl text-litepurple font-bold mr-1">
+                <span className="text-xl text-darkpurple font-bold mr-1">
                   {user.following.length}
                 </span>
                 <span className="font-medium text-lg">Following</span>

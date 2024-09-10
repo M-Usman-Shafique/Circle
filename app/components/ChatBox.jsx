@@ -142,7 +142,7 @@ export default function ChatBox({ user, handleBack }) {
                 <div
                   className={`msg-bubble px-2 py-2 rounded max-w-[70%] ${
                     msg.senderId === currentUserId
-                      ? "bg-litepurple righty"
+                      ? "bg-darkpurple righty"
                       : "bg-blackover text-left lefty"
                   }`}
                 >
@@ -178,7 +178,7 @@ export default function ChatBox({ user, handleBack }) {
           className="flex-grow bg-transparent outline-none text-white mr-2 placeholder-gray-500"
           placeholder="Type a message..."
         />
-        <button type="submit" className="text-litepurple">
+        <button type="submit" className="text-darkpurple">
           {loading ? (
             <RiLoader2Line className="animate-spin text-2xl" />
           ) : (

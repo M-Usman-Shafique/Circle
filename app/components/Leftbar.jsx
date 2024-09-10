@@ -152,7 +152,7 @@ export default function Leftbar() {
             <Link
               href="/"
               className={`flex items-center gap-2 px-4 py-4 rounded-lg ${
-                isActive("/") ? "bg-litepurple" : "hover:bg-litepurple"
+                isActive("/") ? "bg-darkpurple" : "hover:bg-darkpurple"
               } group font-semibold`}
             >
               <GoHome
@@ -168,8 +168,8 @@ export default function Leftbar() {
               onMouseLeave={handleMouseLeave}
               className={`flex items-center gap-2 px-4 py-4 rounded-lg font-semibold ${
                 isActive("/createPost")
-                  ? "bg-litepurple"
-                  : "hover:bg-litepurple"
+                  ? "bg-darkpurple"
+                  : "hover:bg-darkpurple"
               }`}
             >
               <Image
@@ -201,7 +201,7 @@ export default function Leftbar() {
               onMouseEnter={() => handleMouseEnter("people")}
               onMouseLeave={handleMouseLeave}
               className={`flex items-center gap-2 px-4 py-4 rounded-lg font-semibold ${
-                isActive("/people") ? "bg-litepurple" : "hover:bg-litepurple"
+                isActive("/people") ? "bg-darkpurple" : "hover:bg-darkpurple"
               }`}
             >
               <Image
@@ -232,8 +232,8 @@ export default function Leftbar() {
               href="/notifications"
               className={`relative flex items-center gap-2 px-4 py-4 rounded-lg ${
                 isActive("/notifications")
-                  ? "bg-litepurple"
-                  : "hover:bg-litepurple"
+                  ? "bg-darkpurple"
+                  : "hover:bg-darkpurple"
               } group font-semibold`}
             >
               <div className="relative">
@@ -255,7 +255,7 @@ export default function Leftbar() {
             <Link
               href="/messenger"
               className={`relative flex items-center gap-2 px-4 py-4 rounded-lg ${
-                isActive("/messenger") ? "bg-litepurple" : "hover:bg-litepurple"
+                isActive("/messenger") ? "bg-darkpurple" : "hover:bg-darkpurple"
               } group font-semibold`}
             >
               <IoChatbubbleEllipsesOutline
@@ -272,7 +272,7 @@ export default function Leftbar() {
             </Link>
             <button
               onClick={handleSignOut}
-              className="flex items-center gap-2 px-4 py-4 rounded-lg w-full text-left hover:bg-litepurple group font-semibold"
+              className="flex items-center gap-2 px-4 py-4 rounded-lg w-full text-left hover:bg-darkpurple group font-semibold"
             >
               <RiLogoutCircleLine className="text-2xl text-darkpurple mr-1 group-hover:text-white" />
               Logout
@@ -286,7 +286,7 @@ export default function Leftbar() {
         <Link
           href="/"
           className={`flex flex-col items-center ${
-            isActive("/") ? "bg-litepurple" : "hover:bg-litepurple"
+            isActive("/") ? "bg-darkpurple" : "hover:bg-darkpurple"
           } group p-2 rounded-md`}
         >
           <GoHome
@@ -300,7 +300,7 @@ export default function Leftbar() {
           onMouseEnter={() => handleMouseEnter("createPost")}
           onMouseLeave={handleMouseLeave}
           className={`flex flex-col items-center p-[10px] rounded-md ${
-            isActive("/createPost") ? "bg-litepurple" : "hover:bg-litepurple"
+            isActive("/createPost") ? "bg-darkpurple" : "hover:bg-darkpurple"
           }`}
         >
           <Image
@@ -331,7 +331,7 @@ export default function Leftbar() {
           onMouseEnter={() => handleMouseEnter("people")}
           onMouseLeave={handleMouseLeave}
           className={`flex flex-col items-center p-[10px] rounded-md ${
-            isActive("/people") ? "bg-litepurple" : "hover:bg-litepurple"
+            isActive("/people") ? "bg-darkpurple" : "hover:bg-darkpurple"
           }`}
         >
           <Image
@@ -360,7 +360,7 @@ export default function Leftbar() {
         <Link
           href="/notifications"
           className={`relative flex flex-col items-center ${
-            isActive("/notifications") ? "bg-litepurple" : "hover:bg-litepurple"
+            isActive("/notifications") ? "bg-darkpurple" : "hover:bg-darkpurple"
           } group p-2 rounded-md`}
         >
           <IoMdNotificationsOutline
@@ -377,7 +377,7 @@ export default function Leftbar() {
         <Link
           href="/messenger"
           className={`relative flex flex-col items-center ${
-            isActive("/messenger") ? "bg-litepurple" : "hover:bg-litepurple"
+            isActive("/messenger") ? "bg-darkpurple" : "hover:bg-darkpurple"
           } group p-2 rounded-md`}
         >
           <IoChatbubbleEllipsesOutline
@@ -393,7 +393,7 @@ export default function Leftbar() {
         </Link>
         <button
           onClick={handleSignOut}
-          className="flex flex-col items-center group p-2 rounded-md hover:bg-litepurple"
+          className="flex flex-col items-center group p-2 rounded-md hover:bg-darkpurple"
         >
           <RiLogoutCircleLine className="group-hover:text-white text-4xl text-darkpurple" />
         </button>

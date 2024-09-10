@@ -102,7 +102,7 @@ export default function CreatePost() {
                 handleSubmit(e);
               }
             }}
-            className="hide-scroll w-full min-h-36 p-3 bg-[#101012] rounded-lg text-base text-white placeholder-gray-500 resize-none focus:outline-1 focus:outline-litepurple outline-none"
+            className="hide-scroll w-full min-h-36 p-3 bg-[#101012] rounded-lg text-base text-white placeholder-gray-500 resize-none focus:outline-1 focus:outline-darkpurple outline-none"
             placeholder={`What's on your mind, ${session.user.name}?`}
           />
           {isPreview && (
@@ -168,7 +168,7 @@ export default function CreatePost() {
           <button
             type="submit"
             disabled={isLoading}
-            className="flex-1 px-4 py-2 text-base font-medium text-white rounded-md hover:bg-[#7C67FE] bg-litepurple active:scale-95"
+            className="flex-1 px-4 py-2 text-base font-medium text-white rounded-md hover:bg-[#7C67FE] bg-darkpurple active:scale-95"
           >
             {isLoading ? "Creating..." : "Create Post"}
           </button>

@@ -104,7 +104,7 @@ export default function SignUp() {
               priority={true}
               className="w-44 h-auto"
             />
-            <h2 className="text-[27px] font-bold text-center text-litepurple">
+            <h2 className="text-[27px] font-bold text-center text-darkpurple">
               Create New Account
             </h2>
           </div>
@@ -143,7 +143,7 @@ export default function SignUp() {
             </div>
             <button
               type="submit"
-              className="w-full py-2 mt-4 font-medium text-white rounded-md bg-litepurple"
+              className="w-full py-2 mt-4 font-medium text-white rounded-md bg-darkpurple"
               disabled={isLoading}
             >
               {isLoading ? "Loading..." : "Sign Up"}
@@ -151,7 +151,7 @@ export default function SignUp() {
           </form>
           <p className="mt-2 text-center text-gray-400">
             Already have an account?{" "}
-            <Link href="/signin" className="font-medium text-litepurple">
+            <Link href="/signin" className="font-medium text-darkpurple">
               Login
             </Link>
           </p>

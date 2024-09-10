@@ -60,7 +60,7 @@ export default function Rightbar() {
                       className={`${
                         user.isFollowing
                           ? "border border-slate-600"
-                          : "bg-litepurple"
+                          : "bg-darkpurple"
                       } px-5 py-2 rounded-md text-sm font-semibold mt-2 text-white`}
                     >
                       {user.isFollowing ? "Unfollow" : "Follow"}

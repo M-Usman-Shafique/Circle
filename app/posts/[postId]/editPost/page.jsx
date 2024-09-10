@@ -114,7 +114,7 @@ export default function EditPost() {
                 handleSubmit(e);
               }
             }}
-            className="hide-scroll w-full min-h-36 p-3 bg-[#101012] rounded-lg text-base text-white placeholder-gray-500 resize-none focus:outline-1 focus:outline-litepurple outline-none"
+            className="hide-scroll w-full min-h-36 p-3 bg-[#101012] rounded-lg text-base text-white placeholder-gray-500 resize-none focus:outline-1 focus:outline-darkpurple outline-none"
             placeholder={`What's on your mind, ${session.user.name}?`}
           />
           <div className="flex flex-wrap gap-3">
@@ -173,7 +173,7 @@ export default function EditPost() {
         <div className="mb-4">
           <label
             htmlFor="file"
-            className="flex flex-col items-center justify-center w-full h-64 bg-[#101012] rounded-lg cursor-pointer hover:border-litepurple"
+            className="flex flex-col items-center justify-center w-full h-64 bg-[#101012] rounded-lg cursor-pointer hover:border-darkpurple"
           >
             <div className="flex flex-col items-center justify-center pt-5 pb-6">
               <Image
@@ -207,7 +207,7 @@ export default function EditPost() {
           </button>
           <button
             type="submit"
-            className="flex-1 px-4 py-2 text-base font-medium text-white rounded-md bg-litepurple hover:bg-[#7C67FE]"
+            className="flex-1 px-4 py-2 text-base font-medium text-white rounded-md bg-darkpurple hover:bg-[#7C67FE]"
             disabled={isLoading}
           >
             {isLoading ? "Updating..." : "Update"}
