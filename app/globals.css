@@ -27,41 +27,38 @@ body {
   display: inline-block;
   box-sizing: border-box;
   animation: rotation 1s linear infinite;
-  }
+}
 
-  @keyframes rotation {
+@keyframes rotation {
   0% {
-      transform: rotate(0deg);
+    transform: rotate(0deg);
   }
   100% {
-      transform: rotate(360deg);
+    transform: rotate(360deg);
   }
-  }
+}
 
-  .msg-bubble {
-    --r: 0.60em;  /* the radius */
-    --t: 1.5em; /* the size of the tail */
-    
-    max-width: 300px;
-    border-inline: var(--t) solid #0000;
-    border-radius: calc(var(--r) + var(--t))/var(--r);
-    mask: 
-      radial-gradient(100% 100% at var(--_p) 0,#0000 99%,#000 102%) 
-        var(--_p) 100%/var(--t) var(--t) no-repeat,
-      linear-gradient(#000 0 0) padding-box;
-  }
+.msg-bubble {
+  --r: 0.6em; /* the radius */
+  --t: 1.5em; /* the size of the tail */
 
-  .righty {
-    --_p: 100%;
-    border-bottom-right-radius: 0 0;
-    place-self: end;
-    /* background: linear-gradient(135deg,#FE6D00,#1384C5) border-box; */
-  }
+  max-width: 300px;
+  border-inline: var(--t) solid #0000;
+  border-radius: calc(var(--r) + var(--t)) / var(--r);
+  mask: radial-gradient(100% 100% at var(--_p) 0, #0000 99%, #000 102%)
+      var(--_p) 100% / var(--t) var(--t) no-repeat,
+    linear-gradient(#000 0 0) padding-box;
+}
 
-  .lefty {
-    --_p: 0;
-    border-bottom-left-radius: 0 0;
-    place-self: start;
-  }
-  
-      
+.righty {
+  --_p: 100%;
+  border-bottom-right-radius: 0 0;
+  place-self: end;
+  /* background: linear-gradient(135deg,#FE6D00,#1384C5) border-box; */
+}
+
+.lefty {
+  --_p: 0;
+  border-bottom-left-radius: 0 0;
+  place-self: start;
+}

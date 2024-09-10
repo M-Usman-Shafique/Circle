@@ -13,17 +13,23 @@ export default function Rightbar() {
     session?.user.id
   );
 
-  if (pathname === "/signin" || pathname === "/signup" || pathname === "/messenger") return null;
+  if (
+    pathname === "/signin" ||
+    pathname === "/signup" ||
+    pathname === "/messenger"
+  )
+    return null;
 
-  const followingUsers = Array.isArray(users) ? users.filter((user) => user.isFollowing) : [];
-
+  const followingUsers = Array.isArray(users)
+    ? users.filter((user) => user.isFollowing)
+    : [];
 
   if (loading) {
     return null;
   }
 
   return (
-    <div className="hidden lg:block bg-[#09090A] overflow-y-auto fixed right-0 top-0 min-h-screen min-w-64 p-4 mt-6">
+    <div className="hidden lg:block bg-liteblack overflow-y-auto fixed right-0 top-0 min-h-screen min-w-64 p-4 mt-6">
       <div className="flex flex-col gap-4 items-center justify-center">
         <h1 className="text-xl font-bold">Following</h1>
         {followingUsers.length === 0 ? (
@@ -54,7 +60,7 @@ export default function Rightbar() {
                       className={`${
                         user.isFollowing
                           ? "border border-slate-600"
-                          : "bg-[#877EFF]"
+                          : "bg-litepurple"
                       } px-5 py-2 rounded-md text-sm font-semibold mt-2 text-white`}
                     >
                       {user.isFollowing ? "Unfollow" : "Follow"}

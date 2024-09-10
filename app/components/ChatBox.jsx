@@ -59,8 +59,11 @@ export default function ChatBox({ user, handleBack }) {
   return (
     <div className="flex flex-col justify-between h-full">
       {/* Chat Header */}
-      <div className="flex items-center gap-2 p-2 bg-[#101012]">
-        <SlArrowLeft onClick={handleBack} className="md:hidden text-sm text-slate-500"/>
+      <div className="flex items-center gap-2 p-2 bg-blackover">
+        <SlArrowLeft
+          onClick={handleBack}
+          className="md:hidden text-sm text-slate-500"
+        />
         <div
           className={`w-8 h-8 flex items-center justify-center rounded-full text-black font-semibold text-lg ${avatarBgColor}`}
         >
@@ -113,8 +116,8 @@ export default function ChatBox({ user, handleBack }) {
               <div
                 className={`msg-bubble px-2 py-2 rounded max-w-[70%] ${
                   msg.senderId === currentUserId
-                    ? "bg-[#877EFF] righty"
-                    : "bg-[#1a1a1b] text-left lefty"
+                    ? "bg-litepurple righty"
+                    : "bg-blackover text-left lefty"
                 }`}
               >
                 <p className="break-words text-sm">{msg.text}</p>
@@ -148,7 +151,7 @@ export default function ChatBox({ user, handleBack }) {
           className="flex-grow bg-transparent outline-none text-white mr-2 placeholder-gray-500"
           placeholder="Type a message..."
         />
-        <button type="submit" className="text-[#877EFF]">
+        <button type="submit" className="text-litepurple">
           {loading ? (
             <RiLoader2Line className="animate-spin text-2xl" />
           ) : (

@@ -7,7 +7,15 @@ module.exports = {
     "./lib/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        // litepurple: "#877EFF",
+        litepurple: "#9992ff",
+        // litepurple: "#aba6ff",
+        liteblack: "#090909",
+        blackover: "#1A1A1A",
+      },
+    },
   },
   plugins: [],
 };

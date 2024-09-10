@@ -47,11 +47,10 @@ export default function PostCard({
 
   useClickOutside(dropdownRef, () => setDropdownOpen(null));
 
-
   return (
     <div
       key={post._id}
-      className="post-card relative bg-[#09090A] text-white p-4 md:p-6 rounded-2xl border border-gray-800 shadow-lg w-full"
+      className="post-card relative bg-liteblack text-white p-4 md:p-6 rounded-2xl border border-gray-800 shadow-lg w-full"
     >
       {isUserPost && (
         <div className="relative">
@@ -70,7 +69,7 @@ export default function PostCard({
             >
               <button
                 onClick={handleEditPost}
-                className="flex items-center pr-16 py-2 pl-3 text-base md:text-lg w-full hover:bg-slate-900 rounded-t-md text-[#877EFF] border-b border-gray-800"
+                className="flex items-center pr-16 py-2 pl-3 text-base md:text-lg w-full hover:bg-slate-900 rounded-t-md text-litepurple border-b border-gray-800"
               >
                 <Image
                   src="/edit.svg"
@@ -150,7 +149,7 @@ export default function PostCard({
           {post.liked ? (
             <AiFillHeart className="text-red-600 text-xl md:text-2xl" />
           ) : (
-            <AiOutlineHeart className="text-[#877EFF] text-xl md:text-2xl" />
+            <AiOutlineHeart className="text-litepurple text-xl md:text-2xl" />
           )}
           <span className="text-base md:text-lg">{post.likeCount}</span>
         </div>
@@ -158,7 +157,7 @@ export default function PostCard({
           onClick={handleCommentBarToggle}
           className="flex items-center gap-1 cursor-pointer"
         >
-          <AiOutlineComment className="text-[#877EFF] text-xl md:text-2xl" />
+          <AiOutlineComment className="text-litepurple text-xl md:text-2xl" />
           <span className="text-base md:text-lg">{post.comments.length}</span>
         </div>
       </div>

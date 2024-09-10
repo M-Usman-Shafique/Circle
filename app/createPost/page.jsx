@@ -87,12 +87,7 @@ export default function CreatePost() {
   return (
     <div className="max-w-full mx-2 lg:mx-auto my-20 md:mt-12 mb-20 lg:mb-5 bg-black text-white rounded-lg shadow-lg">
       <div className="flex gap-2 items-center">
-        <Image
-          src="/create.svg"
-          alt="create"
-          width={35}
-          height={35}
-        />
+        <Image src="/create.svg" alt="create" width={35} height={35} />
         <span className="text-2xl md:text-3xl font-bold">Create Post</span>
       </div>
       <form onSubmit={handleSubmit} className="flex flex-col mt-8">
@@ -107,7 +102,7 @@ export default function CreatePost() {
                 handleSubmit(e);
               }
             }}
-            className="hide-scroll w-full min-h-36 p-3 bg-[#101012] rounded-lg text-base text-white placeholder-gray-500 resize-none focus:outline-1 focus:outline-[#877EFF] outline-none"
+            className="hide-scroll w-full min-h-36 p-3 bg-[#101012] rounded-lg text-base text-white placeholder-gray-500 resize-none focus:outline-1 focus:outline-litepurple outline-none"
             placeholder={`What's on your mind, ${session.user.name}?`}
           />
           {isPreview && (
@@ -148,8 +143,7 @@ export default function CreatePost() {
                 className="w-auto h-auto"
               />
               <p className="my-3 text-sm font-semibold text-gray-500">
-                <span>Click to upload</span> or <span>Drag
-                & drop</span>
+                <span>Click to upload</span> or <span>Drag & drop</span>
               </p>
               <p className="text-xs text-gray-500">SVG, PNG, JPG, GIF</p>
             </div>
@@ -174,7 +168,7 @@ export default function CreatePost() {
           <button
             type="submit"
             disabled={isLoading}
-            className="flex-1 px-4 py-2 text-base font-medium text-white rounded-md hover:bg-[#7C67FE] bg-[#877EFF] active:scale-95"
+            className="flex-1 px-4 py-2 text-base font-medium text-white rounded-md hover:bg-[#7C67FE] bg-litepurple active:scale-95"
           >
             {isLoading ? "Creating..." : "Create Post"}
           </button>

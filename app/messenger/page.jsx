@@ -68,16 +68,16 @@ export default function Messenger() {
       <div
         className={`${
           activeChat ? "hidden" : "block"
-        } w-full min-h-screen md:w-1/3 bg-[#101012] p-4 flex flex-col md:block`}
+        } w-full min-h-screen md:w-1/3 bg-liteblack p-4 flex flex-col md:block`}
       >
         <div className="flex items-center gap-2 mb-4">
           <Link href="/">
             <SlArrowLeft className="text-sm text-slate-500" />
           </Link>
-          <IoChatbubbleEllipsesOutline className="text-[#877EFF] text-3xl" />
+          <IoChatbubbleEllipsesOutline className="text-litepurple text-3xl" />
           <h1 className="text-2xl font-semibold">Messenger</h1>
         </div>
-        <div className="flex items-center bg-[#202020] rounded-lg p-2 mb-4">
+        <div className="flex items-center bg-blackover rounded-lg p-2 mb-4">
           <CiSearch className="text-gray-500 text-xl" />
           <input
             type="text"
@@ -98,8 +98,8 @@ export default function Messenger() {
                   className={`user-card relative flex items-center gap-2 p-3 rounded cursor-pointer transition-colors mb-1
                   ${
                     activeChat?._id === user._id
-                      ? "bg-[#202020]"
-                      : "hover:bg-[#202020]"
+                      ? "bg-blackover"
+                      : "hover:bg-blackover"
                   }`}
                   onClick={() => handleUserClick(user)}
                 >

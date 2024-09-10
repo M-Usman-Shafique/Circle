@@ -25,7 +25,7 @@ export default function SignUp() {
   const handleSignUp = async (e) => {
     e.preventDefault();
     setIsLoading(true);
-  
+
     const signUpPromise = new Promise(async (resolve, reject) => {
       try {
         const res = await fetch("/api/auth/signup", {
@@ -35,7 +35,7 @@ export default function SignUp() {
           },
           body: JSON.stringify({ email, username, password }),
         });
-  
+
         let data;
         try {
           data = await res.json();
@@ -44,19 +44,24 @@ export default function SignUp() {
           reject(new Error("An unexpected error occurred. Please try again."));
           return;
         }
-  
+
         if (res.ok) {
           resolve(data);
         } else {
-          reject(new Error(data.error || "An error occurred during sign-up. Please try again."));
+          reject(
+            new Error(
+              data.error ||
+                "An error occurred during sign-up. Please try again."
+            )
+          );
         }
       } catch (error) {
         reject(new Error("An unexpected error occurred. Please try again."));
       }
     });
-  
+
     toast.promise(signUpPromise, {
-      loading: 'Creating your account...',
+      loading: "Creating your account...",
       success: () => {
         setIsLoading(false);
         router.push("/signin");
@@ -68,7 +73,6 @@ export default function SignUp() {
       },
     });
   };
-  
 
   if (status === "loading") {
     return null;
@@ -100,7 +104,7 @@ export default function SignUp() {
               priority={true}
               className="w-44 h-auto"
             />
-            <h2 className="text-[27px] font-bold text-center text-[#877EFF]">
+            <h2 className="text-[27px] font-bold text-center text-litepurple">
               Create New Account
             </h2>
           </div>
@@ -139,7 +143,7 @@ export default function SignUp() {
             </div>
             <button
               type="submit"
-              className="w-full py-2 mt-4 font-medium text-white rounded-md bg-[#877EFF]"
+              className="w-full py-2 mt-4 font-medium text-white rounded-md bg-litepurple"
               disabled={isLoading}
             >
               {isLoading ? "Loading..." : "Sign Up"}
@@ -147,7 +151,7 @@ export default function SignUp() {
           </form>
           <p className="mt-2 text-center text-gray-400">
             Already have an account?{" "}
-            <Link href="/signin" className="font-medium text-[#877EFF]">
+            <Link href="/signin" className="font-medium text-litepurple">
               Login
             </Link>
           </p>

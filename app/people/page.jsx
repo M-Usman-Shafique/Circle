@@ -63,7 +63,7 @@ export default function People() {
                         className={`${
                           user.isFollowing
                             ? "border border-slate-600"
-                            : "bg-[#877EFF]"
+                            : "bg-litepurple"
                         } px-6 py-2 rounded-md text-sm font-semibold mt-2 text-white`}
                       >
                         {user.isFollowing ? "Unfollow" : "Follow"}

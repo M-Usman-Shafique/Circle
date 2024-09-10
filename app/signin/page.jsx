@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import Best from "@/public/landy.png";
-import Logo from "@/public/logo.png"
+import Logo from "@/public/logo.png";
 import { toast } from "sonner";
 
 export default function SignIn() {
@@ -24,23 +24,23 @@ export default function SignIn() {
   const handleSignIn = async (e) => {
     e.preventDefault();
     setIsLoading(true);
-  
+
     const signInPromise = new Promise(async (resolve, reject) => {
       const result = await signIn("credentials", {
         redirect: false,
         email,
         password,
       });
-  
+
       if (result.ok) {
         resolve(result);
       } else {
         reject(new Error("Sign in failed"));
       }
     });
-  
+
     toast.promise(signInPromise, {
-      loading: 'Signing in...',
+      loading: "Signing in...",
       success: (data) => {
         setIsLoading(false);
         router.push("/");
@@ -51,7 +51,7 @@ export default function SignIn() {
         return `Error: ${err.message}`;
       },
     });
-  };  
+  };
 
   if (status === "loading") {
     return null;
@@ -61,7 +61,7 @@ export default function SignIn() {
     <div className="flex min-h-screen">
       {/* Left side with hero image */}
       <div className="hidden md:block relative w-2/3 h-screen">
-      <Image
+        <Image
           src={Best}
           alt="best"
           fill
@@ -82,7 +82,7 @@ export default function SignIn() {
               priority={true}
               className="w-44 h-auto"
             />
-            <h2 className="text-[27px] font-bold text-center text-[#877EFF]">
+            <h2 className="text-[27px] font-bold text-center text-litepurple">
               Login
             </h2>
           </div>
@@ -111,7 +111,7 @@ export default function SignIn() {
             </div>
             <button
               type="submit"
-              className="w-full py-2 mt-4 font-medium text-white rounded-md bg-[#877EFF]"
+              className="w-full py-2 mt-4 font-medium text-white rounded-md bg-litepurple"
               disabled={isLoading}
             >
               {isLoading ? "Loading..." : "Login"}
@@ -119,7 +119,7 @@ export default function SignIn() {
           </form>
           <p className="mt-2 text-center text-gray-400">
             Don't have an account?{" "}
-            <Link href="/signup" className="font-medium text-[#877EFF]">
+            <Link href="/signup" className="font-medium text-litepurple">
               Sign Up
             </Link>
           </p>
