@@ -6,6 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Best from "@/public/landy.png";
 import Logo from "@/public/logo.png";
+import { toast } from "sonner";
 
 export default function SignUp() {
   const { data: session, status } = useSession();
@@ -24,37 +25,52 @@ export default function SignUp() {
   const handleSignUp = async (e) => {
     e.preventDefault();
     setIsLoading(true);
-    try {
-      const res = await fetch("/api/auth/signup", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ email, username, password }),
-      });
-
-      let data;
+  
+    // Create a promise for the sign-up process
+    const signUpPromise = new Promise(async (resolve, reject) => {
       try {
-        data = await res.json();
+        const res = await fetch("/api/auth/signup", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ email, username, password }),
+        });
+  
+        let data;
+        try {
+          data = await res.json();
+        } catch (error) {
+          console.error("Failed to parse JSON response:", error);
+          reject(new Error("An unexpected error occurred. Please try again."));
+          return;
+        }
+  
+        if (res.ok) {
+          resolve(data);
+        } else {
+          reject(new Error(data.error || "An error occurred during sign-up. Please try again."));
+        }
       } catch (error) {
-        console.error("Failed to parse JSON response:", error);
-        alert("An unexpected error occurred. Please try again.");
-        return;
+        reject(new Error("An unexpected error occurred. Please try again."));
       }
-
-      if (res.ok) {
+    });
+  
+    // Use toast.promise to handle loading, success, and error states
+    toast.promise(signUpPromise, {
+      loading: 'Creating your account...',
+      success: () => {
+        setIsLoading(false);
         router.push("/signin");
-      } else {
-        alert(
-          data.error || "An error occurred during sign-up. Please try again."
-        );
-      }
-    } catch (error) {
-      alert("An unexpected error occurred. Please try again.");
-    } finally {
-      setIsLoading(false);
-    }
+        return `Account created successfully! Please sign in to continue.`;
+      },
+      error: (err) => {
+        setIsLoading(false);
+        return `Error: ${err.message}`;
+      },
+    });
   };
+  
 
   if (status === "loading") {
     return null;

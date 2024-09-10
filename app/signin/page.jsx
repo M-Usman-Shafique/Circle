@@ -6,6 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Best from "@/public/landy.png";
 import Logo from "@/public/logo.png"
+import { toast } from "sonner";
 
 export default function SignIn() {
   const { data: session, status } = useSession();
@@ -23,21 +24,36 @@ export default function SignIn() {
   const handleSignIn = async (e) => {
     e.preventDefault();
     setIsLoading(true);
-
-    const result = await signIn("credentials", {
-      redirect: false,
-      email,
-      password,
+  
+    // Create a promise for the signIn process
+    const signInPromise = new Promise(async (resolve, reject) => {
+      const result = await signIn("credentials", {
+        redirect: false,
+        email,
+        password,
+      });
+  
+      if (result.ok) {
+        resolve(result);
+      } else {
+        reject(new Error("Sign in failed"));
+      }
     });
-
-    if (result.ok) {
-      router.push("/");
-    } else {
-      alert(result.error);
-      router.push("/signup");
-    }
-    setIsLoading(false);
-  };
+  
+    // Use toast.promise to handle loading, success, and error states
+    toast.promise(signInPromise, {
+      loading: 'Signing in...',
+      success: (data) => {
+        setIsLoading(false);
+        router.push("/"); // Redirect on success
+        return `Welcome back ${email}`;
+      },
+      error: (err) => {
+        setIsLoading(false);
+        return `Error: ${err.message}`;
+      },
+    });
+  };  
 
   if (status === "loading") {
     return null;

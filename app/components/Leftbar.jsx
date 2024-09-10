@@ -15,6 +15,7 @@ import Create from "@/public/create.svg";
 import CreateW from "@/public/createW.svg";
 import People from "@/public/people.svg";
 import PeopleW from "@/public/peopleW.svg";
+import { toast } from "sonner";
 
 export default function Leftbar() {
   const [unreadCount, setUnreadCount] = useState(0);
@@ -82,7 +83,14 @@ export default function Leftbar() {
   };
 
   const handleSignOut = () => {
-    signOut({ callbackUrl: "/signin" });
+    toast.promise(
+      signOut(), 
+      {
+        loading: "Signing out...",
+        success: "Successfully signed out!",
+        error: "Failed to sign out. Please try again."
+      }
+    );
   };
 
   return (
