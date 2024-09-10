@@ -97,7 +97,7 @@ export default function Notifications() {
   return (
     <div className="text-white min-h-screen p-6 my-14 md:my-0">
       <h1 className="flex items-center text-2xl gap-2 font-bold mb-6">
-        <IoMdNotificationsOutline className="text-litepurple text-4xl" />{" "}
+        <IoMdNotificationsOutline className="text-darkpurple text-4xl" />{" "}
         Notifications
       </h1>
       <div className="mb-6 flex space-x-4">

@@ -9,7 +9,7 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // litepurple: "#877EFF",
+        darkpurple: "#877EFF",
         litepurple: "#9992ff",
         // litepurple: "#aba6ff",
         liteblack: "#090909",

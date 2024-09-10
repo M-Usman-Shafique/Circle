@@ -98,7 +98,7 @@ export default function Posts() {
     <div className="w-full px-4 sm:px-6 lg:px-8 py-6 my-12 md:my-5">
       <div className="space-y-6">
         <h1 className="flex items-center gap-1 text-2xl md:text-3xl font-bold mb-4">
-          <GoHome className="text-litepurple text-3xl md:text-4xl" />
+          <GoHome className="text-darkpurple text-3xl md:text-4xl" />
           Home Feed
         </h1>
         {loading ? (

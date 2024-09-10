@@ -76,7 +76,7 @@ export default function Messenger() {
           <Link href="/">
             <SlArrowLeft className="text-sm text-slate-500" />
           </Link>
-          <IoChatbubbleEllipsesOutline className="text-litepurple text-3xl" />
+          <IoChatbubbleEllipsesOutline className="text-darkpurple text-3xl" />
           <h1 className="text-2xl font-semibold">Messenger</h1>
         </div>
         <div className="flex items-center bg-blackover rounded-lg p-2 mb-4">

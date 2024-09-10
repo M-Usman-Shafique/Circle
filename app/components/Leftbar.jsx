@@ -157,7 +157,7 @@ export default function Leftbar() {
             >
               <GoHome
                 className={`group-hover:text-white text-2xl mr-1 ${
-                  isActive("/") ? "text-white" : "text-litepurple"
+                  isActive("/") ? "text-white" : "text-darkpurple"
                 }`}
               />
               Home
@@ -241,7 +241,7 @@ export default function Leftbar() {
                   className={`group-hover:text-white text-2xl mr-1 ${
                     isActive("/notifications")
                       ? "text-white"
-                      : "text-litepurple"
+                      : "text-darkpurple"
                   }`}
                 />
                 {unreadCount > 0 && (
@@ -260,7 +260,7 @@ export default function Leftbar() {
             >
               <IoChatbubbleEllipsesOutline
                 className={`group-hover:text-white text-2xl mr-1 ${
-                  isActive("/messenger") ? "text-white" : "text-litepurple"
+                  isActive("/messenger") ? "text-white" : "text-darkpurple"
                 }`}
               />
               {chatCount > 0 && (
@@ -274,7 +274,7 @@ export default function Leftbar() {
               onClick={handleSignOut}
               className="flex items-center gap-2 px-4 py-4 rounded-lg w-full text-left hover:bg-litepurple group font-semibold"
             >
-              <RiLogoutCircleLine className="text-2xl text-litepurple mr-1 group-hover:text-white" />
+              <RiLogoutCircleLine className="text-2xl text-darkpurple mr-1 group-hover:text-white" />
               Logout
             </button>
           </nav>
@@ -291,7 +291,7 @@ export default function Leftbar() {
         >
           <GoHome
             className={`group-hover:text-white text-4xl ${
-              isActive("/") ? "text-white" : "text-litepurple"
+              isActive("/") ? "text-white" : "text-darkpurple"
             }`}
           />
         </Link>
@@ -365,7 +365,7 @@ export default function Leftbar() {
         >
           <IoMdNotificationsOutline
             className={`group-hover:text-white text-4xl ${
-              isActive("/notifications") ? "text-white" : "text-litepurple"
+              isActive("/notifications") ? "text-white" : "text-darkpurple"
             }`}
           />
           {unreadCount > 0 && (
@@ -382,7 +382,7 @@ export default function Leftbar() {
         >
           <IoChatbubbleEllipsesOutline
             className={`group-hover:text-white text-4xl ${
-              isActive("/messenger") ? "text-white" : "text-litepurple"
+              isActive("/messenger") ? "text-white" : "text-darkpurple"
             }`}
           />
           {chatCount > 0 && (
@@ -395,7 +395,7 @@ export default function Leftbar() {
           onClick={handleSignOut}
           className="flex flex-col items-center group p-2 rounded-md hover:bg-litepurple"
         >
-          <RiLogoutCircleLine className="group-hover:text-white text-4xl text-litepurple" />
+          <RiLogoutCircleLine className="group-hover:text-white text-4xl text-darkpurple" />
         </button>
       </footer>
     </>
