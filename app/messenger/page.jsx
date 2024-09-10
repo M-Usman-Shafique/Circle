@@ -112,7 +112,7 @@ export default function Messenger() {
                     <p className="text-sm font-semibold">{user.username}</p>
                     <p className="text-xs text-slate-500">{user.email}</p>
                   </div>
-                  {userMsgCount >= 0 && (
+                  {userMsgCount > 0 && (
                     <span className="msg-count absolute top-1 left-2 bg-red-500 text-white text-xs rounded-full px-1.5 py-0.5">
                       {userMsgCount}
                     </span>

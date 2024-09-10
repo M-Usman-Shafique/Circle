@@ -25,7 +25,6 @@ export default function SignIn() {
     e.preventDefault();
     setIsLoading(true);
   
-    // Create a promise for the signIn process
     const signInPromise = new Promise(async (resolve, reject) => {
       const result = await signIn("credentials", {
         redirect: false,
@@ -40,12 +39,11 @@ export default function SignIn() {
       }
     });
   
-    // Use toast.promise to handle loading, success, and error states
     toast.promise(signInPromise, {
       loading: 'Signing in...',
       success: (data) => {
         setIsLoading(false);
-        router.push("/"); // Redirect on success
+        router.push("/");
         return `Welcome back ${email}`;
       },
       error: (err) => {

@@ -119,9 +119,8 @@ export default function Notifications() {
         ) : (
           <ul className="space-y-2">
             {notifications.map((notification) => {
-              const { userAvatar, avatarBgColor } = useAvatar(
-                notification.fromUser.username
-              );
+               const username = notification.fromUser?.username || "Unknown User";
+               const { userAvatar, avatarBgColor } = useAvatar(username);
               return (
                 <li
                   key={notification._id}
@@ -133,20 +132,20 @@ export default function Notifications() {
                   <div className="flex-1">
                     {notification.type === "like" && (
                       <span className="flex items-center gap-2">
-                        <p>{notification.fromUser.username} liked your post.</p>
+                        <p>{username} liked your post.</p>
                       </span>
                     )}
                     {notification.type === "comment" && (
                       <span className="flex items-center gap-2">
                         <p>
-                          {notification.fromUser.username} commented on your post.
+                          {username} commented on your post.
                         </p>
                       </span>
                     )}
                     {notification.type === "follow" && (
                       <span className="flex items-center gap-2">
                         <p>
-                          {notification.fromUser.username} started following you.
+                          {username} started following you.
                         </p>
                       </span>
                     )}

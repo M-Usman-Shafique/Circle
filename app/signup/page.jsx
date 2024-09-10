@@ -26,7 +26,6 @@ export default function SignUp() {
     e.preventDefault();
     setIsLoading(true);
   
-    // Create a promise for the sign-up process
     const signUpPromise = new Promise(async (resolve, reject) => {
       try {
         const res = await fetch("/api/auth/signup", {
@@ -56,7 +55,6 @@ export default function SignUp() {
       }
     });
   
-    // Use toast.promise to handle loading, success, and error states
     toast.promise(signUpPromise, {
       loading: 'Creating your account...',
       success: () => {

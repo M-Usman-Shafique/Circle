@@ -87,7 +87,7 @@ export default function Leftbar() {
       signOut(), 
       {
         loading: "Signing out...",
-        success: "Successfully signed out!",
+        success: "Successfully signed out.",
         error: "Failed to sign out. Please try again."
       }
     );
@@ -243,7 +243,7 @@ export default function Leftbar() {
                     isActive("/notifications") ? "text-white" : "text-[#877EFF]"
                   }`}
                 />
-                {unreadCount >= 0 && (
+                {unreadCount > 0 && (
                   <span className="notify-count absolute -top-2 -right-1 bg-red-500 text-white text-xs rounded-full px-1.5 py-0.5">
                     {unreadCount}
                   </span>
@@ -262,7 +262,7 @@ export default function Leftbar() {
                   isActive("/messenger") ? "text-white" : "text-[#877EFF]"
                 }`}
               />
-              {chatCount >= 0 && (
+              {chatCount > 0 && (
                 <span className="chat-count absolute top-2 left-7 bg-red-500 text-white text-xs rounded-full px-1.5 py-0.5">
                   {chatCount}
                 </span>
@@ -367,7 +367,7 @@ export default function Leftbar() {
               isActive("/notifications") ? "text-white" : "text-[#877EFF]"
             }`}
           />
-          {unreadCount >= 0 && (
+          {unreadCount > 0 && (
             <span className="bubble-count absolute top-1 right-1 bg-red-500 text-white text-xs rounded-full px-1.5 py-0.5">
               {unreadCount}
             </span>
@@ -384,7 +384,7 @@ export default function Leftbar() {
               isActive("/messenger") ? "text-white" : "text-[#877EFF]"
             }`}
           />
-          {chatCount >= 0 && (
+          {chatCount > 0 && (
             <span className="chat-count absolute top-1 right-1 bg-red-500 text-white text-xs rounded-full px-1.5 py-0.5">
               {chatCount}
             </span>
