@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import Best from "@/public/landy.png";
+import Hero from "@/public/land.png";
 import Logo from "@/public/logo.png";
 import { toast } from "sonner";
 
@@ -61,14 +61,16 @@ export default function SignIn() {
     <div className="flex min-h-screen">
       {/* Left side with hero image */}
       <div className="hidden md:block relative w-2/3 h-screen">
-        <Image
-          src={Best}
-          alt="best"
-          fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          priority={true}
-          className="object-cover"
-        />
+        <div className="absolute inset-0">
+          <Image
+            src={Hero}
+            alt="hero"
+            fill
+            priority={true}
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-black opacity-70"></div>
+        </div>
       </div>
       {/* Right side with hero section */}
       <div className="flex items-center justify-center w-full md:w-1/3">
@@ -82,7 +84,7 @@ export default function SignIn() {
               priority={true}
               className="w-44 h-auto"
             />
-            <h2 className="text-[27px] font-bold text-center text-litepurple">
+            <h2 className="text-[27px] font-bold text-center text-darkpurple">
               Login
             </h2>
           </div>
@@ -111,7 +113,7 @@ export default function SignIn() {
             </div>
             <button
               type="submit"
-              className="w-full py-2 mt-4 font-medium text-white rounded-md bg-litepurple"
+              className="w-full py-2 mt-4 font-medium text-white rounded-md bg-darkpurple"
               disabled={isLoading}
             >
               {isLoading ? "Loading..." : "Login"}
@@ -119,7 +121,7 @@ export default function SignIn() {
           </form>
           <p className="mt-2 text-center text-gray-400">
             Don't have an account?{" "}
-            <Link href="/signup" className="font-medium text-litepurple">
+            <Link href="/signup" className="font-medium text-darkpurple">
               Sign Up
             </Link>
           </p>
