@@ -81,21 +81,20 @@ export default function SignUp() {
   return (
     <div className="flex min-h-screen">
       {/* Left side with hero image */}
-      <div className="hidden md:block relative w-1/2 h-screen">
+      <div className="hidden md:block relative w-2/3 h-screen">
         <div className="absolute inset-0">
           <Image
             src={Hero}
             alt="hero"
             fill
             priority={true}
-            className="object-cover"
+            className="object-cover scale-105"
           />
           <div className="absolute inset-0 bg-black opacity-50"></div>
         </div>
       </div>
-
       {/* Right side with hero section */}
-      <div className="flex items-center justify-center w-full md:w-1/2">
+      <div className="flex items-center justify-center w-full md:w-1/3">
         <div className="w-full max-w-md p-8 space-y-8">
           <div className="flex flex-col items-center gap-8">
             <Image
