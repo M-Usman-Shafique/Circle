@@ -29,7 +29,7 @@ export default function Rightbar() {
   }
 
   return (
-    <div className="hidden lg:block bg-liteblack overflow-y-auto fixed right-0 top-0 min-h-screen min-w-64 p-4 mt-6">
+    <div className="hidden lg:block bg-liteblack overflow-y-auto fixed right-0 top-0 h-screen min-w-64 hide-scroll p-4 mt-6">
       <div className="flex flex-col gap-4 items-center justify-center">
         <h1 className="text-xl font-bold">Following</h1>
         {followingUsers.length === 0 ? (
