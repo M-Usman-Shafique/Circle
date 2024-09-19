@@ -25,7 +25,7 @@ export default function Rightbar() {
     : [];
 
   if (loading) {
-    return null;
+    return "Loading...";
   }
 
   return (
