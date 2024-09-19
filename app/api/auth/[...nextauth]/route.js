@@ -13,8 +13,8 @@ export const authOptions = {
         await dbConnect();
 
         const user = await User.findOne({ email: credentials.email });
-        if (user && bcrypt.compareSync(credentials.password, user.password)) {
-          return { id: user._id, name: user.username, email: user.email };
+        if (user && await bcrypt.compare(credentials.password, user.password)) {
+          return { id: user._id.toString(), name: user.username, email: user.email };
         }
         throw new Error('Invalid email or password');
       },
@@ -31,13 +31,18 @@ export const authOptions = {
       return token;
     },
     async session({ session, token }) {
-      session.user.id = token.id;
+      if (token) {
+        session.user.id = token.id;
+        session.user.name = token.name;
+        session.user.email = token.email;
+      }
       return session;
     },
   },
   pages: {
     signIn: '/signin',
   },
+  secret: process.env.NEXTAUTH_SECRET,
 };
 
 const handler = NextAuth(authOptions);

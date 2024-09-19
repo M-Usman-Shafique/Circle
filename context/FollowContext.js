@@ -1,5 +1,4 @@
 // context/FollowContext
-import { useSession } from "next-auth/react";
 import { createContext, useContext, useState, useEffect } from "react";
 
 const FollowContext = createContext();
@@ -8,11 +7,8 @@ export const FollowProvider = ({ children }) => {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(false);
   const [loadingBtn, setLoadingBtn] = useState(false);
-  const { data: session, status } = useSession();
   
     const fetchUsers = async () => {
-      if (!session?.user?.id) return;
-
       setLoading(true);
       try {
         const response = await fetch("/api/users");
@@ -26,10 +22,8 @@ export const FollowProvider = ({ children }) => {
     };
   
     useEffect(() => {
-    if (status === "authenticated") {
       fetchUsers();
-    }
-  }, [session, status]);
+    }, []);
 
   const handleFollow = async (userId, e) => {
     if (e) {

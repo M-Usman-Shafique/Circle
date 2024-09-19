@@ -58,7 +58,7 @@ export default function SignIn() {
   }
 
   return (
-    <div className="flex min-h-screen">
+    <div className="flex min-h-screen overflow-hidden">
       {/* Left side with hero image */}
       <div className="hidden md:block relative w-2/3 h-screen">
         <div className="absolute inset-0">

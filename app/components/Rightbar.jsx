@@ -25,7 +25,7 @@ export default function Rightbar() {
     : [];
 
   if (loading) {
-    return "Loading...";
+    console.log("Loading...")
   }
 
   return (
