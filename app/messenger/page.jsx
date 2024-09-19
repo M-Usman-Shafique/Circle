@@ -146,7 +146,7 @@ export default function Messenger() {
           <ChatBox user={activeChat} handleBack={() => setActiveChat(null)} />
         ) : (
           <div className="flex flex-col justify-center items-center h-full text-gray-500 opacity-60">
-            <PiWechatLogo className="text-7xl text-slate-400" />
+            <PiWechatLogo className="text-7xl text-slate-600" />
             Select a conversation to start chatting
           </div>
         )}
