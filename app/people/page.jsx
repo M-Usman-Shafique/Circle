@@ -10,15 +10,9 @@ import { useEffect } from "react";
 
 export default function People() {
   const { data: session } = useSession();
-  const { loading, loadingBtn, users, fetchUsers, handleFollow } = useFollow(
+  const { loading, loadingBtn, users, handleFollow } = useFollow(
     session?.user.id
   );
-
-  useEffect(() => {
-    if (!Array.isArray(users) || users.length === 0) {
-      fetchUsers();
-    }
-  }, [users, fetchUsers]);
 
   return (
     <div className="mx-auto my-10 md:my-0 p-8">
