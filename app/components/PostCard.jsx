@@ -92,19 +92,19 @@ export default function PostCard({
           )}
         </div>
       )}
-      <Link href={`/profile/${post.user._id}`} key={post.user._id}>
-        <div className="flex items-center space-x-3 md:space-x-4 mb-3 md:mb-4">
+      <div className="flex items-center space-x-3 md:space-x-4 mb-3 md:mb-4">
+        <Link href={`/profile/${post.user._id}`} key={post.user._id}>
           <div
             className={`w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full text-black font-semibold text-lg md:text-xl ${avatarBgColor}`}
           >
             {userAvatar}
           </div>
-          <div className="flex flex-col">
-            <span className="font-semibold text-lg md:text-xl">{userName}</span>
-            <span className="text-gray-400 text-sm">{formattedDate}</span>
-          </div>
+        </Link>
+        <div className="flex flex-col">
+          <span className="font-semibold text-lg md:text-xl">{userName}</span>
+          <span className="text-gray-400 text-sm">{formattedDate}</span>
         </div>
-      </Link>
+      </div>
       <p className="mb-3 md:mb-4 text-base md:text-lg leading-relaxed">
         {post.caption}
       </p>

@@ -12,6 +12,7 @@ import { useClickOutside } from "@/lib/useClickOutside";
 import { SlArrowLeft } from "react-icons/sl";
 import { PiSmileySadThin } from "react-icons/pi";
 import Loading from "./Loading";
+import Link from "next/link";
 
 export default function ChatBox({ user, handleBack }) {
   const { data: session } = useSession();
@@ -78,11 +79,13 @@ export default function ChatBox({ user, handleBack }) {
           onClick={handleBack}
           className="md:hidden text-sm text-slate-500 mx-2"
         />
-        <div
-          className={`w-8 h-8 flex items-center justify-center rounded-full text-black font-semibold text-lg ${avatarBgColor}`}
-        >
-          {userAvatar}
-        </div>
+        <Link href={`/profile/${user._id}`} key={user._id}>
+          <div
+            className={`w-8 h-8 flex items-center justify-center rounded-full text-black font-semibold text-lg ${avatarBgColor}`}
+          >
+            {userAvatar}
+          </div>
+        </Link>
         <h1 className="font-semibold">{user.username}</h1>
       </div>
       {/* Chat Messages */}

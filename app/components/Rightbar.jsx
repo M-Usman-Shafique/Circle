@@ -25,7 +25,7 @@ export default function Rightbar() {
     : [];
 
   if (loading) {
-    console.log("Loading...")
+    console.log("Loading...");
   }
 
   return (
@@ -53,7 +53,7 @@ export default function Rightbar() {
                     <div className="text-lg font-semibold">{user.username}</div>
                     <div className="text-gray-400 text-sm">{user.email}</div>
                   </div>
-                  {session && session.user.id !== user._id && (
+                  {/* {session && session.user.id !== user._id && (
                     <button
                       onClick={(e) => handleFollow(user._id, e)}
                       disabled={loadingBtn}
@@ -64,6 +64,30 @@ export default function Rightbar() {
                       } px-5 py-2 rounded-md text-sm font-semibold mt-2 text-white`}
                     >
                       {user.isFollowing ? "Unfollow" : "Follow"}
+                    </button>
+                  )} */}
+                  {session && session.user.id !== user._id && (
+                    <button
+                      onClick={(e) => handleFollow(user._id, e)}
+                      disabled={loadingBtn[user._id]}
+                      className={`${
+                        user.isFollowing
+                          ? "border border-slate-600 bg-transparent"
+                          : "bg-darkpurple text-white"
+                      } ${
+                        loadingBtn[user._id]
+                          ? "relative cursor-not-allowed text-transparent border-transparent bg-transparent"
+                          : "cursor-pointer"
+                      } px-6 py-2 rounded-md text-sm font-semibold mt-2 text-white relative`}
+                      style={{ height: "40px", minWidth: "90px" }}
+                    >
+                      {loadingBtn[user._id] ? (
+                        <div className="loader border-2 border-t-transparent border-white w-5 h-5 rounded-full animate-spin absolute inset-0 m-auto"></div>
+                      ) : user.isFollowing ? (
+                        "Unfollow"
+                      ) : (
+                        "Follow"
+                      )}
                     </button>
                   )}
                 </div>

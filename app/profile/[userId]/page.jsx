@@ -155,7 +155,7 @@ export default function Profile() {
             {userAvatar}
           </div>
           <div className="flex flex-col flex-1 justify-between md:mt-2">
-            <div className="flex gap-8">
+            <div className="flex gap-8 md:gap-[70px]">
               <div>
                 <h1 className="text-center xl:text-left text-3xl md:text-4xl font-bold w-full">
                   {user.username}
@@ -170,10 +170,23 @@ export default function Profile() {
                     onClick={handleFollowClick}
                     disabled={loading}
                     className={`${
-                      isFollowing ? "border border-slate-600" : "bg-darkpurple"
-                    } px-6 py-2 rounded-md text-lg font-semibold text-white`}
+                      isFollowing
+                        ? "border border-slate-600"
+                        : "bg-darkpurple text-white"
+                    } ${
+                      loading
+                        ? "relative cursor-not-allowed text-transparent border-transparent bg-transparent"
+                        : "cursor-pointer"
+                    } px-6 py-2 rounded-md text-lg font-semibold text-white relative`}
+                    style={{ height: "45px", minWidth: "110px" }}
                   >
-                    {isFollowing ? "Unfollow" : "Follow"}
+                    {loading ? (
+                      <div className="loader border-2 border-t-transparent border-white w-5 h-5 rounded-full animate-spin absolute inset-0 m-auto"></div>
+                    ) : isFollowing ? (
+                      "Unfollow"
+                    ) : (
+                      "Follow"
+                    )}
                   </button>
                 ) : (
                   <Link

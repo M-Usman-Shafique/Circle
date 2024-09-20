@@ -8,7 +8,7 @@ export const FollowProvider = ({ children }) => {
   const { data: session, status } = useSession();
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [loadingBtn, setLoadingBtn] = useState(false);
+  const [loadingBtn, setLoadingBtn] = useState({});
 
   const fetchUsers = async () => {
     if (status !== "authenticated") return;
@@ -43,7 +43,7 @@ export const FollowProvider = ({ children }) => {
       e.preventDefault();
     }
 
-    setLoadingBtn(true);
+    setLoadingBtn((prevLoading) => ({ ...prevLoading, [userId]: true }));
 
     try {
       const response = await fetch(`/api/users/${userId}/follow`, {
@@ -63,7 +63,7 @@ export const FollowProvider = ({ children }) => {
     } catch (error) {
       console.error("Error following/unfollowing user:", error);
     } finally {
-      setLoadingBtn(false);
+      setLoadingBtn((prevLoading) => ({ ...prevLoading, [userId]: false }));
     }
   };
 
