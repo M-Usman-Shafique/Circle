@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import Hero from "@/public/rings.jpg";
+import Hero from "@/public/land.png";
 import Logo from "@/public/logo.png";
 import { toast } from "sonner";
 
@@ -67,7 +67,7 @@ export default function SignIn() {
             alt="hero"
             fill
             priority={true}
-            className="object-cover scale-105"
+            className="object-cover"
           />
           <div className="absolute inset-0 bg-black opacity-50"></div>
         </div>
