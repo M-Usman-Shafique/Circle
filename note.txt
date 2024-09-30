@@ -1,7 +1,0 @@
-messenger user chat list
-
-
-
-I build a full-stack social media app using Next.js 14 (new app router directory), Cloudinary & MongoDB Atlas (via Mongoose). I used next-auth for user authentication. After signing up to my app, the user can post caption, images & both combine. I have successfully implemented POST, GET, PUT & DELETE operations to create, display, edit & delete a post. The user can like & do comments on his own & other user's posts. I have also implemented the feature of following & unfollowing the users. I have a people/page.jsx in my app where I'm displaying all the users of my app. Then my app has a right sidebar where I display only those users whom the current active user is following. To display the users in people page & in the right sidebar I made a global context (useFollow) using context API. On going to the people/page.jsx all the users of my app are successfully displaying without any problem but there's problem with my app's right sidebar. As a user login to my app, he sees "You're not following anyone" in the right sidebar instead of his following users. But after reloading the page, he starts seeing the following users in the right sidebar. why is so??? Why the following users do not display in the right sidebar without page reload? Fix this issue without effecting the people/page.jsx displaying users logic:
-
-
