@@ -118,38 +118,13 @@ export default function EditPost() {
             placeholder={`What's on your mind, ${session.user.name}?`}
           />
           <div className="flex flex-wrap gap-3">
-            <div className="edit-preview flex flex-wrap">
-              {isPreview && (
-                <div className="flex flex-wrap gap-3 mt-2">
-                  {files.map((file, index) => (
-                    <div
-                      key={index}
-                      className="relative w-56 h-auto overflow-hidden border border-gray-600 rounded-lg"
-                    >
-                      <img
-                        src={URL.createObjectURL(file)}
-                        alt={`post-${index}`}
-                        className="w-full h-full object-cover rounded-md shadow-lg"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => handleEditPreview(index)}
-                        className="absolute top-2 right-2 bg-gray-800 p-1 rounded-full text-white"
-                      >
-                        <AiOutlineClose size={20} />
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
             <div className="current-preview flex flex-wrap">
               {currentFiles && (
                 <div className="flex flex-wrap gap-3 mt-2">
                   {currentFiles.map((file, index) => (
                     <div
                       key={index}
-                      className="relative w-56 h-auto overflow-hidden border border-gray-600 rounded-lg"
+                      className="relative max-w-48 h-48 overflow-hidden border border-gray-600 rounded-lg"
                     >
                       <img
                         src={file.url}
@@ -159,6 +134,31 @@ export default function EditPost() {
                       <button
                         type="button"
                         onClick={() => handlePreview(index)}
+                        className="absolute top-2 right-2 bg-gray-800 p-1 rounded-full text-white"
+                      >
+                        <AiOutlineClose size={20} />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+            <div className="edit-preview flex flex-wrap">
+              {isPreview && (
+                <div className="flex flex-wrap gap-3 mt-2">
+                  {files.map((file, index) => (
+                    <div
+                      key={index}
+                      className="relative max-w-48 h-48 overflow-hidden border border-gray-600 rounded-lg"
+                    >
+                      <img
+                        src={URL.createObjectURL(file)}
+                        alt={`post-${index}`}
+                        className="w-full h-full object-cover rounded-md shadow-lg"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => handleEditPreview(index)}
                         className="absolute top-2 right-2 bg-gray-800 p-1 rounded-full text-white"
                       >
                         <AiOutlineClose size={20} />
