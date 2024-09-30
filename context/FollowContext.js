@@ -29,13 +29,10 @@ export const FollowProvider = ({ children }) => {
   };
 
   useEffect(() => {
-    if (
-      status === "authenticated" &&
-      (!Array.isArray(users) || users.length === 0)
-    ) {
+    if (status === "authenticated") {
       fetchUsers();
     }
-  }, [status, users]);
+  }, [status]);
 
   const handleFollow = async (userId, e) => {
     if (e) {
