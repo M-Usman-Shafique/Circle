@@ -15,7 +15,7 @@
     "clsx": "^2.1.1",
     "firebase": "^10.13.1",
     "mongoose": "^8.8.3",
-    "next": "14.2.13",
+    "next": "14.2.21",
     "next-auth": "^4.24.7",
     "react": "^18",
     "react-dom": "^18",
