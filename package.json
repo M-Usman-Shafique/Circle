@@ -14,7 +14,7 @@
     "cloudinary": "^2.4.0",
     "clsx": "^2.1.1",
     "firebase": "^10.13.1",
-    "mongoose": "^8.8.3",
+    "mongoose": "^8.9.5",
     "next": "14.2.21",
     "next-auth": "^4.24.7",
     "react": "^18",
